@@ -69,6 +69,9 @@ public final class TrackingGroupSupport {
     static final int HAIR = 0x2415140F;
     static final int HAIR_STRONG = 0x3815140F;
 
+    /** React .chip border: ink at 8% alpha. */
+    static final int CHIP_HAIR = 0x1415140F;
+
     static final String[] TAG_KEYS = {
             "review_tag1", "review_tag2", "review_tag3", "review_tag4", "review_tag5", "review_tag6"
     };
@@ -260,16 +263,37 @@ public final class TrackingGroupSupport {
     public static void bindTopbar(View root, String title, final Runnable onBack) {
         TextView titleView = root.findViewById(R.id.tracking_topbar_title);
         if (titleView != null) titleView.setText(title);
-        TextView back = root.findViewById(R.id.tracking_topbar_back);
+        View back = root.findViewById(R.id.tracking_topbar_back);
         if (back == null) return;
         if (onBack == null) {
             back.setVisibility(View.INVISIBLE);
             back.setOnClickListener(null);
         } else {
             back.setVisibility(View.VISIBLE);
-            back.setText(root.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? "→" : "←");
+            back.setScaleX(root.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL ? -1f : 1f);
             back.setOnClickListener(v -> onBack.run());
         }
+    }
+
+    /**
+     * React Header: the centred title and the cream bar only appear once the page has scrolled
+     * (shell.css .shell.scrolled). Call from onViewCreated with the screen's ScrollView.
+     */
+    public static void watchTopbarScroll(View root, View scroll) {
+        final View bar = root.findViewById(R.id.tracking_topbar);
+        final TextView title = root.findViewById(R.id.tracking_topbar_title);
+        if (bar == null || title == null || scroll == null) return;
+        final int lift = dp(root.getContext(), 6);
+        final int cream = 0xF0F4F1E8;
+        final Runnable apply = () -> {
+            boolean scrolled = scroll.getScrollY() > 0;
+            title.setAlpha(scrolled ? 1f : 0f);
+            title.setTranslationY(scrolled ? 0f : lift);
+            bar.setBackgroundColor(scrolled ? cream : 0x00000000);
+        };
+        apply.run();
+        ((android.widget.ScrollView) scroll).setOnScrollChangeListener(
+                (v, sx, sy, osx, osy) -> apply.run());
     }
 
     public static void setTopbarAction(View root, View action) {
@@ -350,7 +374,7 @@ public final class TrackingGroupSupport {
             tv.setBackground(rect(INK, dp(c, 999), 0, 0));
             tv.setTextColor(PAPER);
         } else {
-            tv.setBackground(rect(PAPER, dp(c, 999), HAIR_STRONG, dp(c, 1)));
+            tv.setBackground(rect(PAPER, dp(c, 999), CHIP_HAIR, dp(c, 1)));
             tv.setTextColor(INK);
         }
     }

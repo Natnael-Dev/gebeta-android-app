@@ -9,6 +9,7 @@
     <include layout="@layout/tracking_topbar" />
 
     <ScrollView
+        android:id="@+id/history_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -47,7 +48,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_card"
+                android:background="@drawable/tracking_card_list"
                 android:orientation="vertical" />
 
             <include

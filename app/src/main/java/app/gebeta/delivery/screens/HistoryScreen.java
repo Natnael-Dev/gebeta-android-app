@@ -34,6 +34,12 @@ public final class HistoryScreen extends BaseScreen {
     }
 
     @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        TrackingGroupSupport.watchTopbarScroll(view, view.findViewById(R.id.history_scroll));
+    }
+
+    @Override
     public void onStart() {
         super.onStart();
         store().addListener(listener);
