@@ -85,6 +85,7 @@ public final class ReportScreen extends BaseScreen {
             String detail = ((EditText) getView().findViewById(R.id.report_detail)).getText().toString().trim();
             String first = detail.isEmpty() ? issue : issue + " — " + detail;
             store().openChat("general", first);
+            nav().go(app.gebeta.delivery.state.Screen.CHAT);
         });
     }
 
