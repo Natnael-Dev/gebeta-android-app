@@ -235,6 +235,7 @@ public final class AccountGroupSupport {
         boolean toggleOn;
         boolean hasRadio;
         boolean radioOn;
+        String logo;
 
         /** glyph null means no icon box. tone: tomato, cobalt, butter, ink or null. */
         public Row(String glyph, String tone, String title) {
@@ -289,6 +290,12 @@ public final class AccountGroupSupport {
             this.onClick = r;
             return this;
         }
+
+        /** Payment brand key (PaymentMethod.logo); replaces the icon tile, as React's row-logo does. */
+        public Row logo(String brandKey) {
+            this.logo = brandKey;
+            return this;
+        }
     }
 
     /** Appends rows to a card list, with a hairline between rows (React .row + .row::before). */
@@ -320,9 +327,21 @@ public final class AccountGroupSupport {
         FrameLayout toggle = v.findViewById(R.id.row_switch);
         ImageView chevron = v.findViewById(R.id.row_chevron);
 
-        if (r.glyph != null) {
+        TextView logoText = v.findViewById(R.id.row_logo_text);
+        String brand = brandText(r.logo);
+        if (brand != null) {
+            box.setVisibility(View.VISIBLE);
+            GradientDrawable white = shape(ctx, Color.WHITE, 11);
+            white.setStroke(dp(ctx, 1), color(ctx, R.color.gebeta_hair_2));
+            box.setBackground(white);
+            icon.setVisibility(View.GONE);
+            logoText.setText(brand);
+            logoText.setVisibility(View.VISIBLE);
+        } else if (r.glyph != null) {
             box.setVisibility(View.VISIBLE);
             box.setBackground(iconBackground(ctx, r.tone));
+            icon.setVisibility(View.VISIBLE);
+            logoText.setVisibility(View.GONE);
             // React Row uses the fill weight whenever a tone is set.
             icon.setImageDrawable(iconFor(ctx, r.glyph, iconTextColor(ctx, r.tone), r.tone != null));
         } else {
@@ -392,6 +411,16 @@ public final class AccountGroupSupport {
         v.setOnClickListener(x -> {
             if (r.onClick != null) r.onClick.run();
         });
+    }
+
+    /** Short brand label for a payment logo key; null when the key is not a known brand. */
+    static String brandText(String key) {
+        if (key == null) return null;
+        if (key.equals("brand_cbe")) return "CBE";
+        if (key.equals("brand_telebirr")) return "telebirr";
+        if (key.equals("brand_visa")) return "VISA";
+        if (key.equals("brand_mastercard")) return "MC";
+        return null;
     }
 
     private static GradientDrawable iconBackground(Context ctx, String tone) {

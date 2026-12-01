@@ -4,7 +4,7 @@
     android:id="@+id/row_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="54dp"
+    android:minHeight="60dp"
     android:background="?attr/selectableItemBackground"
     android:clickable="true"
     android:focusable="true"
@@ -12,8 +12,8 @@
     android:orientation="horizontal"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
-    android:paddingTop="15dp"
-    android:paddingBottom="15dp">
+    android:paddingTop="13dp"
+    android:paddingBottom="13dp">
 
     <FrameLayout
         android:id="@+id/row_icon_box"
@@ -28,6 +28,18 @@
             android:contentDescription="@null"
             android:padding="8dp"
             android:scaleType="fitCenter" />
+
+        <!-- React .row-logo without an image: brand name in a white tile (SVG brands are not converted). -->
+        <TextView
+            android:id="@+id/row_logo_text"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:gravity="center"
+            android:maxLines="1"
+            android:textColor="@color/gebeta_ink"
+            android:textSize="8sp"
+            android:visibility="gone" />
     </FrameLayout>
 
     <LinearLayout
@@ -41,6 +53,7 @@
             android:id="@+id/row_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:lineSpacingExtra="3dp"
             android:fontFamily="@font/space_grotesk_semibold"
             android:textSize="14.5sp"
             android:textColor="@color/gebeta_ink" />

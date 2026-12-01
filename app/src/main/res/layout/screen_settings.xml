@@ -33,7 +33,8 @@
                 android:id="@+id/settings_label_account"
                 style="@style/AccountGroup_GroupLabel"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp" />
 
             <LinearLayout
                 android:id="@+id/settings_account_list"
@@ -45,7 +46,8 @@
                 android:id="@+id/settings_label_app"
                 style="@style/AccountGroup_GroupLabel"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
 
             <LinearLayout
                 android:id="@+id/settings_app_list"
@@ -57,7 +59,8 @@
                 android:id="@+id/settings_label_support"
                 style="@style/AccountGroup_GroupLabel"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" />
 
             <LinearLayout
                 android:id="@+id/settings_support_list"
@@ -70,16 +73,18 @@
                 style="@style/AccountGroup_Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp" />
+                android:layout_marginTop="0dp" />
 
             <TextView
                 android:id="@+id/settings_version"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="24dp"
+                android:layout_marginTop="12dp"
                 android:layout_marginBottom="6dp"
                 android:fontFamily="@font/ibm_plex_mono_regular"
                 android:gravity="center"
+                android:letterSpacing="0.13"
+                android:textAllCaps="true"
                 android:textColor="@color/gebeta_muted"
                 android:textSize="10sp" />
         </LinearLayout>

@@ -78,6 +78,7 @@ public final class SettingsScreen extends BaseScreen implements AppStore.Listene
                         .value(String.valueOf(s.getAddresses().size()))
                         .onClick(() -> nav().go(Screen.SAVED_ADDRESSES)),
                 new Row(AccountGroupSupport.G_CARD, "cobalt", t("checkout.paymentMethods"))
+                        .logo(active == null ? null : active.logo)
                         .detail(activeDetail)
                         .value(String.valueOf(s.getPayments().size()))
                         .onClick(() -> nav().go(Screen.SAVED_PAYMENTS)));
