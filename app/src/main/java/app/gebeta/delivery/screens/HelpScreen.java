@@ -42,8 +42,6 @@ public final class HelpScreen extends BaseScreen {
         ((TextView) view.findViewById(R.id.help_title)).setText(
                 t("help.heroLine1") + "\n" + t("help.heroLine2"));
 
-        TextView icon = view.findViewById(R.id.help_search_icon);
-        icon.setText(AccountGroupSupport.G_SEARCH);
         EditText input = view.findViewById(R.id.help_search_input);
         input.setHint(t("help.searchPlaceholder"));
         input.addTextChangedListener(new TextWatcher() {
@@ -64,8 +62,7 @@ public final class HelpScreen extends BaseScreen {
             }
         });
 
-        TextView clear = view.findViewById(R.id.help_search_clear);
-        clear.setText(AccountGroupSupport.G_CLOSE);
+        View clear = view.findViewById(R.id.help_search_clear);
         clear.setContentDescription(t("common.clear"));
         clear.setOnClickListener(v -> input.setText(""));
 
