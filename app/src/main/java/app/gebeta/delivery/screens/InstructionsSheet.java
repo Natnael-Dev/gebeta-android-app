@@ -78,11 +78,19 @@ public class InstructionsSheet extends BottomSheetDialogFragment {
         Context c = requireContext();
         chips.removeAllViews();
         String current = input.getText().toString();
-        for (String key : PRESET_KEYS) {
-            final String preset = T.get(c, key);
+        // React wraps the chips two per row at phone width; content-sized pills with an 8dp gap.
+        LinearLayout row = null;
+        for (int i = 0; i < PRESET_KEYS.length; i++) {
+            if (i % 2 == 0) {
+                row = new LinearLayout(c);
+                row.setOrientation(LinearLayout.HORIZONTAL);
+                chips.addView(row, lpMargin(c, ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 0, 0, 0, 0));
+            }
+            final String preset = T.get(c, PRESET_KEYS[i]);
             TextView t = chip(c, preset, preset.equals(current), v -> input.setText(preset));
-            chips.addView(t, lpMargin(c, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
-                    0, 0, 0, 8));
+            row.addView(t, lpMargin(c, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT,
+                    0, 0, 8, 8));
         }
     }
 }
