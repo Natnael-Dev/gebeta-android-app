@@ -3,8 +3,9 @@
     <!-- Tracking group (owner: TrackingGroup). Shared styles are in styles.xml. -->
     <style name="TrackingGroup_LargeTitle">
         <item name="android:fontFamily">@font/syne_bold</item>
-        <item name="android:textSize">30sp</item>
+        <item name="android:textSize">27sp</item>
         <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:letterSpacing">-0.038</item>
         <item name="android:includeFontPadding">false</item>
     </style>
 

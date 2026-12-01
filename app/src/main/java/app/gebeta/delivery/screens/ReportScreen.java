@@ -38,6 +38,7 @@ public final class ReportScreen extends BaseScreen {
         ((TextView) view.findViewById(R.id.report_detail_label)).setText(t("report_detailsLabel"));
         ((EditText) view.findViewById(R.id.report_detail)).setHint(t("report_detailsPlaceholder"));
         staticBound = true;
+        TrackingGroupSupport.watchTopbarScroll(view, view.findViewById(R.id.report_scroll));
     }
 
     @Override
@@ -64,8 +65,11 @@ public final class ReportScreen extends BaseScreen {
         issues.removeAllViews();
         for (int i = 0; i < ISSUE_KEYS.length; i++) {
             if (i > 0) {
-                issues.addView(TrackingGroupSupport.hairline(c), TrackingGroupSupport.lp(
-                        LinearLayout.LayoutParams.MATCH_PARENT, TrackingGroupSupport.dp(c, 1)));
+                // React .select-row::before starts at 62px.
+                LinearLayout.LayoutParams hp = TrackingGroupSupport.lp(
+                        LinearLayout.LayoutParams.MATCH_PARENT, TrackingGroupSupport.dp(c, 1));
+                hp.setMarginStart(TrackingGroupSupport.dp(c, 62));
+                issues.addView(TrackingGroupSupport.hairline(c), hp);
             }
             issues.addView(buildIssueRow(c, i));
         }
@@ -91,7 +95,7 @@ public final class ReportScreen extends BaseScreen {
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(TrackingGroupSupport.dp(c, 44));
         int pad = TrackingGroupSupport.dp(c, 16);
-        row.setPadding(pad, TrackingGroupSupport.dp(c, 12), pad, TrackingGroupSupport.dp(c, 12));
+        row.setPadding(pad, TrackingGroupSupport.dp(c, 13), pad, TrackingGroupSupport.dp(c, 13));
         row.setClickable(true);
 
         TextView radio = TrackingGroupSupport.text(c, on ? "✓" : "", 12,
@@ -109,9 +113,9 @@ public final class ReportScreen extends BaseScreen {
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
         tp.setMarginStart(TrackingGroupSupport.dp(c, 12));
         texts.setLayoutParams(tp);
-        texts.addView(TrackingGroupSupport.text(c, t(ISSUE_KEYS[i]), 15, TrackingGroupSupport.INK,
+        texts.addView(TrackingGroupSupport.text(c, t(ISSUE_KEYS[i]), 14.5f, TrackingGroupSupport.INK,
                 R.font.space_grotesk_semibold));
-        texts.addView(TrackingGroupSupport.text(c, t(ISSUE_KEYS[i] + "Desc"), 12.5f,
+        texts.addView(TrackingGroupSupport.text(c, t(ISSUE_KEYS[i] + "Desc"), 12f,
                 TrackingGroupSupport.MUTED, R.font.space_grotesk_regular));
         row.addView(texts);
 
