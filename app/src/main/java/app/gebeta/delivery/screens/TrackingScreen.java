@@ -94,7 +94,10 @@ public final class TrackingScreen extends BaseScreen {
         TextView message = courierCard.findViewById(R.id.courier_message);
         message.setText("✉");
         message.setContentDescription(t("tracking_msgCourierLabel"));
-        message.setOnClickListener(v -> s.openChat("courier", null));
+        message.setOnClickListener(v -> {
+            s.openChat("courier", null);
+            nav().go(app.gebeta.delivery.state.Screen.CHAT);
+        });
         TextView call = courierCard.findViewById(R.id.courier_call);
         call.setText("✆");
         call.setContentDescription(t("tracking_callCourierLabel"));
