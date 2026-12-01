@@ -71,15 +71,30 @@
             android:layout_height="wrap_content" />
     </LinearLayout>
 
-    <!-- Three overlapping photo cards with a sticker (React ob-stack). Positions approximate
-         the CSS percentages; rotations are set per slide in OnboardingScreen. -->
+    <!-- Three overlapping photo cards with a sticker (React ob-stack). Height is the React
+         clamp(230px, 38dvh, 380px) evaluated for this device (38% of 915 dp, within the clamp).
+         Card anchors follow the CSS percentages through guidelines; rotations are set per slide in
+         OnboardingScreen. -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/ob_stack"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
+        android:layout_height="348dp"
         android:layout_marginTop="20dp"
-        android:layout_marginBottom="18dp"
-        android:layout_weight="1.2">
+        android:layout_marginBottom="18dp">
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/ob_guide_top10"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            app:layout_constraintGuide_percent="0.10" />
+
+        <androidx.constraintlayout.widget.Guideline
+            android:id="@+id/ob_guide_left22"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintGuide_percent="0.22" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/ob_card0"
@@ -93,8 +108,7 @@
             app:layout_constraintHeight_percent="0.62"
             app:layout_constraintWidth_percent="0.58"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            android:layout_marginTop="24dp"
+            app:layout_constraintTop_toTopOf="@id/ob_guide_top10"
             android:rotation="-7">
 
             <ImageView
@@ -139,9 +153,8 @@
             app:strokeWidth="5dp"
             app:layout_constraintHeight_percent="0.48"
             app:layout_constraintWidth_percent="0.54"
-            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintStart_toStartOf="@id/ob_guide_left22"
             app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginStart="72dp"
             android:rotation="-2">
 
             <ImageView
@@ -152,11 +165,12 @@
                 android:scaleType="centerCrop" />
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Sticker pill (React .ob-sticker): paper glass fill, hairline border, bottom 8%, end 4%.
+             Fill, border and the tomato sparkle are set in OnboardingScreen. -->
         <TextView
             android:id="@+id/ob_sticker"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:drawablePadding="6dp"
             android:fontFamily="@font/space_grotesk_semibold"
             android:gravity="center_vertical"
             android:paddingStart="14dp"
@@ -167,15 +181,16 @@
             android:textSize="13sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            android:layout_marginBottom="26dp"
-            android:layout_marginEnd="12dp" />
+            android:layout_marginBottom="28dp"
+            android:layout_marginEnd="16dp" />
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- Slide copy (React ob-copy). -->
+    <!-- Slide copy (React ob-copy, flex: 1 so the button sits at the bottom). -->
     <LinearLayout
         android:id="@+id/ob_copy"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:orientation="vertical">
 
         <TextView

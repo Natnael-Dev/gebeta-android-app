@@ -2,6 +2,9 @@ package app.gebeta.delivery.screens;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -87,6 +90,14 @@ public class OnboardingScreen extends BaseScreen {
         desc = v.findViewById(R.id.ob_desc);
         next = v.findViewById(R.id.ob_next);
 
+        Context ctx = requireContext();
+        // Glass circle back button (React .glass-circle.small) instead of the pill background.
+        back.setBackground(AuthGroupSupport.shape(0xF5FFFDF8, AuthGroupSupport.dp(ctx, 22f),
+                0x1A15140F, AuthGroupSupport.dpi(ctx, 1f)));
+        // Sticker pill (React .ob-sticker): paper fill, hairline border.
+        sticker.setBackground(AuthGroupSupport.shape(0xEBFFFDF8, AuthGroupSupport.dp(ctx, 999f),
+                0x2415140F, AuthGroupSupport.dpi(ctx, 1f)));
+
         skip.setText(t("common.skip"));
         skip.setOnClickListener(x -> finish());
         back.setOnClickListener(x -> {
@@ -117,7 +128,10 @@ public class OnboardingScreen extends BaseScreen {
         kicker.setText(String.format(Locale.ROOT, "0%d — %s", index + 1, t(slide.kicker)));
         title.setText(t(slide.title));
         desc.setText(t(slide.desc));
-        sticker.setText("✦ " + t(slide.sticker));
+        // React sparkle icon (14px, tomato) in front of the sticker text.
+        SpannableString sticky = new SpannableString("✦ " + t(slide.sticker));
+        sticky.setSpan(new ForegroundColorSpan(0xFFFF4423), 0, 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        sticker.setText(sticky);
 
         for (int n = 0; n < images.length; n++) {
             String id = slide.images[n];
