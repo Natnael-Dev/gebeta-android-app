@@ -212,10 +212,15 @@ public final class OrderingGroupSupport {
             box.addView(iv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
         } else {
-            TextView t = text(c, badgeText(p), 11, R.color.gebeta_paper, R.font.space_grotesk_bold);
+            // Brand names do not fit a 34dp tile at 11sp; keep one line and shrink long labels.
+            String label = badgeText(p);
+            float labelSp = label.length() > 6 ? 7 : label.length() > 4 ? 8 : 10.5f;
+            TextView t = text(c, label, labelSp, R.color.gebeta_paper,
+                    R.font.space_grotesk_bold);
             t.setGravity(Gravity.CENTER);
+            t.setSingleLine(true);
             t.setTextColor(fg);
-            int pad = dp(c, 10);
+            int pad = dp(c, 2);
             t.setPadding(pad, 0, pad, 0);
             box.addView(t, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
@@ -720,9 +725,15 @@ public final class OrderingGroupSupport {
 
         card.addView(text(c, paymentLabel(c, pm), 24, R.color.gebeta_paper, R.font.syne_bold));
         String name = s.getProfile() == null ? "" : s.getProfile().name;
+        // React: holder name on the left, DEFAULT pill bottom-right on the same row.
+        LinearLayout bottom = new LinearLayout(c);
+        bottom.setOrientation(LinearLayout.HORIZONTAL);
+        bottom.setGravity(Gravity.CENTER_VERTICAL);
         TextView holder = text(c, name, 13, R.color.gebeta_paper, R.font.space_grotesk_regular);
         holder.setAlpha(0.85f);
-        card.addView(holder);
+        LinearLayout.LayoutParams hl = lp(0, ViewGroup.LayoutParams.WRAP_CONTENT);
+        hl.weight = 1;
+        bottom.addView(holder, hl);
         if (pm.id.equals(s.getPaymentId())) {
             TextView badge = text(c, T.get(c, "common.default"), 9.5f, R.color.gebeta_paper,
                     R.font.ibm_plex_mono_regular);
@@ -731,9 +742,9 @@ public final class OrderingGroupSupport {
             int pH = dp(c, 10);
             int pV = dp(c, 5);
             badge.setPadding(pH, pV, pH, pV);
-            card.addView(badge, lpMargin(c, ViewGroup.LayoutParams.WRAP_CONTENT,
-                    ViewGroup.LayoutParams.WRAP_CONTENT, 0, 8, 0, 0));
+            bottom.addView(badge, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }
+        card.addView(bottom, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return card;
     }
 }
