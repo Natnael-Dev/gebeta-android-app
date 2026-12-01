@@ -8,6 +8,7 @@
     <include layout="@layout/ordering_topbar" />
 
     <ScrollView
+        android:id="@+id/addr_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -57,12 +58,15 @@
                 android:background="@drawable/bg_card"
                 android:clipToOutline="true">
 
-                <View
+                <!-- React .map-pin-big: tomato pin icon, centred on the map. -->
+                <ImageView
                     android:id="@+id/addr_map_dot"
-                    android:layout_width="22dp"
-                    android:layout_height="22dp"
+                    android:layout_width="26dp"
+                    android:layout_height="26dp"
                     android:layout_gravity="center"
-                    android:background="@drawable/ordering_bg_eta" />
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_pin"
+                    android:tint="@color/gebeta_tomato" />
 
                 <TextView
                     android:id="@+id/addr_map_tag"
@@ -106,6 +110,6 @@
             android:id="@+id/addr_action"
             style="@style/Button.Gebeta.Ink"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="56dp" />
     </LinearLayout>
 </LinearLayout>

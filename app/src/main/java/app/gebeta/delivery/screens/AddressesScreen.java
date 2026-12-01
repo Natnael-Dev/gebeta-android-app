@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.List;
@@ -47,6 +48,11 @@ public class AddressesScreen extends BaseScreen implements AppStore.Listener {
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         bindTopbar(view, t("checkout.title"), v -> back(store(), nav()), null, null);
+        // React Header: the title only fades in once the page has scrolled.
+        TextView topbarTitle = view.findViewById(R.id.topbar_title);
+        topbarTitle.setAlpha(0f);
+        ScrollView scroll = view.findViewById(R.id.addr_scroll);
+        scroll.setOnScrollChangeListener((v, sx, sy, osx, osy) -> topbarTitle.setAlpha(sy > 0 ? 1f : 0f));
         stepsTrack = view.findViewById(R.id.steps_track);
         stepsCaption = view.findViewById(R.id.steps_caption);
         mapTag = view.findViewById(R.id.addr_map_tag);
