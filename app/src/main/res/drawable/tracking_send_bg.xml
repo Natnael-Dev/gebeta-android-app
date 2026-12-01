@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- React .send button: tomato circle with a paper send glyph. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_button_tomato" />
+    <item
+        android:drawable="@drawable/ic_send"
+        android:width="16dp"
+        android:height="16dp"
+        android:gravity="center" />
+</layer-list>

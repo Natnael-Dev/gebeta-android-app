@@ -17,6 +17,8 @@ import android.widget.EditText;
 import android.widget.HorizontalScrollView;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+
+import androidx.core.content.ContextCompat;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -77,7 +79,8 @@ public final class ChatScreen extends BaseScreen {
         scroll = view.findViewById(R.id.chat_scroll);
 
         TextView attach = view.findViewById(R.id.chat_attach);
-        attach.setText("+");
+        attach.setText("");
+        attach.setBackground(ContextCompat.getDrawable(c, R.drawable.tracking_attach_bg));
         attach.setContentDescription(t("chat_attach"));
         attach.setOnClickListener(v -> picker.launch("image/*"));
 
@@ -107,7 +110,8 @@ public final class ChatScreen extends BaseScreen {
         });
 
         send = view.findViewById(R.id.chat_send);
-        send.setText("➤");
+        send.setText("");
+        send.setBackground(ContextCompat.getDrawable(c, R.drawable.tracking_send_bg));
         send.setContentDescription(t("chat_send"));
         send.setOnClickListener(v -> send());
         updateSendState();
@@ -189,7 +193,10 @@ public final class ChatScreen extends BaseScreen {
 
         LinearLayout bubbles = root.findViewById(R.id.chat_bubbles);
         bubbles.removeAllViews();
-        int maxWidth = (int) (getResources().getDisplayMetrics().widthPixels * 0.78f);
+        // React .bubble max-width: 78% of the content width (screen minus the 18dp gutters).
+        int contentWidth = getResources().getDisplayMetrics().widthPixels
+                - 2 * TrackingGroupSupport.dp(c, 18);
+        int maxWidth = (int) (contentWidth * 0.78f) - 2 * TrackingGroupSupport.dp(c, 15);
         for (ChatEntry e : s.getMessages()) {
             boolean spaced = bubbles.getChildCount() > 0;
             bubbles.addView(buildBubble(c, e, rtl, maxWidth, spaced));
@@ -239,7 +246,7 @@ public final class ChatScreen extends BaseScreen {
         LinearLayout bubble = TrackingGroupSupport.box(c, LinearLayout.VERTICAL);
         bubble.setBackground(TrackingGroupSupport.bubble(c,
                 me ? TrackingGroupSupport.INK : TrackingGroupSupport.PAPER,
-                me ? 0 : TrackingGroupSupport.HAIR_STRONG, me, rtl));
+                me ? 0 : TrackingGroupSupport.CHIP_HAIR, me, rtl));
         int padH = TrackingGroupSupport.dp(c, 15);
         int padV = TrackingGroupSupport.dp(c, 11);
         bubble.setPadding(padH, padV, padH, padV);

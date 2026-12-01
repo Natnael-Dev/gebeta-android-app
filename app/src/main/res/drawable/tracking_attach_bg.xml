@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- React .glass-circle.small attach button: paper circle with the paperclip glyph. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/bg_pill" />
+    <item
+        android:drawable="@drawable/ic_paperclip"
+        android:width="18dp"
+        android:height="18dp"
+        android:gravity="center" />
+</layer-list>
