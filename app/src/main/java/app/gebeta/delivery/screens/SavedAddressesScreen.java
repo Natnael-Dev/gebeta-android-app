@@ -71,9 +71,9 @@ public final class SavedAddressesScreen extends BaseScreen implements AppStore.L
         for (int i = 0; i < addresses.size(); i++) {
             final Address x = addresses.get(i);
             boolean isDefault = x.id.equals(selectedId);
-            String glyph = "Work".equals(x.label) ? AccountGroupSupport.G_BAG
-                    : "Home".equals(x.label) ? AccountGroupSupport.G_HOME
-                    : AccountGroupSupport.G_PIN;
+            String glyph = "Work".equals(x.label) ? AccountGroupSupport.G_BAG_FILL
+                    : "Home".equals(x.label) ? AccountGroupSupport.G_HOME_FILL
+                    : AccountGroupSupport.G_PIN_FILL;
             String title = AccountGroupSupport.addressLabel(requireContext(), x.label)
                     + (isDefault ? " · " + t("common.default") : "");
             String detail = x.line1 + (x.apt == null || x.apt.isEmpty() ? "" : ", " + x.apt);

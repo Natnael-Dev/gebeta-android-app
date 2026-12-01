@@ -85,6 +85,10 @@ public final class AccountGroupSupport {
     public static final String G_GIFT = "❀";
     public static final String G_LOCATE = "◎";
     public static final String G_PHONE = "☏";
+    /** Fill-weight address icons (React SavedAddresses uses weight fill). Keys, not drawn text. */
+    public static final String G_HOME_FILL = "home_fill";
+    public static final String G_BAG_FILL = "bag_fill";
+    public static final String G_PIN_FILL = "pin_fill";
     public static final String G_SEARCH = "⌕";
     public static final String G_DOT = "●";
 
@@ -407,6 +411,9 @@ public final class AccountGroupSupport {
         if (glyph.equals(G_HELP)) return R.drawable.ic_acc_help;
         if (glyph.equals(G_MESSAGE)) return R.drawable.ic_acc_message;
         if (glyph.equals(G_PHONE)) return R.drawable.ic_acc_phone;
+        if (glyph.equals(G_HOME_FILL)) return R.drawable.ic_acc_home_fill;
+        if (glyph.equals(G_BAG_FILL)) return R.drawable.ic_acc_bag_fill;
+        if (glyph.equals(G_PIN_FILL)) return R.drawable.ic_acc_pin_fill;
         if (glyph.equals(G_LOGOUT)) return R.drawable.ic_acc_logout;
         return 0;
     }
