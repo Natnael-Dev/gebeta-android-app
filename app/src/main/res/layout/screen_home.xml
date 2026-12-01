@@ -48,8 +48,9 @@
                     android:layout_width="34dp"
                     android:layout_height="34dp"
                     android:gravity="center"
+                    android:background="@drawable/bg_button_tomato"
                     android:text="⌖"
-                    android:textColor="@color/white"
+                    android:textColor="@color/gebeta_paper"
                     android:textSize="16sp" />
 
                 <LinearLayout
@@ -296,7 +297,7 @@
             android:layout_marginStart="-18dp"
             android:layout_marginEnd="-18dp"
             android:layout_marginTop="16dp"
-            android:background="@color/gebeta_ink"
+            android:background="@drawable/bg_marquee"
             android:ellipsize="marquee"
             android:fontFamily="@font/space_grotesk_semibold"
             android:gravity="center_vertical"
@@ -304,7 +305,7 @@
             android:paddingStart="18dp"
             android:paddingEnd="18dp"
             android:singleLine="true"
-            android:textColor="@color/gebeta_paper"
+            android:textColor="@color/gebeta_ink"
             android:textSize="13sp" />
 
         <!-- Cuisine rail: circular photos, one per cuisine. Items are added in HomeScreen. -->

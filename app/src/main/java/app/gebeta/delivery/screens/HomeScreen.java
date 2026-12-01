@@ -290,12 +290,27 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         nav().go(Screen.TRACKING);
     }
 
-    private static String marqueeText() {
-        StringBuilder sb = new StringBuilder();
+    /** React Marquee: local word in bold ink, English in small muted caps, a tomato sparkle between items. */
+    private static CharSequence marqueeText() {
+        android.text.SpannableStringBuilder sb = new android.text.SpannableStringBuilder();
         for (String[] pair : MARQUEE) {
-            sb.append(pair[0]).append(' ').append(pair[1]).append("     ✦     ");
+            int start = sb.length();
+            sb.append(pair[0]);
+            sb.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), start, sb.length(),
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.append(" ");
+            int enStart = sb.length();
+            sb.append(pair[1].toUpperCase(java.util.Locale.ROOT));
+            sb.setSpan(new android.text.style.AbsoluteSizeSpan(10, true), enStart, sb.length(),
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.append("     ");
+            int sparkle = sb.length();
+            sb.append("✦");
+            sb.setSpan(new android.text.style.ForegroundColorSpan(0xFFFF4423), sparkle, sb.length(),
+                    android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.append("     ");
         }
-        return sb.toString();
+        return sb;
     }
 
     /** One circular photo per cuisine, from the first restaurant that serves it. */
@@ -337,9 +352,9 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
             TextView label = new TextView(ctx);
             label.setText(AuthGroupSupport.cuisineLabel(ctx, cuisine));
             label.setTextColor(COLOR_INK);
-            label.setTextSize(12f);
+            label.setTextSize(13f);
             label.setGravity(Gravity.CENTER);
-            label.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            label.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(ctx, R.font.space_grotesk_semibold));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     size, LinearLayout.LayoutParams.WRAP_CONTENT);
             lp.topMargin = AuthGroupSupport.dpi(ctx, 8f);
