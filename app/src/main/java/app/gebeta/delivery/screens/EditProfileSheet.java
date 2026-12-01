@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -69,6 +70,8 @@ public final class EditProfileSheet extends BottomSheetDialogFragment {
         Profile p = store().getProfile();
         avatar = p.avatar == null ? "" : p.avatar;
 
+        // Posted so the Material container's own surface is set first and this paper replaces it.
+        view.post(() -> AccountGroupSupport.applySheetPaper(requireDialog(), requireContext()));
         setText(view, R.id.sheet_title, T.get(ctx, "profile.editProfile"));
         TextView close = view.findViewById(R.id.sheet_close);
         close.setText(AccountGroupSupport.G_CLOSE);
@@ -76,9 +79,9 @@ public final class EditProfileSheet extends BottomSheetDialogFragment {
         AccountGroupSupport.styleGlassCircle(close);
         close.setOnClickListener(v -> dismiss());
 
-        TextView camera = view.findViewById(R.id.sheet_camera);
-        camera.setText(AccountGroupSupport.G_LOCATE);
+        ImageView camera = view.findViewById(R.id.sheet_camera);
         camera.setContentDescription(T.get(ctx, "editProfile.changePhoto"));
+        AccountGroupSupport.styleGlassCircle(camera);
         camera.setOnClickListener(v -> photoPicker.launch("image/*"));
 
         TextView remove = view.findViewById(R.id.sheet_remove_photo);
