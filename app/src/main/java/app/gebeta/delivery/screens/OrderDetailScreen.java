@@ -41,6 +41,12 @@ public final class OrderDetailScreen extends BaseScreen {
     }
 
     @Override
+    public void onViewCreated(View view, Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        TrackingGroupSupport.watchTopbarScroll(view, view.findViewById(R.id.od_scroll));
+    }
+
+    @Override
     public void onStart() {
         super.onStart();
         store().addListener(listener);
@@ -223,7 +229,8 @@ public final class OrderDetailScreen extends BaseScreen {
         }
         LinearLayout row = TrackingGroupSupport.box(c, LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, TrackingGroupSupport.dp(c, 11), 0, TrackingGroupSupport.dp(c, 11));
+        // React .costs p: 5px padding (rows are about 30px tall).
+        row.setPadding(0, TrackingGroupSupport.dp(c, 6), 0, TrackingGroupSupport.dp(c, 6));
         int color = discount ? TrackingGroupSupport.TOMATO_INK : TrackingGroupSupport.INK;
         TextView l = TrackingGroupSupport.text(c, label, total ? 16 : 14, color,
                 app.gebeta.delivery.R.font.space_grotesk_semibold);
