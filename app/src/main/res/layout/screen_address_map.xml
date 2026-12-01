@@ -25,15 +25,16 @@
         android:textColor="@color/gebeta_ink"
         android:textSize="20sp" />
 
-    <TextView
+    <!-- React center-pin: pin fill glyph, 34px, tomato. -->
+    <ImageView
         android:id="@+id/map_pin"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
         android:layout_gravity="center"
         android:layout_marginBottom="40dp"
-        android:text="&#x25CF;"
-        android:textColor="@color/gebeta_tomato"
-        android:textSize="34sp" />
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_map_pin"
+        android:tint="@color/gebeta_tomato" />
 
     <TextView
         android:id="@+id/map_locate"
@@ -41,7 +42,7 @@
         android:layout_height="44dp"
         android:layout_gravity="bottom|start"
         android:layout_marginStart="16dp"
-        android:layout_marginBottom="200dp"
+        android:layout_marginBottom="232dp"
         android:background="@drawable/bg_pill"
         android:gravity="center"
         android:textColor="@color/gebeta_ink"
@@ -53,7 +54,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="200dp"
+        android:layout_marginBottom="232dp"
         android:orientation="vertical">
 
         <LinearLayout
@@ -153,9 +154,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:fontFamily="@font/syne_bold"
+            android:fontFamily="@font/syne_extrabold"
+            android:letterSpacing="-0.03"
             android:textColor="@color/gebeta_ink"
-            android:textSize="24sp" />
+            android:textSize="26sp" />
 
         <TextView
             android:id="@+id/map_subtitle"

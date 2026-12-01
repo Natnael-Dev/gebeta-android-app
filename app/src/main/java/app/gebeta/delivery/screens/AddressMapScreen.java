@@ -57,24 +57,33 @@ public final class AddressMapScreen extends BaseScreen implements AppStore.Liste
         back.setOnClickListener(v -> nav().back());
 
         TextView locate = view.findViewById(R.id.map_locate);
-        locate.setText(AccountGroupSupport.G_LOCATE);
+        locate.setText(null);
+        locate.setCompoundDrawablesRelativeWithIntrinsicBounds(iconDrawable(R.drawable.ic_acc_locate), null, null, null);
         locate.setContentDescription(t("addresses.useCurrent"));
         AccountGroupSupport.styleGlassCircle(locate);
         locate.setOnClickListener(v -> useCurrentLocation());
 
-        bindNudge(R.id.nudge_n, "▲", " (N)", 0, -STEP);
-        bindNudge(R.id.nudge_w, "◀", " (W)", -STEP, 0);
-        bindNudge(R.id.nudge_e, "▶", " (E)", STEP, 0);
-        bindNudge(R.id.nudge_s, "▼", " (S)", 0, STEP);
+        bindNudge(R.id.nudge_n, R.drawable.ic_nudge_up, " (N)", 0, -STEP);
+        bindNudge(R.id.nudge_w, R.drawable.ic_nudge_left, " (W)", -STEP, 0);
+        bindNudge(R.id.nudge_e, R.drawable.ic_nudge_right, " (E)", STEP, 0);
+        bindNudge(R.id.nudge_s, R.drawable.ic_nudge_down, " (S)", 0, STEP);
 
         view.findViewById(R.id.map_confirm).setOnClickListener(v -> nav().go(Screen.ADDRESS_EDIT));
         ((TextView) view.findViewById(R.id.map_confirm)).setText(t("addresses.confirmLocation"));
         ((TextView) view.findViewById(R.id.map_kicker)).setText(t("addresses.deliveryPin"));
     }
 
-    private void bindNudge(int id, String glyph, String suffix, int dx, int dy) {
+    /** Vector icon tinted ink at 16dp (React arrow icons). */
+    private android.graphics.drawable.Drawable iconDrawable(int res) {
+        android.graphics.drawable.Drawable d = requireContext().getDrawable(res).mutate();
+        d.setTint(AccountGroupSupport.color(requireContext(), R.color.gebeta_ink));
+        return d;
+    }
+
+    private void bindNudge(int id, int res, String suffix, int dx, int dy) {
         TextView v = root.findViewById(id);
-        v.setText(glyph);
+        v.setText(null);
+        v.setCompoundDrawablesRelativeWithIntrinsicBounds(iconDrawable(res), null, null, null);
         v.setContentDescription(t("addresses.nudgeLabel") + suffix);
         AccountGroupSupport.styleGlassCircle(v);
         v.setOnClickListener(x -> nudge(dx, dy));
