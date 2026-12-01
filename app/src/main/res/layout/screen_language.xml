@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
@@ -38,7 +39,7 @@
                     style="@style/AccountGroup_Lede"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp" />
+                    android:layout_marginBottom="0dp" />
 
                 <LinearLayout
                     android:id="@+id/language_list"
@@ -49,13 +50,21 @@
         </ScrollView>
     </LinearLayout>
 
-    <Button
-        android:id="@+id/language_save"
-        style="@style/Button.Gebeta.Ink"
+    <!-- React .sticky-bar.glass-light: floating pill, 10dp inset, 56dp Save button inside. -->
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
-        android:layout_marginBottom="12dp" />
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_sticky_glass"
+        android:padding="10dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/language_save"
+            style="@style/Button.Gebeta.Ink"
+            android:layout_width="match_parent"
+            android:layout_height="56dp" />
+    </LinearLayout>
 </FrameLayout>
