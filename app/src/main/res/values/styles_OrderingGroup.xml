@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Button.Gebeta.Ghost" parent="Widget.AppCompat.Button.Borderless">
-        <item name="android:background">@null</item>
+    <style name="Button.Gebeta.Ghost" parent="Widget.Gebeta.Button.Outline">
         <item name="android:textColor">@color/gebeta_ink</item>
         <item name="android:fontFamily">@font/space_grotesk_semibold</item>
         <item name="android:minHeight">@dimen/ordering_button_min</item>

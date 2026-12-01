@@ -48,8 +48,7 @@
     </style>
 
     <!-- Text link: a Button with no background, 44dp touch target. -->
-    <style name="AuthGroup_Link" parent="Widget.AppCompat.Button.Borderless">
-        <item name="android:background">@null</item>
+    <style name="AuthGroup_Link" parent="Widget.Gebeta.Button.Link">
         <item name="android:fontFamily">@font/space_grotesk_semibold</item>
         <item name="android:textSize">13.5sp</item>
         <item name="android:textAllCaps">false</item>
@@ -64,8 +63,7 @@
     </style>
 
     <!-- Social button: paper pill with a hairline border. -->
-    <style name="AuthGroup_Social" parent="Widget.AppCompat.Button.Borderless">
-        <item name="android:background">@drawable/bg_pill</item>
+    <style name="AuthGroup_Social" parent="Widget.Gebeta.Button.Outline">
         <item name="android:fontFamily">@font/space_grotesk_semibold</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textAllCaps">false</item>
@@ -73,13 +71,12 @@
         <item name="android:minHeight">56dp</item>
     </style>
 
-    <style name="_Button_Butter" parent="Widget.AppCompat.Button.Borderless">
-        <item name="android:background">@drawable/bg_pill</item>
-        <item name="android:backgroundTint">@color/gebeta_butter</item>
+    <style name="_Button_Butter" parent="Widget.Gebeta.Button.Ink">
+        <item name="backgroundTint">@color/gebeta_butter</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
         <item name="android:fontFamily">@font/space_grotesk_semibold</item>
         <item name="android:textSize">15sp</item>
         <item name="android:textAllCaps">false</item>
-        <item name="android:textColor">@color/gebeta_ink</item>
         <item name="android:minHeight">@dimen/auth_button_min</item>
     </style>
 

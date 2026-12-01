@@ -52,8 +52,7 @@
         <item name="android:focusable">true</item>
     </style>
 
-    <style name="Button.TrackingGroup_Ghost" parent="Widget.AppCompat.Button">
-        <item name="android:background">@drawable/bg_pill</item>
+    <style name="Button.TrackingGroup_Ghost" parent="Widget.Gebeta.Button.Outline">
         <item name="android:textColor">@color/gebeta_ink</item>
         <item name="android:fontFamily">@font/space_grotesk_semibold</item>
         <item name="android:minHeight">52dp</item>

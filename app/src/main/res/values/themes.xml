@@ -9,6 +9,8 @@
         <item name="android:statusBarColor">@color/gebeta_ink</item>
         <item name="android:navigationBarColor">@color/gebeta_ink</item>
         <item name="android:windowLightStatusBar">false</item>
+        <!-- Every plain Button uses the ink pill unless its layout sets a style. -->
+        <item name="materialButtonStyle">@style/Widget.Gebeta.Button.Ink</item>
     </style>
 
     <style name="Theme.Gebeta" parent="Base.Theme.Gebeta" />

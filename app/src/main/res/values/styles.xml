@@ -29,18 +29,53 @@
         <item name="android:textColor">@color/gebeta_muted</item>
     </style>
 
-    <style name="Button.Gebeta.Ink" parent="Widget.AppCompat.Button">
-        <item name="android:background">@drawable/bg_button_ink</item>
+    <!--
+        Buttons are MaterialButton under the Material3 theme. Colour comes from app:backgroundTint
+        (not android:backgroundTint and not the theme's colorPrimary), so every variant sets it here.
+        Pill shape = React .btn (border-radius 999px), height 52dp, Space Grotesk 16sp, no all caps.
+    -->
+    <style name="Widget.Gebeta.Button.Ink" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/gebeta_ink</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="strokeWidth">0dp</item>
+        <item name="rippleColor">#33FFFDF8</item>
         <item name="android:textColor">@color/gebeta_paper</item>
         <item name="android:fontFamily">@font/space_grotesk_semibold</item>
         <item name="android:minHeight">52dp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:textSize">16sp</item>
     </style>
-    <style name="Button.Gebeta.Tomato" parent="Button.Gebeta.Ink">
-        <item name="android:background">@drawable/bg_button_tomato</item>
-        <item name="android:textColor">@color/gebeta_paper</item>
+    <style name="Widget.Gebeta.Button.Tomato" parent="Widget.Gebeta.Button.Ink">
+        <item name="backgroundTint">@color/gebeta_tomato</item>
     </style>
+    <!-- Text link (React .link): no fill, cobalt label, 44dp hit area. -->
+    <style name="Widget.Gebeta.Button.Link" parent="Widget.Material3.Button.TextButton">
+        <item name="backgroundTint">@android:color/transparent</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="rippleColor">#1A2448FF</item>
+        <item name="android:textColor">@color/gebeta_cobalt</item>
+        <item name="android:fontFamily">@font/space_grotesk_semibold</item>
+        <item name="android:textSize">13.5sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:minWidth">44dp</item>
+    </style>
+    <!-- Outlined paper pill (React ghost / social): paper fill, hairline border, ink label. -->
+    <style name="Widget.Gebeta.Button.Outline" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="backgroundTint">@color/gebeta_paper</item>
+        <item name="strokeColor">@color/gebeta_hair_2</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="rippleColor">#1A15140F</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:fontFamily">@font/space_grotesk_semibold</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Button.Gebeta.Ink" parent="Widget.Gebeta.Button.Ink" />
+    <style name="Button.Gebeta.Tomato" parent="Widget.Gebeta.Button.Tomato" />
 
     <style name="Field.Gebeta" parent="Widget.AppCompat.EditText">
         <item name="android:background">@drawable/bg_pill</item>
