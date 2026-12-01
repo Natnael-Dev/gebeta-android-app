@@ -318,11 +318,11 @@ public final class TrackingGroupSupport {
     public static View sectionHead(Context c, String title, String action, View.OnClickListener onAction) {
         LinearLayout row = box(c, LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(c, 22), 0, dp(c, 10));
-        TextView t = text(c, title, 20, INK, R.font.syne_bold);
+        row.setPadding(0, dp(c, 20), 0, dp(c, 10));
+        TextView t = text(c, title, 19, INK, R.font.syne_bold);
         row.addView(t, new LinearLayout.LayoutParams(0, ViewGroupLp.WRAP, 1f));
         if (action != null) {
-            TextView a = text(c, action, 13, INK, R.font.space_grotesk_semibold);
+            TextView a = text(c, action, 13, COBALT, R.font.space_grotesk_semibold);
             a.setMinHeight(dp(c, 44));
             a.setGravity(android.view.Gravity.CENTER_VERTICAL);
             a.setPadding(dp(c, 8), 0, 0, 0);
@@ -543,7 +543,12 @@ public final class TrackingGroupSupport {
                                      Consumer<Order> onOpen) {
         list.removeAllViews();
         for (int i = 0; i < orders.size(); i++) {
-            if (i > 0) list.addView(hairline(list.getContext()), lp(ViewGroupLp.MATCH, dp(list.getContext(), 1)));
+            if (i > 0) {
+                // React .order-row + .order-row::before: hairline starts after the 56px thumb (82px).
+                LinearLayout.LayoutParams hp = lp(ViewGroupLp.MATCH, dp(list.getContext(), 1));
+                hp.setMarginStart(dp(list.getContext(), 82));
+                list.addView(hairline(list.getContext()), hp);
+            }
             View row = inflateOrderRow(inflater, list);
             bindOrderRow(row, orders.get(i), onOpen);
             list.addView(row);

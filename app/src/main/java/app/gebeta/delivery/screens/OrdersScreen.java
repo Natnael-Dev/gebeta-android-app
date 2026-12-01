@@ -67,7 +67,6 @@ public final class OrdersScreen extends BaseScreen {
         View idle = root.findViewById(R.id.orders_idle);
         if (active.isEmpty()) {
             idle.setVisibility(View.VISIBLE);
-            ((TextView) root.findViewById(R.id.orders_idle_icon)).setText("◉");
             ((TextView) root.findViewById(R.id.orders_idle_title)).setText(t("orders_idleTitle"));
             ((TextView) root.findViewById(R.id.orders_idle_text)).setText(t("orders_idleText"));
             TextView action = root.findViewById(R.id.orders_idle_action);
@@ -89,7 +88,7 @@ public final class OrdersScreen extends BaseScreen {
                 v -> nav().go(Screen.HISTORY)));
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackgroundResource(R.drawable.bg_card);
+        card.setBackgroundResource(R.drawable.tracking_card_list);
         pastSlot.addView(card, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         List<Order> shown = new ArrayList<>(past.subList(0, Math.min(PAST_LIMIT, past.size())));
