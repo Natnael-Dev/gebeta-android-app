@@ -266,6 +266,12 @@ public final class AccountGroupSupport {
             return this;
         }
 
+        /** Rows that are whole-row selectors without a disclosure chevron (React .select-row). */
+        public Row noChevron() {
+            this.chevron = false;
+            return this;
+        }
+
         public Row toggle(boolean on) {
             this.hasToggle = true;
             this.toggleOn = on;
@@ -411,6 +417,7 @@ public final class AccountGroupSupport {
         if (glyph.equals(G_HELP)) return R.drawable.ic_acc_help;
         if (glyph.equals(G_MESSAGE)) return R.drawable.ic_acc_message;
         if (glyph.equals(G_PHONE)) return R.drawable.ic_acc_phone;
+        if (glyph.equals(G_LOCATE)) return R.drawable.ic_acc_locate;
         if (glyph.equals(G_HOME_FILL)) return R.drawable.ic_acc_home_fill;
         if (glyph.equals(G_BAG_FILL)) return R.drawable.ic_acc_bag_fill;
         if (glyph.equals(G_PIN_FILL)) return R.drawable.ic_acc_pin_fill;

@@ -52,8 +52,11 @@ public final class AddressSearchScreen extends BaseScreen {
         AccountGroupSupport.bindTopbar(view, t("addresses.new"), store().isRtl(), () -> nav().back());
         ((TextView) view.findViewById(R.id.screen_title)).setText(t("addresses.find"));
 
+        // React .search-field icon: search glyph in muted ink, drawn as a vector.
         TextView icon = view.findViewById(R.id.search_icon);
-        icon.setText(AccountGroupSupport.G_SEARCH);
+        android.graphics.drawable.Drawable search = requireContext().getDrawable(R.drawable.ic_acc_search).mutate();
+        search.setTint(AccountGroupSupport.color(requireContext(), R.color.gebeta_muted));
+        icon.setCompoundDrawablesRelativeWithIntrinsicBounds(search, null, null, null);
 
         EditText input = view.findViewById(R.id.search_input);
         input.setHint(t("addresses.searchPlaceholder"));
@@ -98,7 +101,8 @@ public final class AddressSearchScreen extends BaseScreen {
         AccountGroupSupport.addRows(requireContext(), locate,
                 new Row(AccountGroupSupport.G_LOCATE, "cobalt", t("addresses.useCurrent"))
                         .detail(geoError ? t("location.unavailable") : t("location.gpsHint"))
-                        .onClick(this::useCurrentLocation));
+                        .onClick(this::useCurrentLocation)
+                        .noChevron());
 
         String trimmed = query.trim();
         TextView label = root.findViewById(R.id.results_label);
