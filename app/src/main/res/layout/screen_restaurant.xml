@@ -18,7 +18,7 @@
             <!-- React: .hero with hero-shade and hero-actions -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="@dimen/discovery_hero_height"
+                android:layout_height="244dp"
                 android:background="#FFDDD6C6">
 
                 <ImageView
@@ -44,8 +44,8 @@
                     android:orientation="horizontal">
 
                     <TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
+                        android:layout_width="@dimen/discovery_touch"
+                        android:layout_height="@dimen/discovery_touch"
                         android:id="@+id/hero_back"
                         style="@style/_Glass_Circle"
                         android:clickable="true"
@@ -60,8 +60,8 @@
                         android:layout_weight="1" />
 
                     <TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
+                        android:layout_width="@dimen/discovery_touch"
+                        android:layout_height="@dimen/discovery_touch"
                         android:id="@+id/hero_fav"
                         style="@style/_Glass_Circle"
                         android:clickable="true"
@@ -95,7 +95,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:fontFamily="@font/syne_bold"
-                    android:textSize="30sp"
+                    android:textSize="25sp"
                     android:textColor="@color/gebeta_ink" />
 
                 <TextView
@@ -123,6 +123,9 @@
     android:layout_height="wrap_content"
                             android:id="@+id/venue_rating"
                             style="@style/DiscoveryGroup_Chip"
+                            android:minHeight="33dp"
+                            android:paddingStart="11dp"
+                            android:paddingEnd="11dp"
                             android:background="@drawable/bg_discovery_rating"
                             android:textSize="12.5sp" />
 
@@ -131,6 +134,9 @@
     android:layout_height="wrap_content"
                             android:id="@+id/venue_time"
                             style="@style/DiscoveryGroup_Chip"
+                            android:minHeight="33dp"
+                            android:paddingStart="11dp"
+                            android:paddingEnd="11dp"
                             android:layout_marginStart="6dp"
                             android:background="@drawable/bg_discovery_rating"
                             android:textSize="12.5sp" />
@@ -140,6 +146,9 @@
     android:layout_height="wrap_content"
                             android:id="@+id/venue_fee"
                             style="@style/DiscoveryGroup_Chip"
+                            android:minHeight="33dp"
+                            android:paddingStart="11dp"
+                            android:paddingEnd="11dp"
                             android:layout_marginStart="6dp"
                             android:background="@drawable/bg_discovery_rating"
                             android:textSize="12.5sp" />

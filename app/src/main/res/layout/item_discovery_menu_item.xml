@@ -78,8 +78,8 @@
     </LinearLayout>
 
     <TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
+        android:layout_width="@dimen/discovery_touch"
+        android:layout_height="@dimen/discovery_touch"
         android:id="@+id/menu_quick_add"
         style="@style/_Glass_Circle"
         android:layout_gravity="bottom|end"
