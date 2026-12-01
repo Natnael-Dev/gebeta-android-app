@@ -1,11 +1,15 @@
 package app.gebeta.delivery.screens;
 
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 import java.util.Locale;
 
@@ -35,6 +39,7 @@ import static app.gebeta.delivery.screens.AccountGroupSupport.G_TRANSLATE;
 import static app.gebeta.delivery.screens.AccountGroupSupport.addRows;
 import static app.gebeta.delivery.screens.AccountGroupSupport.addTiles;
 import static app.gebeta.delivery.screens.AccountGroupSupport.bindAvatar;
+import static app.gebeta.delivery.screens.AccountGroupSupport.iconFor;
 import static app.gebeta.delivery.screens.AccountGroupSupport.money;
 import static app.gebeta.delivery.screens.AccountGroupSupport.styleGlassCircle;
 import app.gebeta.delivery.screens.AccountGroupSupport.Row;
@@ -54,8 +59,9 @@ public final class ProfileScreen extends BaseScreen implements AppStore.Listener
     public void onViewCreated(View view, Bundle state) {
         super.onViewCreated(view, state);
         root = view;
-        TextView settings = view.findViewById(R.id.profile_settings);
-        settings.setText(G_GEAR);
+        ImageView settings = view.findViewById(R.id.profile_settings);
+        settings.setImageDrawable(iconFor(requireContext(), G_GEAR,
+                ContextCompat.getColor(requireContext(), R.color.gebeta_ink)));
         settings.setContentDescription(t("profile.settings"));
         styleGlassCircle(settings);
         settings.setOnClickListener(v -> nav().go(Screen.SETTINGS));
@@ -104,7 +110,16 @@ public final class ProfileScreen extends BaseScreen implements AppStore.Listener
         setText(R.id.profile_name, profile.name);
         setText(R.id.profile_email, profile.email);
         setText(R.id.profile_member_since, t("profile.memberSince"));
-        setText(R.id.profile_edit, G_EDIT + "  " + t("profile.editProfile"));
+        TextView edit = root.findViewById(R.id.profile_edit);
+        edit.setText(t("profile.editProfile"));
+        Drawable pencil = iconFor(requireContext(), G_EDIT,
+                ContextCompat.getColor(requireContext(), R.color.gebeta_ink));
+        if (pencil != null) {
+            int px = Math.round(15 * getResources().getDisplayMetrics().density);
+            pencil.setBounds(0, 0, px, px);
+        }
+        edit.setCompoundDrawablesRelative(pencil, null, null, null);
+        edit.setCompoundDrawablePadding(Math.round(7 * getResources().getDisplayMetrics().density));
 
         setText(R.id.stat_value_delivered, String.valueOf(club.deliveredCount));
         setText(R.id.stat_label_delivered, t("profile.delivered"));

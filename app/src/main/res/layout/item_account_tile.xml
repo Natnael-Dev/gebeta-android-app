@@ -10,13 +10,14 @@
     android:orientation="vertical"
     android:padding="16dp">
 
-    <TextView
+    <ImageView
         android:id="@+id/tile_icon"
         android:layout_width="38dp"
         android:layout_height="38dp"
         android:layout_marginBottom="10dp"
-        android:gravity="center"
-        android:textSize="16sp" />
+        android:contentDescription="@null"
+        android:padding="9dp"
+        android:scaleType="fitCenter" />
 
     <TextView
         android:id="@+id/tile_title"

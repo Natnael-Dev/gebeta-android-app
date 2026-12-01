@@ -7,6 +7,7 @@ import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.location.Location;
 import android.location.LocationListener;
@@ -285,7 +286,7 @@ public final class AccountGroupSupport {
 
     private static void bindRow(Context ctx, View v, Row r) {
         FrameLayout box = v.findViewById(R.id.row_icon_box);
-        TextView icon = v.findViewById(R.id.row_icon);
+        ImageView icon = v.findViewById(R.id.row_icon);
         TextView title = v.findViewById(R.id.row_title);
         TextView detail = v.findViewById(R.id.row_detail);
         TextView value = v.findViewById(R.id.row_value);
@@ -297,8 +298,7 @@ public final class AccountGroupSupport {
         if (r.glyph != null) {
             box.setVisibility(View.VISIBLE);
             box.setBackground(iconBackground(ctx, r.tone));
-            icon.setText(r.glyph);
-            icon.setTextColor(iconTextColor(ctx, r.tone));
+            icon.setImageDrawable(iconFor(ctx, r.glyph, iconTextColor(ctx, r.tone)));
         } else {
             box.setVisibility(View.GONE);
         }
@@ -369,6 +369,31 @@ public final class AccountGroupSupport {
         return shape(ctx, bg, 11);
     }
 
+    /** Maps a glyph key used by Row and Tile to the React icon drawable; null when unmapped. */
+    static Drawable iconFor(Context ctx, String glyph, int tint) {
+        int res = iconRes(glyph);
+        if (res == 0) return null;
+        Drawable d = ctx.getDrawable(res).mutate();
+        d.setTint(tint);
+        return d;
+    }
+
+    private static int iconRes(String glyph) {
+        if (glyph == null) return 0;
+        if (glyph.equals(G_GEAR)) return R.drawable.ic_acc_gear;
+        if (glyph.equals(G_EDIT)) return R.drawable.ic_acc_edit;
+        if (glyph.equals(G_ORDERS) || glyph.equals(G_REPORT)) return R.drawable.ic_acc_receipt;
+        if (glyph.equals(G_HEART)) return R.drawable.ic_acc_heart;
+        if (glyph.equals(G_PIN)) return R.drawable.ic_acc_pin;
+        if (glyph.equals(G_CARD)) return R.drawable.ic_acc_card;
+        if (glyph.equals(G_BELL)) return R.drawable.ic_acc_bell;
+        if (glyph.equals(G_TRANSLATE)) return R.drawable.ic_acc_globe;
+        if (glyph.equals(G_HELP)) return R.drawable.ic_acc_help;
+        if (glyph.equals(G_MESSAGE)) return R.drawable.ic_acc_message;
+        if (glyph.equals(G_LOGOUT)) return R.drawable.ic_acc_logout;
+        return 0;
+    }
+
     private static int iconTextColor(Context ctx, String tone) {
         if ("butter".equals(tone)) return color(ctx, R.color.gebeta_ink);
         if ("ink".equals(tone)) return color(ctx, R.color.gebeta_paper);
@@ -409,10 +434,9 @@ public final class AccountGroupSupport {
                 if (j < tiles.length) {
                     Tile t = tiles[j];
                     View v = inflater.inflate(R.layout.item_account_tile, rowView, false);
-                    TextView icon = v.findViewById(R.id.tile_icon);
-                    icon.setText(t.glyph);
+                    ImageView icon = v.findViewById(R.id.tile_icon);
+                    icon.setImageDrawable(iconFor(ctx, t.glyph, color(ctx, R.color.gebeta_butter)));
                     icon.setBackground(shape(ctx, color(ctx, R.color.gebeta_ink), 12));
-                    icon.setTextColor(color(ctx, R.color.gebeta_butter));
                     ((TextView) v.findViewById(R.id.tile_title)).setText(t.title);
                     ((TextView) v.findViewById(R.id.tile_detail)).setText(t.detail);
                     v.setBackground(shape(ctx, color(ctx, R.color.gebeta_paper), 22));
