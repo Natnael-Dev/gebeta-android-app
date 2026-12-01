@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Explore tab. React: DiscoveryScreens.tsx Explore (.screen.tab-screen). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/explore_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingStart="@dimen/discovery_screen_px"
+    android:paddingEnd="@dimen/discovery_screen_px"
+    android:paddingTop="16dp"
+    android:paddingBottom="128dp"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/explore_title"
+            style="@style/DiscoveryGroup_Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/explore_title" />
+
+        <!-- React: .search-field.glass-light -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/discovery_search_height"
+            android:layout_marginBottom="14dp"
+            android:background="@drawable/bg_discovery_glass_light"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="6dp">
+
+            <TextView
+                android:id="@+id/explore_search_icon"
+                android:layout_width="20dp"
+                android:layout_height="wrap_content"
+                android:text="&#x2315;"
+                style="@style/DiscoveryGroup_Glyph"
+                android:textSize="20sp"
+                android:importantForAccessibility="no" />
+
+            <EditText
+                android:id="@+id/explore_search_input"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:fontFamily="@font/space_grotesk_regular"
+                android:hint="@string/explore_searchPlaceholder"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:singleLine="true"
+                android:textColor="@color/gebeta_ink"
+                android:textColorHint="@color/gebeta_muted"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/explore_clear"
+                android:layout_width="@dimen/discovery_touch"
+                android:layout_height="@dimen/discovery_touch"
+                android:contentDescription="@string/common_clear"
+                android:gravity="center"
+                android:text="&#x2715;"
+                android:textSize="15sp"
+                android:textColor="@color/gebeta_ink_2"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- React: .chips (horizontal scroll). Cuisine chips are added in code. -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/explore_chips"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingTop="2dp"
+                android:paddingBottom="8dp" />
+        </HorizontalScrollView>
+
+        <FrameLayout
+            android:id="@+id/explore_dish_slot"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <FrameLayout
+            android:id="@+id/explore_results_head"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:id="@+id/explore_results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <FrameLayout
+            android:id="@+id/explore_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</ScrollView>

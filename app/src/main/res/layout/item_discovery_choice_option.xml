@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DiscoveryGroup choice option row (radio or checkbox). React: ui.tsx Choice > button. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/choice_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="50dp"
+    android:orientation="vertical">
+
+    <View
+        android:id="@+id/choice_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/gebeta_hair"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp">
+
+        <View
+            android:id="@+id/choice_indicator"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:background="@drawable/bg_discovery_radio"
+            android:importantForAccessibility="no" />
+
+        <TextView
+            android:id="@+id/choice_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/space_grotesk_medium"
+            android:textSize="14.5sp"
+            android:textColor="@color/gebeta_ink" />
+
+        <TextView
+            android:id="@+id/choice_price"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/space_grotesk_regular"
+            android:textSize="13sp"
+            android:textColor="@color/gebeta_muted" />
+    </LinearLayout>
+</LinearLayout>

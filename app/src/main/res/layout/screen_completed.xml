@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- React Completed: delivered badge, title, rating with words, tags, note, submit. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gebeta_cream"
+    android:orientation="vertical">
+
+    <!-- No active order: header and the shared empty state. -->
+    <LinearLayout
+        android:id="@+id/completed_empty"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <include layout="@layout/tracking_topbar" />
+
+        <include layout="@layout/tracking_empty" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/completed_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/completed_root"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="@dimen/tracking_pad"
+            android:paddingEnd="@dimen/tracking_pad"
+            android:paddingTop="40dp"
+            android:paddingBottom="24dp">
+
+            <FrameLayout
+                android:id="@+id/completed_check_slot"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:layout_marginBottom="22dp" />
+
+            <TextView
+                android:id="@+id/completed_kicker"
+                style="@style/TrackingGroup_Kicker"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/completed_title"
+                style="@style/TrackingGroup_Display"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center" />
+
+            <TextView
+                android:id="@+id/completed_lede"
+                style="@style/TrackingGroup_Lede"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center" />
+
+            <FrameLayout
+                android:id="@+id/completed_art"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="16dp">
+
+                <ImageView
+                    android:id="@+id/completed_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@null" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:id="@+id/completed_stars"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="14dp"
+                android:orientation="horizontal" />
+
+            <LinearLayout
+                android:id="@+id/completed_review"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/completed_rating_word"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:fontFamily="@font/space_grotesk_semibold"
+                    android:gravity="center"
+                    android:textColor="@color/gebeta_muted"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:id="@+id/completed_tags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/completed_note_label"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/space_grotesk_semibold"
+                        android:textColor="@color/gebeta_muted"
+                        android:textSize="12.5sp" />
+
+                    <EditText
+                        android:id="@+id/completed_note"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@null"
+                        android:fontFamily="@font/space_grotesk_regular"
+                        android:gravity="top|start"
+                        android:minLines="3"
+                        android:textColor="@color/gebeta_ink"
+                        android:textSize="15sp" />
+                </LinearLayout>
+
+                <Button
+                    android:id="@+id/completed_submit"
+                    style="@style/Button.Gebeta.Ink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp" />
+
+                <Button
+                    android:id="@+id/completed_done_review"
+                    style="@style/Button.TrackingGroup_Ghost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/completed_actions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <Button
+                    android:id="@+id/completed_rate"
+                    style="@style/Button.Gebeta.Ink"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <Button
+                    android:id="@+id/completed_done"
+                    style="@style/Button.TrackingGroup_Ghost"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

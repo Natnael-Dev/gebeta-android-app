@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gebeta_cream"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/screen_container"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- Main tab bar (React TabBar): visible only on the five tab screens. -->
+    <LinearLayout
+        android:id="@+id/tab_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/gebeta_paper"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="10dp"
+        android:visibility="gone">
+
+        <TextView android:id="@+id/tab_home" style="@style/GebetaTabItem" android:text="@string/nav_home" />
+        <TextView android:id="@+id/tab_explore" style="@style/GebetaTabItem" android:text="@string/nav_explore" />
+        <TextView android:id="@+id/tab_orders" style="@style/GebetaTabItem" android:text="@string/nav_orders" />
+        <TextView android:id="@+id/tab_favorites" style="@style/GebetaTabItem" android:text="@string/nav_saved" />
+        <TextView android:id="@+id/tab_profile" style="@style/GebetaTabItem" android:text="@string/nav_profile" />
+        <TextView android:id="@+id/tab_bag" style="@style/GebetaTabItem" android:text="@string/nav_bag" />
+
+    </LinearLayout>
+
+</LinearLayout>

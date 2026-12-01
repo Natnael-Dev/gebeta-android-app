@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- React courier card (TrackingScreens.tsx). Inflated once and moved between states. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="12dp"
+    android:background="@drawable/bg_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <TextView
+        android:id="@+id/courier_avatar"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:fontFamily="@font/space_grotesk_bold"
+        android:gravity="center"
+        android:text="DM"
+        android:textColor="@color/gebeta_ink"
+        android:textSize="15sp" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/courier_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/ibm_plex_mono_regular"
+            android:textAllCaps="true"
+            android:textColor="@color/gebeta_muted"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/courier_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:fontFamily="@font/space_grotesk_semibold"
+            android:text="Dawit M."
+            android:textColor="@color/gebeta_ink"
+            android:textSize="15sp" />
+
+        <TextView
+            android:id="@+id/courier_stats"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/space_grotesk_regular"
+            android:textColor="@color/gebeta_muted"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/courier_message"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/bg_pill"
+        android:gravity="center"
+        android:textColor="@color/gebeta_ink"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/courier_call"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/bg_pill"
+        android:gravity="center"
+        android:textColor="@color/gebeta_ink"
+        android:textSize="16sp" />
+</LinearLayout>

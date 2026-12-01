@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Large page title (React .large-title): Syne 800, 32sp on phones. -->
+    <style name="AccountGroup_LargeTitle">
+        <item name="android:fontFamily">@font/syne_bold</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
+    <!-- Section label (React .group-label): mono, uppercase, muted. -->
+    <style name="AccountGroup_GroupLabel">
+        <item name="android:fontFamily">@font/ibm_plex_mono_regular</item>
+        <item name="android:textSize">10.5sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.14</item>
+        <item name="android:textColor">@color/gebeta_muted</item>
+        <item name="android:layout_marginTop">24dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:layout_marginStart">6dp</item>
+        <item name="android:layout_marginEnd">6dp</item>
+    </style>
+
+    <!-- Form field label above an input (React Field label). -->
+    <style name="AccountGroup_FieldLabel">
+        <item name="android:fontFamily">@font/space_grotesk_semibold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/gebeta_ink_2</item>
+        <item name="android:layout_marginTop">14dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+    </style>
+
+    <!-- Paragraph text under titles (React .lede). -->
+    <style name="AccountGroup_Lede">
+        <item name="android:fontFamily">@font/space_grotesk_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+        <item name="android:textColor">@color/gebeta_muted</item>
+    </style>
+
+    <!-- Inline validation message under a field. -->
+    <style name="AccountGroup_FieldError">
+        <item name="android:fontFamily">@font/space_grotesk_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/gebeta_tomato_ink</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <!-- Card title and body text inside a card list. -->
+    <style name="AccountGroup_Card">
+        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:clipToOutline">true</item>
+        <item name="android:layout_marginBottom">12dp</item>
+    </style>
+</resources>

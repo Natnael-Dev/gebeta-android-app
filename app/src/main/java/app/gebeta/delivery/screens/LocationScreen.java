@@ -1,0 +1,183 @@
+package app.gebeta.delivery.screens;
+
+import android.Manifest;
+import android.annotation.SuppressLint;
+import android.content.Context;
+import android.content.pm.PackageManager;
+import android.graphics.drawable.GradientDrawable;
+import android.location.Location;
+import android.location.LocationManager;
+import android.os.Bundle;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ProgressBar;
+import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
+
+import java.util.Locale;
+
+import app.gebeta.delivery.R;
+import app.gebeta.delivery.domain.Address;
+import app.gebeta.delivery.domain.Draft;
+import app.gebeta.delivery.state.Screen;
+import app.gebeta.delivery.ui.BaseScreen;
+
+/**
+ * Port of Location in AuthScreens.tsx: use the current position, or enter the address manually.
+ * The current position is the last known fix from LocationManager (React asks for a fresh one).
+ */
+public class LocationScreen extends BaseScreen {
+
+    private static final int REQ_LOCATION = 4410;
+
+    private boolean loading;
+    private TextView error;
+    private ProgressBar progress;
+    private Button useCurrent;
+    private Button manual;
+
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle saved) {
+        return inflater.inflate(R.layout.screen_location, container, false);
+    }
+
+    @Override
+    public void onViewCreated(View v, Bundle saved) {
+        super.onViewCreated(v, saved);
+        Context ctx = requireContext();
+
+        int ringColor = 0x66FF4423;
+        int stroke = AuthGroupSupport.dpi(ctx, 1.5f);
+        for (int id : new int[] {R.id.loc_ring0, R.id.loc_ring1, R.id.loc_ring2}) {
+            GradientDrawable ring = new GradientDrawable();
+            ring.setShape(GradientDrawable.OVAL);
+            ring.setColor(0x00000000);
+            ring.setStroke(stroke, ringColor);
+            v.findViewById(id).setBackground(ring);
+        }
+        TextView pin = v.findViewById(R.id.loc_pin);
+        pin.setText("⌖");
+        pin.setBackground(AuthGroupSupport.shape(0xE6FFFDF8, AuthGroupSupport.dp(ctx, 34f),
+                0x1F15140F, AuthGroupSupport.dpi(ctx, 1f)));
+
+        ((TextView) v.findViewById(R.id.loc_kicker)).setText(t("location.kicker"));
+        ((TextView) v.findViewById(R.id.loc_title)).setText(t("location.title"));
+        ((TextView) v.findViewById(R.id.loc_lede)).setText(t("location.subtitle"));
+
+        error = v.findViewById(R.id.loc_error);
+        error.setText(t("location.error"));
+        progress = v.findViewById(R.id.loc_progress);
+
+        useCurrent = v.findViewById(R.id.loc_use_current);
+        useCurrent.setText(t("location.useCurrent"));
+        useCurrent.setOnClickListener(x -> requestLocation());
+
+        manual = v.findViewById(R.id.loc_manual);
+        manual.setText(t("location.enterManual"));
+        manual.setOnClickListener(x -> enterManually());
+    }
+
+    private void requestLocation() {
+        if (loading) {
+            return;
+        }
+        Context ctx = requireContext();
+        boolean fine = ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_FINE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+        boolean coarse = ContextCompat.checkSelfPermission(ctx, Manifest.permission.ACCESS_COARSE_LOCATION)
+                == PackageManager.PERMISSION_GRANTED;
+        if (fine || coarse) {
+            readPosition();
+        } else {
+            requestPermissions(new String[] {
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.ACCESS_COARSE_LOCATION}, REQ_LOCATION);
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQ_LOCATION || !isAdded()) {
+            return;
+        }
+        boolean granted = false;
+        for (int r : grantResults) {
+            if (r == PackageManager.PERMISSION_GRANTED) {
+                granted = true;
+            }
+        }
+        if (granted) {
+            readPosition();
+        } else {
+            fail();
+        }
+    }
+
+    @SuppressLint("MissingPermission")
+    private void readPosition() {
+        setLoading(true);
+        Context ctx = requireContext();
+        Location best = null;
+        try {
+            LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
+            if (lm != null) {
+                for (String provider : lm.getProviders(true)) {
+                    Location l = lm.getLastKnownLocation(provider);
+                    if (l != null && (best == null || l.getTime() > best.getTime())) {
+                        best = l;
+                    }
+                }
+            }
+        } catch (SecurityException e) {
+            best = null;
+        }
+        if (best == null) {
+            fail();
+        } else {
+            succeed(best.getLatitude(), best.getLongitude());
+        }
+    }
+
+    /** Port of the geolocation success callback: a draft Home address, then the map. */
+    private void succeed(double lat, double lng) {
+        if (!isAdded()) {
+            return;
+        }
+        setLoading(false);
+        String id = "a" + System.currentTimeMillis();
+        String coords = String.format(Locale.ROOT, "%.4f, %.4f", lat, lng);
+        Address address = new Address(id, "Home", t("location.currentArea"), coords, "", "");
+        store().setDraft(new Draft(address, Screen.HOME, true));
+        nav().go(Screen.ADDRESS_MAP);
+    }
+
+    /** Port of the geolocation error branch: inline message plus an error toast. */
+    private void fail() {
+        if (!isAdded()) {
+            return;
+        }
+        setLoading(false);
+        error.setVisibility(View.VISIBLE);
+        AuthGroupSupport.toast(requireContext(), t("location.error"));
+    }
+
+    /** Port of startAddress('home'). The store picks address-search or address-edit. */
+    private void enterManually() {
+        store().startAddress(Screen.HOME, null);
+        nav().go(store().getScreen());
+    }
+
+    private void setLoading(boolean on) {
+        loading = on;
+        useCurrent.setEnabled(!on);
+        useCurrent.setText(on ? "" : t("location.useCurrent"));
+        AuthGroupSupport.setShown(progress, on);
+        if (on) {
+            error.setVisibility(View.GONE);
+        }
+    }
+}

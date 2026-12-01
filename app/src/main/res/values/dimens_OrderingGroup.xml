@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Ordering screens (cart, checkout steps, payments, sheets). Phone values. -->
+    <dimen name="ordering_screen_padding">18dp</dimen>
+    <dimen name="ordering_card_radius">20dp</dimen>
+    <dimen name="ordering_hero_radius">26dp</dimen>
+    <dimen name="ordering_touch_min">44dp</dimen>
+    <dimen name="ordering_button_min">52dp</dimen>
+    <dimen name="ordering_sticky_padding">14dp</dimen>
+    <dimen name="ordering_map_height">150dp</dimen>
+    <dimen name="ordering_wallet_height">190dp</dimen>
+    <dimen name="ordering_pairing_width">140dp</dimen>
+    <dimen name="ordering_pairing_height">108dp</dimen>
+</resources>

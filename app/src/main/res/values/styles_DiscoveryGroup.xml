@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- DiscoveryGroup styles. Built on the shared GebetaText* styles in styles.xml. -->
+
+    <style name="DiscoveryGroup_Title" parent="GebetaTextDisplay">
+        <item name="android:textSize">32sp</item>
+        <item name="android:layout_marginTop">6dp</item>
+        <item name="android:layout_marginBottom">16dp</item>
+    </style>
+
+    <style name="DiscoveryGroup_SectionTitle">
+        <item name="android:fontFamily">@font/syne_bold</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+    </style>
+
+    <style name="DiscoveryGroup_SectionDetail" parent="GebetaTextMuted">
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:layout_marginTop">4dp</item>
+    </style>
+
+    <style name="DiscoveryGroup_Kicker" parent="GebetaTextKicker">
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="DiscoveryGroup_CardTitle">
+        <item name="android:fontFamily">@font/syne_bold</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+    </style>
+
+    <style name="DiscoveryGroup_CardMeta" parent="GebetaTextMuted">
+        <item name="android:textSize">12.5sp</item>
+    </style>
+
+    <style name="DiscoveryGroup_Chip">
+        <item name="android:minHeight">@dimen/discovery_chip_height</item>
+        <item name="android:paddingStart">15dp</item>
+        <item name="android:paddingEnd">15dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:background">@drawable/bg_discovery_chip</item>
+        <item name="android:fontFamily">@font/space_grotesk_semibold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="DiscoveryGroup_Glyph">
+        <item name="android:fontFamily">@font/space_grotesk_medium</item>
+        <item name="android:textColor">@color/gebeta_ink_2</item>
+        <item name="android:gravity">center</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="_Glass_Circle">
+        <item name="android:layout_width">@dimen/discovery_touch</item>
+        <item name="android:layout_height">@dimen/discovery_touch</item>
+        <item name="android:background">@drawable/bg_discovery_glass_circle</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+    </style>
+
+    <style name="_Button_Tomato" parent="Button.Gebeta.Tomato">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+
+    <style name="_Button_Ink" parent="Button.Gebeta.Ink">
+        <item name="android:minHeight">52dp</item>
+    </style>
+
+    <style name="DiscoveryGroup_TextButton">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:minHeight">@dimen/discovery_touch</item>
+        <item name="android:minWidth">@dimen/discovery_touch</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:fontFamily">@font/space_grotesk_semibold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/gebeta_ink_2</item>
+    </style>
+</resources>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/splash_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gebeta_ink"
+    android:clickable="true"
+    android:focusable="true"
+    android:foreground="?android:attr/selectableItemBackground">
+
+    <!-- Ambient glows (React splash-orb o1, o2, o3). Colours are set in SplashScreen. -->
+    <View
+        android:id="@+id/splash_orb1"
+        android:layout_width="360dp"
+        android:layout_height="360dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="-80dp"
+        android:layout_marginEnd="-100dp" />
+
+    <View
+        android:id="@+id/splash_orb2"
+        android:layout_width="320dp"
+        android:layout_height="320dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginBottom="-60dp"
+        android:layout_marginStart="-110dp" />
+
+    <View
+        android:id="@+id/splash_orb3"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginBottom="120dp"
+        android:layout_marginEnd="-60dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="18dp">
+
+        <FrameLayout
+            android:id="@+id/splash_mark"
+            android:layout_width="100dp"
+            android:layout_height="100dp" />
+
+        <TextView
+            android:id="@+id/splash_wordmark"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:fontFamily="@font/space_grotesk_bold"
+            android:letterSpacing="-0.03"
+            android:textColor="@color/gebeta_paper"
+            android:textSize="42sp" />
+
+        <TextView
+            android:id="@+id/splash_tagline"
+            style="@style/AuthGroup_Kicker"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:alpha="0.72"
+            android:textColor="@color/gebeta_paper" />
+    </LinearLayout>
+</FrameLayout>

@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dish detail and add to bag. React: DiscoveryScreens.tsx Food (.screen.detail.food). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="150dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- React: .hero.tall with hero-shade and hero-actions -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/discovery_hero_tall_height"
+                android:background="#FFDDD6C6">
+
+                <ImageView
+                    android:id="@+id/food_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:importantForAccessibility="no" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_discovery_hero_shade" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+                        android:id="@+id/food_back"
+                        style="@style/_Glass_Circle"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:contentDescription="@string/common_back"
+                        android:text="&#x2039;"
+                        android:textSize="26sp" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="1dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+                        android:id="@+id/food_fav"
+                        style="@style/_Glass_Circle"
+                        android:layout_marginEnd="8dp"
+                        android:clickable="true"
+                        android:focusable="true" />
+
+                    <FrameLayout
+                        android:id="@+id/food_bag"
+                        android:layout_width="@dimen/discovery_touch"
+                        android:layout_height="@dimen/discovery_touch"
+                        android:background="@drawable/bg_discovery_glass_circle"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackgroundBorderless">
+
+                        <TextView
+                            style="@style/DiscoveryGroup_Glyph"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:text="&#x25EB;"
+                            android:textSize="18sp"
+                            android:textColor="@color/gebeta_ink"
+                            android:importantForAccessibility="no" />
+
+                        <TextView
+                            android:id="@+id/food_bag_badge"
+                            android:layout_width="wrap_content"
+                            android:layout_height="18dp"
+                            android:layout_gravity="top|end"
+                            android:background="@drawable/bg_discovery_badge"
+                            android:gravity="center"
+                            android:minWidth="18dp"
+                            android:paddingStart="5dp"
+                            android:paddingEnd="5dp"
+                            android:fontFamily="@font/space_grotesk_bold"
+                            android:textSize="10.5sp"
+                            android:textColor="@color/white"
+                            android:visibility="gone" />
+                    </FrameLayout>
+                </LinearLayout>
+            </FrameLayout>
+
+            <!-- React: .dish-copy -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/discovery_screen_px"
+                android:paddingEnd="@dimen/discovery_screen_px"
+                android:paddingTop="20dp"
+                android:paddingBottom="8dp">
+
+                <TextView
+                    android:id="@+id/food_restaurant"
+                    android:layout_width="wrap_content"
+                    android:layout_height="@dimen/discovery_touch"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    style="@style/DiscoveryGroup_Kicker"
+                    android:layout_marginBottom="0dp" />
+
+                <TextView
+                    android:id="@+id/food_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:fontFamily="@font/syne_bold"
+                    android:textSize="30sp"
+                    android:lineSpacingMultiplier="0.95"
+                    android:textColor="@color/gebeta_ink" />
+
+                <TextView
+                    android:id="@+id/food_desc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:lineSpacingMultiplier="1.1"
+                    style="@style/GebetaTextMuted"
+                    android:textSize="14.5sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/food_price"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/syne_bold"
+                        android:textSize="22sp"
+                        android:textColor="@color/gebeta_ink" />
+
+                    <TextView
+                        android:id="@+id/food_cal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        style="@style/GebetaTextMuted"
+                        android:textSize="12.5sp" />
+
+                    <TextView
+                        android:id="@+id/food_tag"
+                        style="@style/DiscoveryGroup_Kicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:layout_marginBottom="0dp"
+                        android:background="@drawable/bg_discovery_rating"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- React: .card.pad with required choice -->
+            <LinearLayout
+                android:id="@+id/food_choice_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="top"
+                    android:orientation="horizontal"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="6dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/food_choice_title"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            style="@style/DiscoveryGroup_CardTitle"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            android:id="@+id/food_choice_subtitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            style="@style/GebetaTextMuted"
+                            android:textSize="12sp"
+                            android:visibility="gone" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/food_choice_required"
+                        style="@style/DiscoveryGroup_Kicker"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="0dp"
+                        android:background="@drawable/bg_discovery_rating"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="8dp"
+                        android:paddingTop="4dp"
+                        android:paddingBottom="4dp"
+                        android:visibility="gone" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/food_choice_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- React: .card.pad with optional extras (only when the dish has extras) -->
+            <LinearLayout
+                android:id="@+id/food_extras_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="14dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="6dp">
+
+                    <TextView
+                        android:id="@+id/food_extras_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        style="@style/DiscoveryGroup_CardTitle"
+                        android:textSize="17sp" />
+
+                    <TextView
+                        android:id="@+id/food_extras_subtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        style="@style/GebetaTextMuted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/food_extras_options"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- React: TextArea kitchen note -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_card"
+                android:orientation="vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="14dp">
+
+                <TextView
+                    android:id="@+id/food_note_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="7dp"
+                    android:fontFamily="@font/space_grotesk_semibold"
+                    android:textSize="12.5sp"
+                    android:textColor="@color/gebeta_ink_2" />
+
+                <EditText
+                    android:id="@+id/food_note"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/discovery_textarea_height"
+                    android:background="@drawable/bg_discovery_input"
+                    android:fontFamily="@font/space_grotesk_regular"
+                    android:gravity="top|start"
+                    android:inputType="textMultiLine|textCapSentences"
+                    android:lineSpacingMultiplier="1.1"
+                    android:padding="14dp"
+                    android:textColor="@color/gebeta_ink"
+                    android:textColorHint="@color/gebeta_muted"
+                    android:textSize="15sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- React: .sticky-bar.glass-light with Stepper and accent Button -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="@drawable/bg_discovery_glass_light"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="10dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/discovery_stepper_height"
+            android:background="@drawable/bg_discovery_stepper"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <TextView
+                android:id="@+id/qty_minus"
+                android:layout_width="@dimen/discovery_touch"
+                android:layout_height="@dimen/discovery_touch"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:contentDescription="@string/menu_addItem"
+                android:gravity="center"
+                android:text="&#x2212;"
+                android:textSize="18sp"
+                android:textColor="@color/gebeta_ink" />
+
+            <TextView
+                android:id="@+id/qty_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="22dp"
+                android:gravity="center"
+                android:fontFamily="@font/space_grotesk_bold"
+                android:textSize="16sp"
+                android:textColor="@color/gebeta_ink" />
+
+            <TextView
+                android:id="@+id/qty_plus"
+                android:layout_width="@dimen/discovery_touch"
+                android:layout_height="@dimen/discovery_touch"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="+"
+                android:textSize="18sp"
+                android:textColor="@color/gebeta_ink" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/food_submit"
+            style="@style/_Button_Tomato"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="10dp"
+            android:layout_weight="1" />
+    </LinearLayout>
+</FrameLayout>

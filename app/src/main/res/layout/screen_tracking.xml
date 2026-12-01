@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- React Tracking: route map hero with overlay actions, bottom panel with stages and courier. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/gebeta_cream"
+    android:orientation="vertical">
+
+    <!-- No active order: header and the shared empty state. -->
+    <LinearLayout
+        android:id="@+id/tracking_empty_root"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <include layout="@layout/tracking_topbar" />
+
+        <include layout="@layout/tracking_empty" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/tracking_main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <ScrollView
+            android:id="@+id/tracking_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <LinearLayout
+                android:id="@+id/tracking_body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/tracking_map_slot"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/tracking_map_height" />
+
+                <LinearLayout
+                    android:id="@+id/tracking_panel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingTop="10dp"
+                    android:paddingBottom="30dp">
+
+                    <FrameLayout
+                        android:id="@+id/tracking_handle"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:clickable="true"
+                        android:focusable="true">
+
+                        <View
+                            android:id="@+id/tracking_handle_pill"
+                            android:layout_width="36dp"
+                            android:layout_height="5dp"
+                            android:layout_gravity="center"
+                            android:background="@color/gebeta_hair_2" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <View
+                            android:id="@+id/tracking_kicker_dot"
+                            android:layout_width="8dp"
+                            android:layout_height="8dp" />
+
+                        <TextView
+                            android:id="@+id/tracking_kicker"
+                            style="@style/TrackingGroup_Kicker"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tracking_title"
+                        style="@style/TrackingGroup_TrackTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp" />
+
+                    <TextView
+                        android:id="@+id/tracking_lede"
+                        style="@style/TrackingGroup_Lede"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+
+                    <LinearLayout
+                        android:id="@+id/tracking_segments"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="6dp"
+                        android:orientation="horizontal" />
+
+                    <Button
+                        android:id="@+id/tracking_rate"
+                        style="@style/Button.Gebeta.Tomato"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp" />
+
+                    <LinearLayout
+                        android:id="@+id/tracking_timeline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="14dp"
+                        android:orientation="vertical" />
+
+                    <LinearLayout
+                        android:id="@+id/tracking_courier_slot"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <FrameLayout
+                        android:id="@+id/tracking_hold_slot"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp" />
+
+                    <TextView
+                        android:id="@+id/tracking_wrong"
+                        style="@style/TrackingGroup_Link"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp" />
+
+                    <TextView
+                        android:id="@+id/tracking_hint"
+                        style="@style/TrackingGroup_Hint"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center" />
+                </LinearLayout>
+            </LinearLayout>
+        </ScrollView>
+
+        <!-- Map overlay: back button and order id badge (React .map-actions). -->
+        <LinearLayout
+            android:id="@+id/tracking_map_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingTop="16dp">
+
+            <TextView
+                android:id="@+id/tracking_back"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_pill"
+                android:contentDescription="@string/common_back"
+                android:gravity="center"
+                android:text="←"
+                android:textColor="@color/gebeta_ink"
+                android:textSize="20sp" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/tracking_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill"
+                android:fontFamily="@font/ibm_plex_mono_regular"
+                android:paddingStart="13dp"
+                android:paddingEnd="13dp"
+                android:paddingTop="9dp"
+                android:paddingBottom="9dp"
+                android:textColor="@color/gebeta_ink"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
+</LinearLayout>

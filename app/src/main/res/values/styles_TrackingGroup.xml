@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tracking group (owner: TrackingGroup). Shared styles are in styles.xml. -->
+    <style name="TrackingGroup_LargeTitle">
+        <item name="android:fontFamily">@font/syne_bold</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TrackingGroup_Display">
+        <item name="android:fontFamily">@font/syne_bold</item>
+        <item name="android:textSize">32sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TrackingGroup_TrackTitle">
+        <item name="android:fontFamily">@font/syne_bold</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="TrackingGroup_Lede">
+        <item name="android:fontFamily">@font/space_grotesk_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/gebeta_muted</item>
+    </style>
+
+    <style name="TrackingGroup_Kicker">
+        <item name="android:fontFamily">@font/ibm_plex_mono_regular</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/gebeta_muted</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <style name="TrackingGroup_Hint">
+        <item name="android:fontFamily">@font/space_grotesk_regular</item>
+        <item name="android:textSize">12.5sp</item>
+        <item name="android:textColor">@color/gebeta_muted</item>
+    </style>
+
+    <style name="TrackingGroup_Link">
+        <item name="android:fontFamily">@font/space_grotesk_semibold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/gebeta_tomato_ink</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minHeight">@dimen/tracking_touch</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Button.TrackingGroup_Ghost" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_pill</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:fontFamily">@font/space_grotesk_semibold</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+    <style name="TrackingGroup_Body">
+        <item name="android:fontFamily">@font/space_grotesk_regular</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+    </style>
+</resources>

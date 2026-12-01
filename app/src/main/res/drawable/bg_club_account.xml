@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Port of .club radial-gradient (screens.css): tomato to deep red. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:type="radial"
+        android:gradientRadius="260dp"
+        android:centerX="0"
+        android:centerY="0"
+        android:startColor="#FF7A4D"
+        android:centerColor="#FF4423"
+        android:endColor="#3A140B" />
+    <corners android:radius="28dp" />
+</shape>

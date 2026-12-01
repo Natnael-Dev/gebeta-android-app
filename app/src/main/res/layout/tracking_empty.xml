@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- React Shared.tsx Empty: icon disc, title, text, optional action. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/tracking_pad"
+    android:paddingEnd="@dimen/tracking_pad"
+    android:paddingTop="40dp"
+    android:paddingBottom="24dp">
+
+    <TextView
+        android:id="@+id/tracking_empty_icon"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/bg_pill"
+        android:gravity="center"
+        android:textColor="@color/gebeta_ink"
+        android:textSize="26sp" />
+
+    <TextView
+        android:id="@+id/tracking_empty_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/syne_bold"
+        android:gravity="center"
+        android:textColor="@color/gebeta_ink"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/tracking_empty_text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fontFamily="@font/space_grotesk_regular"
+        android:gravity="center"
+        android:textColor="@color/gebeta_muted"
+        android:textSize="15sp" />
+
+    <Button
+        android:id="@+id/tracking_empty_action"
+        style="@style/Button.Gebeta.Ink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:minWidth="200dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:visibility="gone" />
+
+</LinearLayout>

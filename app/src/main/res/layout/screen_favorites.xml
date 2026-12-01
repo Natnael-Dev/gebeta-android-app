@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved tab (tab id favorites). React: AccountScreens.tsx Favorites (.screen.tab-screen). -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingStart="@dimen/discovery_screen_px"
+    android:paddingEnd="@dimen/discovery_screen_px"
+    android:paddingTop="16dp"
+    android:paddingBottom="128dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/fav_title"
+            style="@style/DiscoveryGroup_Title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/favorites_title" />
+
+        <!-- React: .segmented.glass-light (kitchens | dishes) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/bg_discovery_glass_light"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+            <TextView
+                android:id="@+id/fav_seg_kitchens"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_discovery_segment"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:fontFamily="@font/space_grotesk_semibold"
+                android:textSize="13.5sp" />
+
+            <TextView
+                android:id="@+id/fav_seg_dishes"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/bg_discovery_segment"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:fontFamily="@font/space_grotesk_semibold"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+
+        <!-- Kitchens list (r-list) -->
+        <LinearLayout
+            android:id="@+id/fav_restaurants"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <!-- Dish tiles (dish-grid, two columns); rows added in code -->
+        <LinearLayout
+            android:id="@+id/fav_dishes"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/fav_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+    </LinearLayout>
+</ScrollView>

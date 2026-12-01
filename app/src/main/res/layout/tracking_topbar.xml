@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- React Header: back circle, centred title, action slot. Included by tracking screens. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/tracking_pad"
+    android:paddingEnd="@dimen/tracking_pad"
+    android:paddingTop="12dp"
+    android:paddingBottom="8dp">
+
+    <TextView
+        android:id="@+id/tracking_topbar_back"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="@drawable/bg_pill"
+        android:contentDescription="@string/common_back"
+        android:fontFamily="@font/space_grotesk_semibold"
+        android:gravity="center"
+        android:text="←"
+        android:textColor="@color/gebeta_ink"
+        android:textSize="20sp" />
+
+    <TextView
+        android:id="@+id/tracking_topbar_title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:fontFamily="@font/space_grotesk_semibold"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textColor="@color/gebeta_ink"
+        android:textSize="16sp" />
+
+    <FrameLayout
+        android:id="@+id/tracking_topbar_action"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:minWidth="44dp"
+        android:gravity="center_vertical|end" />
+
+</LinearLayout>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- AccountGroup: screen padding on phones (React screen-px 18px). -->
+    <dimen name="account_screen_pad">18dp</dimen>
+    <!-- Minimum touch target (React 44px rule). -->
+    <dimen name="account_touch_min">44dp</dimen>
+    <!-- Bottom space so the content clears the tab bar or the sticky bar. -->
+    <dimen name="account_tab_bottom">128dp</dimen>
+    <dimen name="account_sticky_bottom">110dp</dimen>
+    <dimen name="account_card_radius">26dp</dimen>
+</resources>

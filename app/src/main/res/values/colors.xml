@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Gebeta design tokens (Gebeta-web src/styles/tokens.css) -->
+    <color name="gebeta_ink">#FF15140F</color>
+    <color name="gebeta_ink_2">#FF3A3830</color>
+    <color name="gebeta_muted">#FF625E54</color>
+    <color name="gebeta_cream">#FFF4F1E8</color>
+    <color name="gebeta_paper">#FFFFFDF8</color>
+    <color name="gebeta_tomato">#FFFF4423</color>
+    <color name="gebeta_tomato_ink">#FFC92A0E</color>
+    <color name="gebeta_cobalt">#FF2448FF</color>
+    <color name="gebeta_butter">#FFF5D547</color>
+    <color name="gebeta_gold">#FFF2B705</color>
+    <color name="gebeta_green">#FF1FA45A</color>
+    <color name="gebeta_green_ink">#FF14753F</color>
+    <!-- rgba(21,20,15,0.08) and rgba(21,20,15,0.14) as #AARRGGBB -->
+    <color name="gebeta_hair">#1415140F</color>
+    <color name="gebeta_hair_2">#2415140F</color>
+</resources>

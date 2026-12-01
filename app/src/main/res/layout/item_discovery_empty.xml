@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DiscoveryGroup shared empty state. React: Shared.tsx Empty (.empty). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingEnd="20dp"
+    android:paddingTop="50dp"
+    android:paddingBottom="30dp">
+
+    <FrameLayout
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/bg_discovery_icon_circle">
+
+        <TextView
+            android:id="@+id/empty_icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            style="@style/DiscoveryGroup_Glyph"
+            android:textSize="26sp"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/empty_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:fontFamily="@font/syne_bold"
+        android:textSize="20sp"
+        android:textColor="@color/gebeta_ink"
+        android:gravity="center" />
+
+    <TextView
+        android:id="@+id/empty_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:maxWidth="260dp"
+        android:gravity="center"
+        style="@style/GebetaTextMuted"
+        android:textSize="14sp"
+        android:lineSpacingMultiplier="1.1" />
+
+    <Button
+        android:id="@+id/empty_action"
+        style="@style/_Button_Ink"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_marginTop="18dp"
+        android:minHeight="48dp"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:visibility="gone" />
+</LinearLayout>
