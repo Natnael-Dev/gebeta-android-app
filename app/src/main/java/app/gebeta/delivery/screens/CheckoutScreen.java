@@ -203,7 +203,7 @@ public class CheckoutScreen extends BaseScreen implements AppStore.Listener {
         LinearLayout line = new LinearLayout(c);
         line.setOrientation(LinearLayout.HORIZONTAL);
         line.setGravity(Gravity.CENTER_VERTICAL);
-        line.setPadding(0, dp(c, 6), 0, dp(c, 6));
+        line.setPadding(0, dp(c, 11), 0, dp(c, 11));
         line.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         LinearLayout copy = new LinearLayout(c);
