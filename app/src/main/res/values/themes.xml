@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Gebeta theme: tokens from React src/styles/tokens.css. Light and dark use the same accent roles. -->
-    <style name="Base.Theme.Gebeta" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Base.Theme.Gebeta" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/gebeta_tomato</item>
         <item name="colorOnPrimary">@color/gebeta_paper</item>
         <item name="colorSecondary">@color/gebeta_ink</item>
