@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -79,6 +80,12 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
         bindTopbar(view, t("cart.title"), v -> OrderingGroupSupport.back(store(), nav()),
                 t("common.clear"), v -> clearBag());
         topbarAction = view.findViewById(R.id.topbar_action);
+        // React Clear is a tomato text-btn; the header title only fades in once the page scrolls.
+        ((TextView) topbarAction).setTextColor(color(requireContext(), R.color.gebeta_tomato_ink));
+        TextView topbarTitle = view.findViewById(R.id.topbar_title);
+        topbarTitle.setAlpha(0f);
+        ScrollView scroll = view.findViewById(R.id.cart_scroll);
+        scroll.setOnScrollChangeListener((v, sx, sy, osx, osy) -> topbarTitle.setAlpha(sy > 0 ? 1f : 0f));
         main = view.findViewById(R.id.cart_main);
         sticky = view.findViewById(R.id.cart_sticky);
         empty = view.findViewById(R.id.cart_empty);
@@ -185,8 +192,12 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
         String address = s.getAddresses().isEmpty() ? "" : s.getAddress().line1;
         stickyNote.setText(address + (r != null ? " · " + minutesWindow(c, r) : ""));
         stickyAction.removeAllViews();
-        stickyAction.addView(splitButton(c, t("cart.checkout"), money(totals.total),
-                R.drawable.bg_button_tomato, v -> nav().go(Screen.ADDRESSES)));
+        // React sticky .btn: 56dp tall, 15px semibold label.
+        LinearLayout checkout = splitButton(c, t("cart.checkout"), money(totals.total),
+                R.drawable.bg_button_tomato, v -> nav().go(Screen.ADDRESSES));
+        checkout.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, 56)));
+        ((TextView) checkout.getChildAt(0)).setTextSize(15);
+        stickyAction.addView(checkout);
     }
 
     private View cartLine(Context c, CartItem i) {
