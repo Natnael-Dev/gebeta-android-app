@@ -49,7 +49,28 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private long shownToastId = -1L;
-    private final app.gebeta.delivery.state.AppStore.Listener toastListener = () -> showStoreToast();
+    private final app.gebeta.delivery.state.AppStore.Listener toastListener = () -> {
+        showStoreToast();
+        updateLiveDot();
+    };
+
+    /** React TabBar live-dot: a tomato dot on the Orders tab while an order is active. */
+    private void updateLiveDot() {
+        android.widget.ImageView icon = findViewById(R.id.tab_orders_icon);
+        boolean live = ((GebetaApp) getApplication()).store().getActiveOrder() != null;
+        if (!live) {
+            icon.setForeground(null);
+            return;
+        }
+        float density = getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable dot = new android.graphics.drawable.GradientDrawable();
+        dot.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        dot.setColor(0xFFFF4423);
+        dot.setStroke(Math.round(2 * density), 0xFF1D1C18);
+        dot.setSize(Math.round(8 * density), Math.round(8 * density));
+        icon.setForeground(dot);
+        icon.setForegroundGravity(android.view.Gravity.TOP | android.view.Gravity.END);
+    }
 
     private void showStoreToast() {
         app.gebeta.delivery.state.Toast t = ((GebetaApp) getApplication()).store().getToast();
@@ -85,6 +106,7 @@ public class MainActivity extends AppCompatActivity {
         bar.setVisibility(isTab ? View.VISIBLE : View.GONE);
         if (isTab) {
             highlight(id);
+            updateLiveDot();
         }
     }
 
