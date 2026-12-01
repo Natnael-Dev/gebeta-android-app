@@ -2,6 +2,8 @@ package app.gebeta.delivery.screens;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
+import android.animation.Animator;
+import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.drawable.GradientDrawable;
@@ -11,12 +13,18 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.core.content.ContextCompat;
 
+import com.google.android.material.button.MaterialButton;
+
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 import app.gebeta.delivery.R;
@@ -38,10 +46,45 @@ public class LocationScreen extends BaseScreen {
     private ProgressBar progress;
     private Button useCurrent;
     private Button manual;
+    private final List<Animator> radar = new ArrayList<>();
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle saved) {
         return inflater.inflate(R.layout.screen_location, container, false);
+    }
+
+    @Override
+    public void onDestroyView() {
+        for (Animator a : radar) {
+            a.cancel();
+        }
+        radar.clear();
+        super.onDestroyView();
+    }
+
+    /**
+     * React .radar span keyframes (motion.css "radar"): scale 0.35 to 1.15 while fading out, 3 s
+     * loop, rings offset by 1 s. Looping is per property so the ring restarts cleanly.
+     */
+    private void startRadar(View[] rings) {
+        for (int n = 0; n < rings.length; n++) {
+            View ring = rings[n];
+            ring.setScaleX(0.35f);
+            ring.setScaleY(0.35f);
+            ring.setAlpha(1f);
+            ObjectAnimator sx = ObjectAnimator.ofFloat(ring, View.SCALE_X, 0.35f, 1.15f);
+            ObjectAnimator sy = ObjectAnimator.ofFloat(ring, View.SCALE_Y, 0.35f, 1.15f);
+            ObjectAnimator fade = ObjectAnimator.ofFloat(ring, View.ALPHA, 1f, 0f);
+            for (ObjectAnimator o : new ObjectAnimator[] {sx, sy, fade}) {
+                o.setDuration(3000L);
+                o.setStartDelay(n * 1000L);
+                o.setRepeatCount(ObjectAnimator.INFINITE);
+                o.setRepeatMode(ObjectAnimator.RESTART);
+                o.setInterpolator(new AccelerateDecelerateInterpolator());
+                o.start();
+                radar.add(o);
+            }
+        }
     }
 
     @Override
@@ -51,15 +94,19 @@ public class LocationScreen extends BaseScreen {
 
         int ringColor = 0x66FF4423;
         int stroke = AuthGroupSupport.dpi(ctx, 1.5f);
-        for (int id : new int[] {R.id.loc_ring0, R.id.loc_ring1, R.id.loc_ring2}) {
+        View[] rings = new View[] {v.findViewById(R.id.loc_ring0), v.findViewById(R.id.loc_ring1),
+                v.findViewById(R.id.loc_ring2)};
+        for (View ringView : rings) {
             GradientDrawable ring = new GradientDrawable();
             ring.setShape(GradientDrawable.OVAL);
             ring.setColor(0x00000000);
             ring.setStroke(stroke, ringColor);
-            v.findViewById(id).setBackground(ring);
+            ringView.setBackground(ring);
         }
-        TextView pin = v.findViewById(R.id.loc_pin);
-        pin.setText("⌖");
+        startRadar(rings);
+
+        // Glass pin disc (React .radar i: glass-light, 68px).
+        ImageView pin = v.findViewById(R.id.loc_pin);
         pin.setBackground(AuthGroupSupport.shape(0xE6FFFDF8, AuthGroupSupport.dp(ctx, 34f),
                 0x1F15140F, AuthGroupSupport.dpi(ctx, 1f)));
 
@@ -73,6 +120,7 @@ public class LocationScreen extends BaseScreen {
 
         useCurrent = v.findViewById(R.id.loc_use_current);
         useCurrent.setText(t("location.useCurrent"));
+        setLocateIcon(true);
         useCurrent.setOnClickListener(x -> requestLocation());
 
         manual = v.findViewById(R.id.loc_manual);
@@ -171,10 +219,26 @@ public class LocationScreen extends BaseScreen {
         nav().go(store().getScreen());
     }
 
+    /** React Icon "locate" (18px) before the label, shown only when not loading. */
+    private void setLocateIcon(boolean on) {
+        Context ctx = requireContext();
+        if (useCurrent instanceof MaterialButton) {
+            MaterialButton b = (MaterialButton) useCurrent;
+            b.setIcon(on ? ContextCompat.getDrawable(ctx, R.drawable.ic_locate) : null);
+            b.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
+            b.setIconPadding(AuthGroupSupport.dpi(ctx, 8f));
+            b.setIconSize(AuthGroupSupport.dpi(ctx, 18f));
+        } else {
+            useCurrent.setCompoundDrawablePadding(AuthGroupSupport.dpi(ctx, 8f));
+            useCurrent.setCompoundDrawablesRelativeWithIntrinsicBounds(on ? R.drawable.ic_locate : 0, 0, 0, 0);
+        }
+    }
+
     private void setLoading(boolean on) {
         loading = on;
         useCurrent.setEnabled(!on);
         useCurrent.setText(on ? "" : t("location.useCurrent"));
+        setLocateIcon(!on);
         AuthGroupSupport.setShown(progress, on);
         if (on) {
             error.setVisibility(View.GONE);

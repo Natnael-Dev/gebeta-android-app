@@ -15,7 +15,9 @@
         android:layout_width="200dp"
         android:layout_height="200dp"
         android:layout_gravity="center_horizontal"
-        android:layout_marginBottom="28dp">
+        android:layout_marginBottom="28dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
 
         <View
             android:id="@+id/loc_ring0"
@@ -32,14 +34,15 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
-        <TextView
+        <!-- Glass pin disc (React .radar i, 68px). Fill and border are set in LocationScreen. -->
+        <ImageView
             android:id="@+id/loc_pin"
             android:layout_width="68dp"
             android:layout_height="68dp"
             android:layout_gravity="center"
-            android:gravity="center"
-            android:textColor="@color/gebeta_tomato"
-            android:textSize="26sp" />
+            android:contentDescription="@null"
+            android:padding="21dp"
+            android:src="@drawable/ic_pin" />
     </FrameLayout>
 
     <TextView
@@ -50,9 +53,10 @@
         android:layout_gravity="center_horizontal"
         android:layout_marginBottom="8dp" />
 
+    <!-- 260dp keeps the React break after "good" (.display, centred). -->
     <TextView
         android:id="@+id/loc_title"
-        android:layout_width="wrap_content"
+        android:layout_width="260dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:fontFamily="@font/syne_bold"
@@ -84,7 +88,7 @@
         android:id="@+id/loc_use_current"
         style="@style/Button.Gebeta.Ink"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:layout_marginTop="10dp" />
 
     <ProgressBar
@@ -100,6 +104,6 @@
         android:id="@+id/loc_manual"
         style="@style/AuthGroup_Social"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="52dp"
         android:layout_marginTop="10dp" />
 </LinearLayout>
