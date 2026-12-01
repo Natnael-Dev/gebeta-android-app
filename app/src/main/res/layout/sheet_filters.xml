@@ -3,6 +3,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/bg_discovery_sheet_top"
     android:orientation="vertical"
     android:paddingStart="@dimen/discovery_screen_px"
     android:paddingEnd="@dimen/discovery_screen_px"
@@ -28,7 +29,7 @@
             android:id="@+id/sheet_close"
             android:layout_width="@dimen/discovery_touch"
             android:layout_height="@dimen/discovery_touch"
-            android:background="?attr/selectableItemBackgroundBorderless"
+            android:background="@drawable/bg_discovery_glass_circle"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
@@ -150,7 +151,8 @@
             android:id="@+id/sheet_reset"
             style="@style/DiscoveryGroup_TextButton"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:textColor="@color/gebeta_tomato_ink" />
 
         <Button
             android:id="@+id/sheet_apply"

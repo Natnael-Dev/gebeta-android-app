@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paper sheet surface with 34dp top corners. React: .sheet (radius 34px 34px 0 0). Explicit so the
+     sheet does not follow the system dark theme. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/gebeta_paper" />
+    <corners
+        android:topLeftRadius="34dp"
+        android:topRightRadius="34dp"
+        android:bottomLeftRadius="0dp"
+        android:bottomRightRadius="0dp" />
+</shape>
