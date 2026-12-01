@@ -49,12 +49,19 @@
             android:ellipsize="end" />
     </LinearLayout>
 
+    <!-- React .dish-tile-wrap > .fav.glass-circle: 44dp at 10px inset. Explicit size, since wrap_content overrides the style. -->
     <TextView
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
         android:id="@+id/tile_fav"
         style="@style/_Glass_Circle"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
         android:layout_gravity="top|end"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp" />
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:gravity="center"
+        android:paddingTop="11dp"
+        android:paddingBottom="0dp"
+        android:paddingStart="0dp"
+        android:paddingEnd="0dp"
+        android:textSize="0sp" />
 </FrameLayout>

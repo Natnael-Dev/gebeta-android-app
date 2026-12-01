@@ -1,5 +1,6 @@
 package app.gebeta.delivery.screens;
 
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -163,9 +164,19 @@ public class FavoritesScreen extends BaseScreen implements AppStore.Listener {
         ((TextView) v.findViewById(R.id.tile_meta)).setText(
                 restaurantName + " · " + DiscoveryGroupSupport.money(d.getPrice()));
         v.findViewById(R.id.tile_body).setOnClickListener(x -> DiscoveryGroupSupport.openDish(this, d.getId(), null));
-        DiscoveryGroupSupport.bindFavButton(this, v.findViewById(R.id.tile_fav), true,
+        TextView fav = v.findViewById(R.id.tile_fav);
+        DiscoveryGroupSupport.bindFavButton(this, fav, true,
                 t("favorites_save", d.getName()), t("favorites_remove", d.getName()),
                 () -> store().toggleFavoriteDish(d.getId()));
+        // Filled React heart (ICON_PATHS.heart.fill) in tomato, 22dp, instead of the text glyph.
+        Drawable heart = ContextCompat.getDrawable(requireContext(), R.drawable.ic_acc_heart_fill).mutate();
+        heart.setTint(ContextCompat.getColor(requireContext(), R.color.gebeta_tomato));
+        int px = Math.round(22 * requireContext().getResources().getDisplayMetrics().density);
+        heart.setBounds(0, 0, px, px);
+        fav.setText("");
+        fav.setIncludeFontPadding(false);
+        fav.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, 1f);
+        fav.setCompoundDrawablesRelative(null, heart, null, null);
         return v;
     }
 
