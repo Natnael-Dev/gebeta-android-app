@@ -60,7 +60,11 @@ public final class AddressEditScreen extends BaseScreen implements AppStore.List
         setText(R.id.seg_other, t("addresses.other"));
 
         TextView icon = view.findViewById(R.id.addr_icon);
-        icon.setText(AccountGroupSupport.G_PIN);
+        // React .row-icon tomato with the regular pin glyph, 18px, paper coloured.
+        icon.setText(null);
+        android.graphics.drawable.Drawable pin = requireContext().getDrawable(R.drawable.ic_acc_pin).mutate();
+        pin.setTint(AccountGroupSupport.color(requireContext(), R.color.gebeta_paper));
+        icon.setCompoundDrawablesWithIntrinsicBounds(pin, null, null, null);
         icon.setBackground(AccountGroupSupport.shape(requireContext(),
                 AccountGroupSupport.color(requireContext(), R.color.gebeta_tomato), 11));
 
