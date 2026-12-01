@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OTP code box (React .otp input): 18dp radius, paper fill, hairline border that turns ink on focus. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/gebeta_paper" />
+            <corners android:radius="18dp" />
+            <stroke android:width="1dp" android:color="@color/gebeta_ink" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/gebeta_paper" />
+            <corners android:radius="18dp" />
+            <stroke android:width="1dp" android:color="@color/gebeta_hair_2" />
+        </shape>
+    </item>
+</selector>

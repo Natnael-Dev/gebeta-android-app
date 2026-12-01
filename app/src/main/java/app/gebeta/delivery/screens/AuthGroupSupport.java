@@ -23,6 +23,8 @@ import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.core.content.ContextCompat;
+
 import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -488,6 +490,7 @@ public final class AuthGroupSupport {
         }
 
         private void setupOtp() {
+            otpBoxes[0].post(() -> otpBoxes[0].requestFocus());
             for (int n = 0; n < 4; n++) {
                 final int index = n;
                 final EditText box = otpBoxes[n];
@@ -565,6 +568,8 @@ public final class AuthGroupSupport {
         private void updateResend() {
             boolean waiting = resendLeft > 0;
             resend.setEnabled(!waiting);
+            resend.setTextColor(ContextCompat.getColor(requireContext(),
+                    waiting ? R.color.gebeta_muted : R.color.gebeta_cobalt));
             resend.setText(waiting
                     ? t("auth.resendIn", String.format(Locale.ROOT, "%02d", resendLeft))
                     : t("auth.resend"));

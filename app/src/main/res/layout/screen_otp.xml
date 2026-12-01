@@ -32,6 +32,8 @@
         <TextView
             android:id="@+id/auth_title"
             style="@style/AuthGroup_Title"
+            android:letterSpacing="-0.038"
+            android:fontFamily="@font/syne_extrabold"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="22dp"
@@ -55,6 +57,8 @@
             <EditText
                 android:id="@+id/auth_otp_0"
                 style="@style/AuthGroup_Otp"
+                android:fontFamily="@font/syne_extrabold"
+                android:background="@drawable/bg_otp_box"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -64,6 +68,8 @@
             <EditText
                 android:id="@+id/auth_otp_1"
                 style="@style/AuthGroup_Otp"
+                android:fontFamily="@font/syne_extrabold"
+                android:background="@drawable/bg_otp_box"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -74,6 +80,8 @@
             <EditText
                 android:id="@+id/auth_otp_2"
                 style="@style/AuthGroup_Otp"
+                android:fontFamily="@font/syne_extrabold"
+                android:background="@drawable/bg_otp_box"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -84,12 +92,21 @@
             <EditText
                 android:id="@+id/auth_otp_3"
                 style="@style/AuthGroup_Otp"
+                android:fontFamily="@font/syne_extrabold"
+                android:background="@drawable/bg_otp_box"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:layout_marginStart="6dp"
                 android:importantForAutofill="no" />
         </LinearLayout>
+
+        <TextView
+            android:id="@+id/auth_otp_error"
+            style="@style/AuthGroup_Error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/auth_otp_hint"
@@ -99,19 +116,12 @@
             android:text="@string/auth_otpHint"
             android:visibility="gone" />
 
-        <TextView
-            android:id="@+id/auth_otp_error"
-            style="@style/AuthGroup_Error"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:visibility="gone" />
-
         <!-- Full name (signup only). -->
         <LinearLayout
             android:id="@+id/auth_name_field"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginBottom="14dp"
             android:orientation="vertical"
             android:visibility="gone">
 
@@ -124,6 +134,9 @@
             <EditText
                 android:id="@+id/auth_name"
                 style="@style/Field.Gebeta"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textSize="16sp"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/auth_field_height"
                 android:importantForAutofill="no"
@@ -142,7 +155,7 @@
             android:id="@+id/auth_email_field"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginBottom="14dp"
             android:orientation="vertical"
             android:visibility="gone">
 
@@ -155,6 +168,9 @@
             <EditText
                 android:id="@+id/auth_email"
                 style="@style/Field.Gebeta"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textSize="16sp"
                 android:layout_width="match_parent"
                 android:layout_height="@dimen/auth_field_height"
                 android:importantForAutofill="no"
@@ -173,7 +189,7 @@
             android:id="@+id/auth_password_field"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginBottom="14dp"
             android:orientation="vertical"
             android:visibility="gone">
 
@@ -192,6 +208,9 @@
                 <EditText
                     android:id="@+id/auth_password"
                     style="@style/Field.Gebeta"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textSize="16sp"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/auth_field_height"
                     android:layout_weight="1"
@@ -225,7 +244,7 @@
             android:id="@+id/auth_confirm_field"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginBottom="14dp"
             android:orientation="vertical"
             android:visibility="gone">
 
@@ -244,6 +263,9 @@
                 <EditText
                     android:id="@+id/auth_confirm"
                     style="@style/Field.Gebeta"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:textSize="16sp"
                     android:layout_width="0dp"
                     android:layout_height="@dimen/auth_field_height"
                     android:layout_weight="1"
@@ -284,8 +306,9 @@
             android:id="@+id/auth_submit"
             style="@style/Button.Gebeta.Ink"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp" />
+            android:layout_height="56dp"
+            android:layout_marginTop="0dp"
+            android:textSize="15sp" />
 
         <ProgressBar
             android:id="@+id/auth_submit_progress"
@@ -349,7 +372,7 @@
                 style="@style/AuthGroup_Social"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp" />
+                android:layout_marginTop="12dp" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
@@ -370,6 +393,8 @@
                 <Button
                     android:id="@+id/auth_switch_action"
                     style="@style/AuthGroup_Link"
+                    android:textColor="@color/gebeta_tomato_ink"
+                    android:textSize="14sp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
             </LinearLayout>
