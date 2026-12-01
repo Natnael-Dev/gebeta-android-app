@@ -56,8 +56,8 @@
                     android:gravity="center"
                     android:paddingStart="4dp"
                     android:paddingEnd="4dp"
-                    android:textColor="@color/gebeta_ink"
-                    android:textSize="15sp" />
+                    android:textColor="@color/gebeta_cobalt"
+                    android:textSize="13.5sp" />
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

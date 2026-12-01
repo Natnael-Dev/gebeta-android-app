@@ -6,8 +6,11 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+
+import androidx.core.content.ContextCompat;
 
 import app.gebeta.delivery.R;
 import app.gebeta.delivery.state.AppStore;
@@ -78,8 +81,7 @@ public final class FaqScreen extends BaseScreen implements AppStore.Listener {
         android.content.Context ctx = requireContext();
         LinearLayout card = new LinearLayout(ctx);
         card.setOrientation(LinearLayout.VERTICAL);
-        card.setBackground(AccountGroupSupport.shape(ctx,
-                AccountGroupSupport.color(ctx, R.color.gebeta_paper), 26));
+        card.setBackground(ContextCompat.getDrawable(ctx, R.drawable.bg_account_card));
         card.setClipToOutline(true);
         LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -89,7 +91,7 @@ public final class FaqScreen extends BaseScreen implements AppStore.Listener {
         LinearLayout header = new LinearLayout(ctx);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setMinimumHeight(AccountGroupSupport.dp(ctx, 44));
+        header.setMinimumHeight(AccountGroupSupport.dp(ctx, 60));
         header.setPadding(AccountGroupSupport.dp(ctx, 18), AccountGroupSupport.dp(ctx, 18),
                 AccountGroupSupport.dp(ctx, 18), AccountGroupSupport.dp(ctx, 18));
         header.setClickable(true);
@@ -106,15 +108,14 @@ public final class FaqScreen extends BaseScreen implements AppStore.Listener {
         q.setTextColor(AccountGroupSupport.color(ctx, R.color.gebeta_ink));
         header.addView(q, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
 
-        TextView plus = new TextView(ctx);
-        plus.setText(AccountGroupSupport.G_PLUS);
-        plus.setTextSize(20);
-        plus.setGravity(Gravity.CENTER);
+        // React .acc svg: plus icon 17dp, turns 45 degrees and goes tomato when open.
+        ImageView plus = new ImageView(ctx);
+        plus.setImageDrawable(AccountGroupSupport.iconFor(ctx, AccountGroupSupport.G_PLUS,
+                AccountGroupSupport.color(ctx, isOpen ? R.color.gebeta_tomato : R.color.gebeta_ink)));
         plus.setRotation(isOpen ? 45f : 0f);
-        plus.setTextColor(AccountGroupSupport.color(ctx,
-                isOpen ? R.color.gebeta_tomato : R.color.gebeta_ink));
+        plus.setContentDescription(null);
         header.addView(plus, new LinearLayout.LayoutParams(
-                AccountGroupSupport.dp(ctx, 24), AccountGroupSupport.dp(ctx, 24)));
+                AccountGroupSupport.dp(ctx, 17), AccountGroupSupport.dp(ctx, 17)));
 
         card.addView(header);
 
@@ -122,7 +123,7 @@ public final class FaqScreen extends BaseScreen implements AppStore.Listener {
             TextView body = new TextView(ctx);
             body.setText(answer);
             body.setTextSize(14);
-            body.setLineSpacing(0f, 1.15f);
+            body.setLineSpacing(AccountGroupSupport.dp(ctx, 3), 1f);
             body.setTextColor(AccountGroupSupport.color(ctx, R.color.gebeta_muted));
             body.setPadding(AccountGroupSupport.dp(ctx, 18), 0, AccountGroupSupport.dp(ctx, 18),
                     AccountGroupSupport.dp(ctx, 18));
