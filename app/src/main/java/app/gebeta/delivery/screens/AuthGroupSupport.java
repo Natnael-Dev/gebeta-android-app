@@ -293,8 +293,8 @@ public final class AuthGroupSupport {
         private TextView emailError;
         private TextView passwordError;
         private TextView confirmError;
-        private TextView passwordToggle;
-        private TextView confirmToggle;
+        private ImageView passwordToggle;
+        private ImageView confirmToggle;
         private View otpGroup;
         private TextView otpHint;
         private TextView otpError;
@@ -427,8 +427,8 @@ public final class AuthGroupSupport {
             passwordEt.setHint(t("auth.pwPlaceholder"));
             confirmLabel.setText(t("auth.confirmPassword"));
             confirmEt.setHint(t("auth.confirmPlaceholder"));
-            passwordToggle.setText(t("ui.showPassword"));
-            confirmToggle.setText(t("ui.showPassword"));
+            passwordToggle.setContentDescription(t("ui.showPassword"));
+            confirmToggle.setContentDescription(t("ui.showPassword"));
             forgotLink.setText(t("auth.forgotLink"));
             forgotLink.setOnClickListener(v -> nav().go(Screen.FORGOT));
 
@@ -579,13 +579,14 @@ public final class AuthGroupSupport {
             }
         }
 
-        private void reveal(EditText et, TextView toggle, boolean revealed) {
+        private void reveal(EditText et, ImageView toggle, boolean revealed) {
             int pos = et.getSelectionEnd();
             et.setInputType(InputType.TYPE_CLASS_TEXT | (revealed
                     ? InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
                     : InputType.TYPE_TEXT_VARIATION_PASSWORD));
             et.setSelection(Math.max(0, Math.min(pos, et.length())));
-            toggle.setText(t(revealed ? "ui.hidePassword" : "ui.showPassword"));
+            toggle.setImageResource(revealed ? R.drawable.ic_eye_off : R.drawable.ic_eye);
+            toggle.setContentDescription(t(revealed ? "ui.hidePassword" : "ui.showPassword"));
         }
 
         /** Port of submit(): the same validation rules and keys as the React form. */
