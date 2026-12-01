@@ -2,7 +2,10 @@ package app.gebeta.delivery.screens;
 
 import android.content.Context;
 import android.text.Editable;
+import android.text.SpannableString;
+import android.text.Spanned;
 import android.text.TextWatcher;
+import android.text.style.ForegroundColorSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -325,7 +328,7 @@ public final class DiscoveryGroupSupport {
         ((TextView) v.findViewById(R.id.card_fee)).setText(feeText(ctx, r.getFee()));
         ((TextView) v.findViewById(R.id.card_name)).setText(r.getName());
         ((TextView) v.findViewById(R.id.card_type)).setText(r.getType());
-        ((TextView) v.findViewById(R.id.card_rating)).setText(GLYPH_STAR + " " + number(r.getRating()));
+        ((TextView) v.findViewById(R.id.card_rating)).setText(ratingText(ctx, r.getRating()));
         ((TextView) v.findViewById(R.id.card_time)).setText(timeText(ctx, r));
 
         boolean saved = store(f).getFavoriteRestaurantIds().contains(r.getId());
@@ -354,6 +357,15 @@ public final class DiscoveryGroupSupport {
         ((TextView) bar.findViewById(R.id.bag_label)).setText(T.get(ctx, "cart_viewBag"));
         ((TextView) bar.findViewById(R.id.bag_subtotal)).setText(money(store.getTotals().subtotal));
         bar.setOnClickListener(x -> nav(f).go(Screen.CART));
+    }
+
+    /** Star in gold, number in ink, as React .rating svg. */
+    public static CharSequence ratingText(Context ctx, double rating) {
+        String text = GLYPH_STAR + " " + number(rating);
+        SpannableString s = new SpannableString(text);
+        s.setSpan(new ForegroundColorSpan(ContextCompat.getColor(ctx, R.color.gebeta_gold)),
+                0, GLYPH_STAR.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        return s;
     }
 
     /**
