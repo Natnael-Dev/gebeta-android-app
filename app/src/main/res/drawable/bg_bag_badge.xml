@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bag count badge (React .badge: butter pill, ink text). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/gebeta_butter" />
+    <corners android:radius="10dp" />
+</shape>

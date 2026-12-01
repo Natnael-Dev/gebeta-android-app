@@ -52,6 +52,7 @@ public class MainActivity extends AppCompatActivity {
     private final app.gebeta.delivery.state.AppStore.Listener toastListener = () -> {
         showStoreToast();
         updateLiveDot();
+        updateBagBadge();
     };
 
     /** React TabBar live-dot: a tomato dot on the Orders tab while an order is active. */
@@ -107,7 +108,16 @@ public class MainActivity extends AppCompatActivity {
         if (isTab) {
             highlight(id);
             updateLiveDot();
+            updateBagBadge();
         }
+    }
+
+    /** React TabBar cart-fab badge: the bag's item count (sum of quantities), hidden when empty. */
+    private void updateBagBadge() {
+        TextView badge = findViewById(R.id.tab_bag_badge);
+        int count = ((GebetaApp) getApplication()).store().getCartCount();
+        badge.setVisibility(count > 0 ? View.VISIBLE : View.GONE);
+        badge.setText(String.valueOf(count));
     }
 
     private void bindTabs() {
