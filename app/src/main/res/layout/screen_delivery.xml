@@ -8,6 +8,7 @@
     <include layout="@layout/ordering_topbar" />
 
     <ScrollView
+        android:id="@+id/delivery_scroll"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -83,6 +84,6 @@
             android:id="@+id/delivery_action"
             style="@style/Button.Gebeta.Ink"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="56dp" />
     </LinearLayout>
 </LinearLayout>

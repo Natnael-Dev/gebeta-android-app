@@ -8,7 +8,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import java.util.List;
@@ -56,6 +58,11 @@ public class DeliveryScreen extends BaseScreen implements AppStore.Listener {
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         bindTopbar(view, t("checkout.title"), v -> back(store(), nav()), null, null);
+        // React Header: the title only fades in once the page has scrolled.
+        TextView topbarTitle = view.findViewById(R.id.topbar_title);
+        topbarTitle.setAlpha(0f);
+        ScrollView scroll = view.findViewById(R.id.delivery_scroll);
+        scroll.setOnScrollChangeListener((v, sx, sy, osx, osy) -> topbarTitle.setAlpha(sy > 0 ? 1f : 0f));
         stepsTrack = view.findViewById(R.id.steps_track);
         stepsCaption = view.findViewById(R.id.steps_caption);
         options = view.findViewById(R.id.delivery_options);
@@ -161,11 +168,13 @@ public class DeliveryScreen extends BaseScreen implements AppStore.Listener {
         FrameLayout icon = new FrameLayout(c);
         icon.setBackground(shape(c, on ? color(c, R.color.gebeta_tomato) : 0x0F15140F, 14, 0, 0));
         icon.setLayoutParams(lp(dp(c, 42), dp(c, 42)));
-        String glyph = index == 0 ? "◷" : index == 1 ? "✦" : "◎";
-        TextView g = text(c, glyph, 18, on ? R.color.gebeta_paper : R.color.gebeta_ink, R.font.space_grotesk_bold);
-        g.setGravity(Gravity.CENTER);
-        icon.addView(g, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.MATCH_PARENT));
+        // React icons: clock, sparkle, bell (vector drawables, tinted paper when selected).
+        int iconRes = index == 0 ? R.drawable.ic_clock : index == 1 ? R.drawable.ic_sparkle : R.drawable.ic_bell;
+        ImageView g = new ImageView(c);
+        g.setImageResource(iconRes);
+        g.setColorFilter(color(c, on ? R.color.gebeta_paper : R.color.gebeta_ink));
+        g.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
+        icon.addView(g, new FrameLayout.LayoutParams(dp(c, 20), dp(c, 20), Gravity.CENTER));
         card.addView(icon);
 
         LinearLayout copy = new LinearLayout(c);
