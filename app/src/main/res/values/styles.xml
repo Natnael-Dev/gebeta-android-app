@@ -87,14 +87,30 @@
         <item name="android:textColor">@color/gebeta_ink</item>
         <item name="android:textColorHint">@color/gebeta_muted</item>
     </style>
+    <!-- One tab in the dock: 54dp pill, icon above label (React .tabbar button). -->
     <style name="GebetaTabItem">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_weight">1</item>
-        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_height">54dp</item>
+        <item name="android:orientation">vertical</item>
         <item name="android:gravity">center</item>
-        <item name="android:textSize">11sp</item>
-        <item name="android:fontFamily">@font/space_grotesk_medium</item>
-        <item name="android:textColor">@color/gebeta_muted</item>
-        <item name="android:padding">6dp</item>
+        <item name="android:paddingStart">4dp</item>
+        <item name="android:paddingEnd">4dp</item>
+    </style>
+    <style name="GebetaTabIcon">
+        <item name="android:layout_width">20dp</item>
+        <item name="android:layout_height">20dp</item>
+        <item name="android:tint">@color/gebeta_paper</item>
+        <item name="android:importantForAccessibility">no</item>
+    </style>
+    <style name="GebetaTabLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">2dp</item>
+        <item name="android:fontFamily">@font/space_grotesk_bold</item>
+        <item name="android:textSize">10sp</item>
+        <item name="android:textColor">#D9FFFDF8</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:ellipsize">end</item>
     </style>
 </resources>

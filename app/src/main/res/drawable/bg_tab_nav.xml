@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dark glass pill behind the five tabs (React .tabbar.glass-dark). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#D615140F" />
+    <corners android:radius="999dp" />
+</shape>

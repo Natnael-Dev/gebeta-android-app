@@ -12,27 +12,85 @@
         android:layout_height="0dp"
         android:layout_weight="1" />
 
-    <!-- Main tab bar (React TabBar): visible only on the five tab screens. -->
+    <!-- Main dock (React .dock): dark tab pill plus round bag button. Visible only on the five tab screens. -->
     <LinearLayout
         android:id="@+id/tab_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/gebeta_paper"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingEnd="8dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
         android:paddingTop="6dp"
-        android:paddingBottom="10dp"
+        android:paddingBottom="12dp"
         android:visibility="gone">
 
-        <TextView android:id="@+id/tab_home" style="@style/GebetaTabItem" android:text="@string/nav_home" />
-        <TextView android:id="@+id/tab_explore" style="@style/GebetaTabItem" android:text="@string/nav_explore" />
-        <TextView android:id="@+id/tab_orders" style="@style/GebetaTabItem" android:text="@string/nav_orders" />
-        <TextView android:id="@+id/tab_favorites" style="@style/GebetaTabItem" android:text="@string/nav_saved" />
-        <TextView android:id="@+id/tab_profile" style="@style/GebetaTabItem" android:text="@string/nav_profile" />
-        <TextView android:id="@+id/tab_bag" style="@style/GebetaTabItem" android:text="@string/nav_bag" />
+        <LinearLayout
+            android:id="@+id/tab_nav"
+            android:layout_width="0dp"
+            android:layout_height="64dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_tab_nav"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="5dp">
 
+            <LinearLayout
+                android:id="@+id/tab_home"
+                style="@style/GebetaTabItem"
+                android:contentDescription="@string/nav_home">
+                <ImageView android:id="@+id/tab_home_icon" style="@style/GebetaTabIcon" android:src="@drawable/ic_tab_home" />
+                <TextView android:id="@+id/tab_home_label" style="@style/GebetaTabLabel" android:text="@string/nav_home" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tab_explore"
+                style="@style/GebetaTabItem"
+                android:contentDescription="@string/nav_explore">
+                <ImageView android:id="@+id/tab_explore_icon" style="@style/GebetaTabIcon" android:src="@drawable/ic_tab_explore" />
+                <TextView android:id="@+id/tab_explore_label" style="@style/GebetaTabLabel" android:text="@string/nav_explore" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tab_orders"
+                style="@style/GebetaTabItem"
+                android:contentDescription="@string/nav_orders">
+                <ImageView android:id="@+id/tab_orders_icon" style="@style/GebetaTabIcon" android:src="@drawable/ic_tab_orders" />
+                <TextView android:id="@+id/tab_orders_label" style="@style/GebetaTabLabel" android:text="@string/nav_orders" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tab_favorites"
+                style="@style/GebetaTabItem"
+                android:contentDescription="@string/nav_saved">
+                <ImageView android:id="@+id/tab_favorites_icon" style="@style/GebetaTabIcon" android:src="@drawable/ic_tab_saved" />
+                <TextView android:id="@+id/tab_favorites_label" style="@style/GebetaTabLabel" android:text="@string/nav_saved" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/tab_profile"
+                style="@style/GebetaTabItem"
+                android:contentDescription="@string/nav_profile">
+                <ImageView android:id="@+id/tab_profile_icon" style="@style/GebetaTabIcon" android:src="@drawable/ic_tab_profile" />
+                <TextView android:id="@+id/tab_profile_label" style="@style/GebetaTabLabel" android:text="@string/nav_profile" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:id="@+id/tab_bag"
+            android:layout_width="64dp"
+            android:layout_height="64dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_tab_bag"
+            android:contentDescription="@string/nav_bag">
+            <ImageView
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_tab_bag"
+                android:tint="@color/gebeta_paper" />
+        </FrameLayout>
     </LinearLayout>
 
 </LinearLayout>

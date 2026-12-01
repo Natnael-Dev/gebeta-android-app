@@ -9,6 +9,7 @@
     <color name="gebeta_muted">#FF625E54</color>
     <color name="gebeta_cream">#FFF4F1E8</color>
     <color name="gebeta_paper">#FFFFFDF8</color>
+    <color name="gebeta_paper_muted">#D9FFFDF8</color>
     <color name="gebeta_tomato">#FFFF4423</color>
     <color name="gebeta_tomato_ink">#FFC92A0E</color>
     <color name="gebeta_cobalt">#FF2448FF</color>

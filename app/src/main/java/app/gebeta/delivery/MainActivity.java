@@ -101,14 +101,20 @@ public class MainActivity extends AppCompatActivity {
         findViewById(viewId).setOnClickListener(v -> navigator.switchTab(screenId));
     }
 
+    /** Active tab gets the butter pill, ink icon and label (React .tab-indicator). */
     private void highlight(String id) {
-        int[] ids = {R.id.tab_home, R.id.tab_explore, R.id.tab_orders, R.id.tab_favorites, R.id.tab_profile};
+        int[] items = {R.id.tab_home, R.id.tab_explore, R.id.tab_orders, R.id.tab_favorites, R.id.tab_profile};
+        int[] icons = {R.id.tab_home_icon, R.id.tab_explore_icon, R.id.tab_orders_icon, R.id.tab_favorites_icon, R.id.tab_profile_icon};
+        int[] labels = {R.id.tab_home_label, R.id.tab_explore_label, R.id.tab_orders_label, R.id.tab_favorites_label, R.id.tab_profile_label};
         String[] names = {"home", "explore", "orders", "favorites", "profile"};
-        for (int i = 0; i < ids.length; i++) {
-            TextView tv = findViewById(ids[i]);
+        for (int i = 0; i < items.length; i++) {
             boolean active = names[i].equals(id);
-            tv.setTextColor(ContextCompat.getColor(this,
-                    active ? R.color.gebeta_ink : R.color.gebeta_muted));
+            findViewById(items[i]).setBackground(active
+                    ? ContextCompat.getDrawable(this, R.drawable.bg_tab_active) : null);
+            ((android.widget.ImageView) findViewById(icons[i])).setColorFilter(
+                    ContextCompat.getColor(this, active ? R.color.gebeta_ink : R.color.gebeta_paper));
+            ((TextView) findViewById(labels[i])).setTextColor(ContextCompat.getColor(this,
+                    active ? R.color.gebeta_ink : R.color.gebeta_paper_muted));
         }
     }
 
