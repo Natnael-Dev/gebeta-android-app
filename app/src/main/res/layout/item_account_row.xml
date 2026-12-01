@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/row_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -11,8 +12,8 @@
     android:orientation="horizontal"
     android:paddingStart="16dp"
     android:paddingEnd="16dp"
-    android:paddingTop="13dp"
-    android:paddingBottom="13dp">
+    android:paddingTop="15dp"
+    android:paddingBottom="15dp">
 
     <FrameLayout
         android:id="@+id/row_icon_box"
@@ -75,22 +76,33 @@
         android:textSize="12sp"
         android:visibility="gone" />
 
-    <androidx.appcompat.widget.SwitchCompat
+    <!-- React .switch: 51x31 pill, 27dp knob inset 2dp; track colour and knob offset set in bindRow. -->
+    <FrameLayout
         android:id="@+id/row_switch"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="51dp"
+        android:layout_height="31dp"
         android:layout_marginStart="8dp"
-        android:visibility="gone" />
+        android:padding="2dp"
+        android:visibility="gone">
 
-    <TextView
+        <View
+            android:id="@+id/row_switch_knob"
+            android:layout_width="27dp"
+            android:layout_height="27dp"
+            android:background="@drawable/bg_switch_knob" />
+    </FrameLayout>
+
+    <!-- React .row-chev: chevron icon 16dp at 35% ink. -->
+    <ImageView
         android:id="@+id/row_chevron"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_width="16dp"
+        android:layout_height="16dp"
         android:layout_marginStart="8dp"
-        android:text="&#x203A;"
-        android:textColor="#59150F15"
-        android:textSize="20sp"
-        android:visibility="gone" />
+        android:contentDescription="@null"
+        android:src="@drawable/ic_acc_chevron"
+        android:visibility="gone"
+        app:tint="#59150F15" />
+
     <TextView
         android:id="@+id/row_action"
         android:layout_width="wrap_content"

@@ -30,7 +30,6 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.widget.SwitchCompat;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
@@ -211,9 +210,9 @@ public final class AccountGroupSupport {
 
     /** Topbar from React Header(): back button, centred title, spacer. Root is the included view. */
     public static void bindTopbar(View root, String title, boolean rtl, Runnable onBack) {
-        TextView back = root.findViewById(R.id.topbar_back);
+        ImageView back = root.findViewById(R.id.topbar_back);
         TextView titleView = root.findViewById(R.id.topbar_title);
-        back.setText(rtl ? G_FORWARD : G_BACK);
+        back.setRotation(rtl ? 180f : 0f);
         back.setContentDescription(T.get(root.getContext(), "common.back"));
         styleGlassCircle(back);
         back.setOnClickListener(v -> onBack.run());
@@ -318,13 +317,14 @@ public final class AccountGroupSupport {
         TextView value = v.findViewById(R.id.row_value);
         TextView action = v.findViewById(R.id.row_action);
         TextView radio = v.findViewById(R.id.row_radio);
-        SwitchCompat toggle = v.findViewById(R.id.row_switch);
-        TextView chevron = v.findViewById(R.id.row_chevron);
+        FrameLayout toggle = v.findViewById(R.id.row_switch);
+        ImageView chevron = v.findViewById(R.id.row_chevron);
 
         if (r.glyph != null) {
             box.setVisibility(View.VISIBLE);
             box.setBackground(iconBackground(ctx, r.tone));
-            icon.setImageDrawable(iconFor(ctx, r.glyph, iconTextColor(ctx, r.tone)));
+            // React Row uses the fill weight whenever a tone is set.
+            icon.setImageDrawable(iconFor(ctx, r.glyph, iconTextColor(ctx, r.tone), r.tone != null));
         } else {
             box.setVisibility(View.GONE);
         }
@@ -334,6 +334,7 @@ public final class AccountGroupSupport {
 
         if (r.detail != null) {
             detail.setText(r.detail);
+            detail.setPadding(0, dp(ctx, 2), 0, 0);
             detail.setVisibility(View.VISIBLE);
         } else {
             detail.setVisibility(View.GONE);
@@ -358,8 +359,13 @@ public final class AccountGroupSupport {
 
         if (r.hasRadio) {
             radio.setVisibility(View.VISIBLE);
-            radio.setText(r.radioOn ? G_CHECK : "");
-            radio.setTextColor(color(ctx, R.color.gebeta_paper));
+            radio.setText("");
+            Drawable check = r.radioOn ? iconFor(ctx, G_CHECK, color(ctx, R.color.white)) : null;
+            if (check != null) {
+                int s12 = dp(ctx, 12);
+                check.setBounds(0, 0, s12, s12);
+            }
+            radio.setCompoundDrawables(check, null, null, null);
             GradientDrawable d = oval(r.radioOn ? color(ctx, R.color.gebeta_ink) : color(ctx, R.color.gebeta_paper));
             if (!r.radioOn) {
                 d.setStroke(dp(ctx, 1), color(ctx, R.color.gebeta_hair_2));
@@ -370,8 +376,11 @@ public final class AccountGroupSupport {
         }
 
         if (r.hasToggle) {
+            // React .switch: 51x31 track, cobalt when on, 14% ink when off; knob travels 20dp.
             toggle.setVisibility(View.VISIBLE);
-            toggle.setChecked(r.toggleOn);
+            toggle.setBackground(shape(ctx,
+                    r.toggleOn ? color(ctx, R.color.gebeta_cobalt) : Color.argb(36, 21, 20, 15), 999));
+            toggle.findViewById(R.id.row_switch_knob).setTranslationX(r.toggleOn ? dp(ctx, 20) : 0);
             toggle.setClickable(false);
             toggle.setFocusable(false);
         } else {
@@ -395,34 +404,52 @@ public final class AccountGroupSupport {
         return shape(ctx, bg, 11);
     }
 
-    /** Maps a glyph key used by Row and Tile to the React icon drawable; null when unmapped. */
+    /** Glyph key to the React icon name it stands for (see iconFor for the fill variant). */
+    private static String iconName(String glyph) {
+        if (glyph == null) return null;
+        if (glyph.equals(G_GEAR)) return "gear";
+        if (glyph.equals(G_EDIT)) return "edit";
+        if (glyph.equals(G_ORDERS) || glyph.equals(G_REPORT)) return "receipt";
+        if (glyph.equals(G_HEART)) return "heart";
+        if (glyph.equals(G_PIN)) return "pin";
+        if (glyph.equals(G_CARD)) return "card";
+        if (glyph.equals(G_BELL)) return "bell";
+        if (glyph.equals(G_TRANSLATE)) return "translate";
+        if (glyph.equals(G_HELP)) return "help";
+        if (glyph.equals(G_MESSAGE)) return "message";
+        if (glyph.equals(G_PHONE)) return "phone";
+        if (glyph.equals(G_LOCATE)) return "locate";
+        if (glyph.equals(G_HOME_FILL)) return "home_fill";
+        if (glyph.equals(G_BAG_FILL)) return "bag_fill";
+        if (glyph.equals(G_PIN_FILL)) return "pin_fill";
+        if (glyph.equals(G_LOGOUT)) return "logout";
+        if (glyph.equals(G_USER)) return "user";
+        if (glyph.equals(G_SPARKLE)) return "sparkle";
+        if (glyph.equals(G_GIFT)) return "gift";
+        if (glyph.equals(G_SEARCH)) return "search";
+        if (glyph.equals(G_BACK)) return "back";
+        if (glyph.equals(G_CHEVRON)) return "chevron";
+        if (glyph.equals(G_PLUS)) return "plus";
+        if (glyph.equals(G_CLOSE)) return "close";
+        if (glyph.equals(G_CHECK)) return "check";
+        return null;
+    }
+
+    /** Regular-weight icon for a glyph key used by Tile and the topbar; null when unmapped. */
     static Drawable iconFor(Context ctx, String glyph, int tint) {
-        int res = iconRes(glyph);
+        return iconFor(ctx, glyph, tint, false);
+    }
+
+    /** Icon for a glyph key. filled picks the React fill weight (the _fill drawable) when one exists. */
+    static Drawable iconFor(Context ctx, String glyph, int tint, boolean filled) {
+        String name = iconName(glyph);
+        if (name == null) return null;
+        int res = filled ? drawableId(ctx, "ic_acc_" + name + "_fill") : 0;
+        if (res == 0) res = drawableId(ctx, "ic_acc_" + name);
         if (res == 0) return null;
         Drawable d = ctx.getDrawable(res).mutate();
         d.setTint(tint);
         return d;
-    }
-
-    private static int iconRes(String glyph) {
-        if (glyph == null) return 0;
-        if (glyph.equals(G_GEAR)) return R.drawable.ic_acc_gear;
-        if (glyph.equals(G_EDIT)) return R.drawable.ic_acc_edit;
-        if (glyph.equals(G_ORDERS) || glyph.equals(G_REPORT)) return R.drawable.ic_acc_receipt;
-        if (glyph.equals(G_HEART)) return R.drawable.ic_acc_heart;
-        if (glyph.equals(G_PIN)) return R.drawable.ic_acc_pin;
-        if (glyph.equals(G_CARD)) return R.drawable.ic_acc_card;
-        if (glyph.equals(G_BELL)) return R.drawable.ic_acc_bell;
-        if (glyph.equals(G_TRANSLATE)) return R.drawable.ic_acc_globe;
-        if (glyph.equals(G_HELP)) return R.drawable.ic_acc_help;
-        if (glyph.equals(G_MESSAGE)) return R.drawable.ic_acc_message;
-        if (glyph.equals(G_PHONE)) return R.drawable.ic_acc_phone;
-        if (glyph.equals(G_LOCATE)) return R.drawable.ic_acc_locate;
-        if (glyph.equals(G_HOME_FILL)) return R.drawable.ic_acc_home_fill;
-        if (glyph.equals(G_BAG_FILL)) return R.drawable.ic_acc_bag_fill;
-        if (glyph.equals(G_PIN_FILL)) return R.drawable.ic_acc_pin_fill;
-        if (glyph.equals(G_LOGOUT)) return R.drawable.ic_acc_logout;
-        return 0;
     }
 
     private static int iconTextColor(Context ctx, String tone) {

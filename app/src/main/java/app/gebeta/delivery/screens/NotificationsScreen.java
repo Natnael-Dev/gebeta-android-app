@@ -59,7 +59,7 @@ public final class NotificationsScreen extends BaseScreen implements AppStore.Li
         ((TextView) view.findViewById(R.id.notif_label_orders)).setText(t("notifications.ordersGroup"));
         ((TextView) view.findViewById(R.id.notif_label_discovery)).setText(t("notifications.discoveryGroup"));
         TextView test = view.findViewById(R.id.notif_test);
-        test.setText(AccountGroupSupport.G_BELL + "  " + t("notifications.sendTest"));
+        test.setText(t("notifications.sendTest"));
         test.setOnClickListener(v -> sendTest());
     }
 

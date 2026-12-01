@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:minHeight="56dp"
@@ -8,20 +9,21 @@
     android:paddingTop="8dp"
     android:paddingBottom="8dp">
 
-    <TextView
+    <!-- React Header back: glass circle 44dp with the chevron icon at 20dp. -->
+    <ImageView
         android:id="@+id/topbar_back"
         android:layout_width="44dp"
         android:layout_height="44dp"
-        android:gravity="center"
-        android:text="&#x2190;"
-        android:textColor="@color/gebeta_ink"
-        android:textSize="20sp" />
+        android:padding="12dp"
+        android:src="@drawable/ic_acc_back"
+        app:tint="@color/gebeta_ink" />
 
     <TextView
         android:id="@+id/topbar_title"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
+        android:paddingTop="5dp"
         android:ellipsize="end"
         android:fontFamily="@font/space_grotesk_semibold"
         android:gravity="center"

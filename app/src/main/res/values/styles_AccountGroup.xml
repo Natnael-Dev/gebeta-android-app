@@ -3,7 +3,8 @@
     <!-- Large page title (React .large-title): Syne 800, 32sp on phones. -->
     <style name="AccountGroup_LargeTitle">
         <item name="android:fontFamily">@font/syne_bold</item>
-        <item name="android:textSize">32sp</item>
+        <item name="android:textSize">29.6sp</item>
+        <item name="android:lineSpacingMultiplier">0.88</item>
         <item name="android:textColor">@color/gebeta_ink</item>
         <item name="android:layout_marginTop">6dp</item>
         <item name="android:layout_marginBottom">16dp</item>
@@ -50,9 +51,20 @@
 
     <!-- Card title and body text inside a card list. -->
     <style name="AccountGroup_Card">
-        <item name="android:background">@drawable/bg_card</item>
+        <item name="android:background">@drawable/bg_account_card</item>
         <item name="android:orientation">vertical</item>
         <item name="android:clipToOutline">true</item>
         <item name="android:layout_marginBottom">12dp</item>
+    </style>
+
+    <!-- React .btn-ghost: 56dp pill, 5% ink fill, 1dp hairline ring, 15px semibold ink label. -->
+    <style name="Button.Account_Ghost" parent="Widget.Gebeta.Button.Outline">
+        <item name="backgroundTint">#0D15140F</item>
+        <item name="strokeColor">@color/gebeta_hair_2</item>
+        <item name="android:textColor">@color/gebeta_ink</item>
+        <item name="android:fontFamily">@font/space_grotesk_semibold</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
     </style>
 </resources>
