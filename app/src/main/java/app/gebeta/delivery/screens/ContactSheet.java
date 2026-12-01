@@ -46,7 +46,10 @@ public final class ContactSheet extends BottomSheetDialogFragment {
     @Override
     public void onViewCreated(View view, @Nullable Bundle state) {
         super.onViewCreated(view, state);
-        final Context ctx = requireContext().getApplicationContext();
+        // Posted so the Material container's own surface is set first and this paper replaces it.
+        view.post(() -> AccountGroupSupport.applySheetPaper(requireDialog(), requireContext()));
+        // Activity context, not the application one: the rows need the app theme attributes.
+        final Context ctx = requireContext();
         final AppStore store = ((GebetaApp) requireActivity().getApplication()).store();
         final MainActivity host = (MainActivity) requireActivity();
 
@@ -61,8 +64,12 @@ public final class ContactSheet extends BottomSheetDialogFragment {
         setText(view, R.id.contact_label, T.get(ctx, "tracking.yourCourier"));
         setText(view, R.id.contact_name, "Dawit M.");
         setText(view, R.id.contact_stats, T.get(ctx, "tracking.courierStats"));
-        view.findViewById(R.id.contact_avatar).setBackground(
-                AccountGroupSupport.oval(AccountGroupSupport.color(ctx, R.color.gebeta_ink)));
+        // React .courier-avatar: 135deg butter to amber gradient, ink initials.
+        android.graphics.drawable.GradientDrawable avatar = new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.TL_BR,
+                new int[] {AccountGroupSupport.color(ctx, R.color.gebeta_butter), 0xFFF0A73C});
+        avatar.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+        view.findViewById(R.id.contact_avatar).setBackground(avatar);
 
         LinearLayout list = view.findViewById(R.id.contact_list);
         list.removeAllViews();

@@ -101,7 +101,7 @@ public final class TrackingScreen extends BaseScreen {
         TextView call = courierCard.findViewById(R.id.courier_call);
         call.setText("✆");
         call.setContentDescription(t("tracking_callCourierLabel"));
-        call.setOnClickListener(v -> s.setSheet("contact"));
+        call.setOnClickListener(v -> ContactSheet.show(getParentFragmentManager()));
 
         TextView back = root.findViewById(R.id.tracking_back);
         back.setOnClickListener(v -> nav().back());

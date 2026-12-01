@@ -177,6 +177,22 @@ public final class AccountGroupSupport {
         return d;
     }
 
+    /**
+     * React .sheet: paper at 94 percent with 34dp top corners, replacing the Material surface.
+     * Call from onStart, after the dialog has been shown.
+     */
+    static void applySheetPaper(android.app.Dialog dialog, Context ctx) {
+        View sheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+        if (sheet == null) {
+            return;
+        }
+        float r = 34f * ctx.getResources().getDisplayMetrics().density;
+        android.graphics.drawable.GradientDrawable d = new android.graphics.drawable.GradientDrawable();
+        d.setColor(0xF0F8F5EC);
+        d.setCornerRadii(new float[] {r, r, r, r, 0, 0, 0, 0});
+        sheet.setBackground(d);
+    }
+
     static int color(Context ctx, int res) {
         return ContextCompat.getColor(ctx, res);
     }
@@ -390,6 +406,7 @@ public final class AccountGroupSupport {
         if (glyph.equals(G_TRANSLATE)) return R.drawable.ic_acc_globe;
         if (glyph.equals(G_HELP)) return R.drawable.ic_acc_help;
         if (glyph.equals(G_MESSAGE)) return R.drawable.ic_acc_message;
+        if (glyph.equals(G_PHONE)) return R.drawable.ic_acc_phone;
         if (glyph.equals(G_LOGOUT)) return R.drawable.ic_acc_logout;
         return 0;
     }
