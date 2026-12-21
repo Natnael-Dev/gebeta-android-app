@@ -34,6 +34,8 @@ public final class TrackingScreen extends BaseScreen {
     private TrackingGroupSupport.HoldButton hold;
     private View courierCard;
     private String currentOrderId;
+    /** Stage the timeline rows were last built for; -1 means the rows must be rebuilt. */
+    private int timelineStage = -1;
     private boolean expanded;
     private boolean dragging;
     private boolean dragMoved;
@@ -70,6 +72,7 @@ public final class TrackingScreen extends BaseScreen {
     private void setupStatic(View root) {
         Context c = requireContext();
         AppStore s = store();
+        timelineStage = -1; // a new view has an empty timeline
 
         map = new TrackingGroupSupport.RouteMapView(c);
         ((FrameLayout) root.findViewById(R.id.tracking_map_slot))
@@ -117,7 +120,7 @@ public final class TrackingScreen extends BaseScreen {
 
         View panel = root.findViewById(R.id.tracking_panel);
         GradientDrawable sheet = new GradientDrawable();
-        float r = TrackingGroupSupport.dp(c, 32);
+        float r = BaseScreen.dp(c, 32);
         sheet.setColor(TrackingGroupSupport.PAPER);
         sheet.setCornerRadii(new float[] {r, r, r, r, 0, 0, 0, 0});
         panel.setBackground(sheet);
@@ -130,13 +133,14 @@ public final class TrackingScreen extends BaseScreen {
     private void bindEmptyState(View root) {
         TrackingGroupSupport.bindTopbar(root, t("tracking_title"), () -> nav().back());
         TrackingGroupSupport.bindEmpty(root, "≡", t("tracking_noActiveTitle"),
-                t("tracking_noActiveText"), t("cart_exploreKitchens"), () -> store().openExplore(null, false));
+                t("tracking_noActiveText"), t("cart_exploreKitchens"),
+                () -> OrderingGroupSupport.openExplore(store(), nav()));
     }
 
     /** Drag the handle up to expand, down to collapse, or tap to toggle (React pointer handlers). */
     private void setupHandle(View handle) {
-        final float threshold = TrackingGroupSupport.dp(handle.getContext(), 30);
-        final float slop = TrackingGroupSupport.dp(handle.getContext(), 8);
+        final float threshold = BaseScreen.dp(handle.getContext(), 30);
+        final float slop = BaseScreen.dp(handle.getContext(), 8);
         handle.setOnTouchListener((v, e) -> {
             switch (e.getActionMasked()) {
                 case MotionEvent.ACTION_DOWN:
@@ -296,7 +300,11 @@ public final class TrackingScreen extends BaseScreen {
         } else {
             setVisible(rate, false);
             setVisible(timeline, true);
-            TrackingGroupSupport.buildTimeline(timeline, st);
+            // render() runs every second from the Ticker; rebuild the rows only when the stage moves.
+            if (timelineStage != st) {
+                TrackingGroupSupport.buildTimeline(timeline, st);
+                timelineStage = st;
+            }
             setVisible(courierSlot, true);
             boolean holdable = st < 2;
             setVisible(holdSlot, holdable);

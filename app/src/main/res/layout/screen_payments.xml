@@ -53,6 +53,7 @@
             <LinearLayout
                 android:id="@+id/pay_wallet"
                 android:layout_width="match_parent"
+                android:orientation="horizontal"
                 android:layout_height="@dimen/ordering_wallet_height"
                 android:layout_marginBottom="16dp" />
 

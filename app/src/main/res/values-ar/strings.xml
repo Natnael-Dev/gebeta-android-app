@@ -3,7 +3,6 @@
     <string name="app_name">غبيتا</string>
     <string name="app_tagline">طعام شهي · يصلك سريعاً</string>
     <string name="app_cityEst">أديس أبابا · منذ 2024</string>
-    <string name="app_versionWeb">غبيتا للويب · 2.0</string>
     <string name="app_versionAndroid">غبيتا لأندرويد · 2.0</string>
     <string name="nav_home">الرئيسية</string>
     <string name="nav_explore">استكشف</string>
@@ -28,7 +27,6 @@
     <string name="common_freeDelivery">توصيل مجاني</string>
     <string name="common_min">دقيقة</string>
     <string name="common_required">مطلوب</string>
-    <string name="common_optional">اختياري</string>
     <string name="common_default">افتراضي</string>
     <string name="welcome_kicker">توصيل بنكهة استثنائية</string>
     <string name="welcome_titleLine1">طعام يستحق</string>
@@ -61,7 +59,6 @@
     <string name="auth_newPassword">كلمة المرور الجديدة</string>
     <string name="auth_confirmPassword">تأكيد كلمة المرور</string>
     <string name="auth_continueGoogle">المتابعة عبر Google</string>
-    <string name="auth_continueApple">المتابعة عبر Apple</string>
     <string name="auth_alreadyMember">لديك حساب بالفعل؟</string>
     <string name="auth_newToGebeta">جديد في غبيتا؟</string>
     <string name="auth_digitLabel">الرقم %1$s</string>
@@ -101,7 +98,6 @@
     <string name="explore_emptyTitle">لا توجد نتائج مطابقة</string>
     <string name="explore_emptyText">جرّب مطبخاً آخر أو خفف خيارات التصفية.</string>
     <string name="explore_resetFilters">إعادة ضبط التصفية</string>
-    <string name="explore_searchAction">تصفح الأطباق والمطابخ</string>
     <string name="filters_title">التصفية والترتيب</string>
     <string name="filters_sortBy">ترتيب حسب</string>
     <string name="filters_price">السعر</string>
@@ -125,7 +121,6 @@
     <string name="restaurant_clubPerk">ميزة النادي · توصيل مجاني للطلبات فوق %1$s</string>
     <string name="restaurant_menu">القائمة</string>
     <string name="restaurant_madeToOrder">%1$s أطباق · تُحضّر عند الطلب</string>
-    <string name="discovery_deliveryPerk">ميزة الأعضاء لطلبات 1,000 بر فأكثر</string>
     <string name="dish_makeItYours">خصّص طبقك</string>
     <string name="dish_chooseAny">اختياري · اختر ما يناسبك</string>
     <string name="dish_kitchenNote">ملاحظة للمطبخ</string>
@@ -251,8 +246,6 @@
     <string name="stage_deliveredTitle">تم التوصيل</string>
     <string name="stage_deliveredDetail">تُرك عند بابك</string>
     <string name="completed_title">استمتع بكل لقمة.</string>
-    <string name="completed_subtitle">وصل ساخناً عند بابك. كيف كانت التجربة؟</string>
-    <string name="completed_continueReview">متابعة التقييم</string>
     <string name="completed_done">تم</string>
     <string name="review_title">التقييم</string>
     <string name="review_howWasIt">كيف كان الطعام؟</string>
@@ -306,7 +299,6 @@
     <string name="addresses_useCurrent">استخدم الموقع الحالي</string>
     <string name="addresses_suggestions">اقتراحات</string>
     <string name="addresses_results">النتائج</string>
-    <string name="addresses_dragMap">اسحب الخريطة للضبط</string>
     <string name="addresses_deliveryPin">نقطة التوصيل</string>
     <string name="addresses_confirmLocation">تأكيد الموقع</string>
     <string name="addresses_details">التفاصيل</string>
@@ -403,7 +395,6 @@
     <string name="toast_pressBackExit">اضغط رجوع مرة أخرى للخروج</string>
     <string name="toast_testNoticeSent">تم إرسال الإشعار التجريبي</string>
     <string name="toast_enableNotices">فعّل الإشعارات من إعدادات الجهاز</string>
-    <string name="toast_noticesUnsupported">الإشعارات غير مدعومة هنا</string>
     <string name="toast_welcomeBack">أهلاً بعودتك، %1$s</string>
     <string name="toast_reordered">تمت إضافة %1$s عناصر إلى الحقيبة</string>
     <string name="dialog_newBagTitle">بدء حقيبة جديدة؟</string>
@@ -438,7 +429,7 @@
     <string name="auth_pwPlaceholder">8 أحرف على الأقل</string>
     <string name="auth_confirmPlaceholder">أعد إدخال كلمة المرور</string>
     <string name="auth_emailPlaceholder">you@example.com</string>
-    <string name="auth_namePlaceholder">ناتنائيل تيزازو</string>
+    <string name="auth_namePlaceholder">Your name</string>
     <string name="auth_orDivider">أو</string>
     <string name="auth_otpHint">تحقق تجريبي سريع — أدخل أي 4 أرقام.</string>
     <string name="auth_pwUpdated">تم تحديث كلمة المرور — سجّل الدخول مجدداً</string>
@@ -457,12 +448,9 @@
     <string name="tracking_protoHint">محاكاة توصيل مباشرة — تتقدم المراحل تلقائياً.</string>
     <string name="tracking_msgCourierLabel">مراسلة المندوب</string>
     <string name="tracking_callCourierLabel">الاتصال بالمندوب</string>
-    <string name="tracking_expandDetails">عرض التفاصيل</string>
-    <string name="tracking_collapseDetails">إخفاء التفاصيل</string>
     <string name="order_title">طلب %1$s</string>
     <string name="order_item">عنصر %1$s</string>
     <string name="order_items">%1$s عناصر</string>
-    <string name="order_totalPaid">الإجمالي المدفوع</string>
     <string name="review_word1">ليس رائعاً</string>
     <string name="review_word2">يمكن أن يكون أفضل</string>
     <string name="review_word3">جيد جداً</string>
@@ -496,7 +484,6 @@
     <string name="addresses_streetErr">أدخل اسم الشارع.</string>
     <string name="addresses_aptPlaceholder">شقة 4B</string>
     <string name="addresses_notesPlaceholder">رمز البوابة، علامات، مكان التسليم…</string>
-    <string name="addresses_change">تغيير</string>
     <string name="instructions_p1">اتركه عند الباب</string>
     <string name="instructions_p2">سلّمه لي يداً بيد</string>
     <string name="instructions_p3">اقرع الجرس</string>
@@ -512,11 +499,9 @@
     <string name="chat_reply5">مندوبك قريب — الخريطة في الطلبات تتحدث مباشرة.</string>
     <string name="chat_reply6">تم. هل هناك أي شيء آخر يمكنني مساعدتك به؟</string>
     <string name="chat_deliveredBody">تم توصيل طلبك من %1$s.</string>
-    <string name="editProfile_title">تعديل الملف الشخصي</string>
     <string name="editProfile_changePhoto">تغيير الصورة</string>
     <string name="editProfile_removePhoto">إزالة الصورة</string>
     <string name="editProfile_phone">الهاتف</string>
-    <string name="editProfile_saveChanges">حفظ التغييرات</string>
     <string name="help_resultsCount">%1$s نتائج</string>
     <string name="faq_q1">أين طلبي؟</string>
     <string name="faq_a1">افتح الطلبات واضغط على طلبك النشط لترى الحالة المباشرة ومندوبك ووقت الوصول.</string>

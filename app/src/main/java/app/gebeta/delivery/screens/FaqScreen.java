@@ -85,15 +85,15 @@ public final class FaqScreen extends BaseScreen implements AppStore.Listener {
         card.setClipToOutline(true);
         LinearLayout.LayoutParams cardLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        cardLp.bottomMargin = AccountGroupSupport.dp(ctx, 10);
+        cardLp.bottomMargin = BaseScreen.dp(ctx, 10);
         card.setLayoutParams(cardLp);
 
         LinearLayout header = new LinearLayout(ctx);
         header.setOrientation(LinearLayout.HORIZONTAL);
         header.setGravity(Gravity.CENTER_VERTICAL);
-        header.setMinimumHeight(AccountGroupSupport.dp(ctx, 60));
-        header.setPadding(AccountGroupSupport.dp(ctx, 18), AccountGroupSupport.dp(ctx, 18),
-                AccountGroupSupport.dp(ctx, 18), AccountGroupSupport.dp(ctx, 18));
+        header.setMinimumHeight(BaseScreen.dp(ctx, 60));
+        header.setPadding(BaseScreen.dp(ctx, 18), BaseScreen.dp(ctx, 18),
+                BaseScreen.dp(ctx, 18), BaseScreen.dp(ctx, 18));
         header.setClickable(true);
         header.setFocusable(true);
         TypedValue ripple = new TypedValue();
@@ -115,7 +115,7 @@ public final class FaqScreen extends BaseScreen implements AppStore.Listener {
         plus.setRotation(isOpen ? 45f : 0f);
         plus.setContentDescription(null);
         header.addView(plus, new LinearLayout.LayoutParams(
-                AccountGroupSupport.dp(ctx, 17), AccountGroupSupport.dp(ctx, 17)));
+                BaseScreen.dp(ctx, 17), BaseScreen.dp(ctx, 17)));
 
         card.addView(header);
 
@@ -123,10 +123,10 @@ public final class FaqScreen extends BaseScreen implements AppStore.Listener {
             TextView body = new TextView(ctx);
             body.setText(answer);
             body.setTextSize(14);
-            body.setLineSpacing(AccountGroupSupport.dp(ctx, 3), 1f);
+            body.setLineSpacing(BaseScreen.dp(ctx, 3), 1f);
             body.setTextColor(AccountGroupSupport.color(ctx, R.color.gebeta_muted));
-            body.setPadding(AccountGroupSupport.dp(ctx, 18), 0, AccountGroupSupport.dp(ctx, 18),
-                    AccountGroupSupport.dp(ctx, 18));
+            body.setPadding(BaseScreen.dp(ctx, 18), 0, BaseScreen.dp(ctx, 18),
+                    BaseScreen.dp(ctx, 18));
             card.addView(body);
         }
         return card;

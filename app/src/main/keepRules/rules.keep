@@ -10,3 +10,10 @@
 #-keepclassmembers class fqcn.of.javascript.interface.for.webview {
 #   public *;
 #}
+
+# ScreenFactory loads each screen by name (Class.forName on "<Id>Screen") and calls its
+# no-arg constructor reflectively. R8 must keep the class names and constructors, or
+# release builds fail on screen transitions. Screens are the only reflectively loaded classes.
+-keep class app.gebeta.delivery.screens.*Screen {
+    <init>();
+}

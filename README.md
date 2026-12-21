@@ -5,7 +5,7 @@ Java and XML only. No backend and no database in this build: state is kept in Sh
 
 ## Requirements
 - Android SDK with platform 37 and build-tools 37.0.0 (Gradle downloads build-tools on the first build if missing).
-- JDK 17 or newer. Tested with JDK 21.
+- JDK 25, the toolchain pinned in `gradle/gradle-daemon-jvm.properties`. Gradle provisions it automatically via foojay if it is missing.
 - Create `local.properties` in the project root (it is not included in the ZIP), for example:
 
       sdk.dir=C:/Users/<you>/AppData/Local/Android/Sdk

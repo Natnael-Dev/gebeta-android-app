@@ -17,11 +17,14 @@ public final class Storage {
     public static final String STORAGE_KEY = "gebeta.state.v1";
     public static final String LEGACY_STORAGE_KEY = "morsel.state.v1";
 
-    /** Seeded default profile. Keep in sync with storage.ts DEFAULT_PROFILE. */
+    /**
+     * Seeded default profile. Neutral placeholders on purpose: no personal data ships in the repo.
+     * Keep the shape in sync with storage.ts DEFAULT_PROFILE, but not the values.
+     */
     public static final Profile DEFAULT_PROFILE = new Profile(
-            "Natnael Tezazu",
-            "natnael.tezazu@example.com",
-            "+251 91 123 4548",
+            "Guest",
+            "guest@example.com",
+            "+251 00 000 0000",
             "");
 
     public static final Notices DEFAULT_NOTICES = new Notices(true, true, true, false);

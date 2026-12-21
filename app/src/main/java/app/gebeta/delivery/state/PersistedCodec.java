@@ -3,6 +3,7 @@ package app.gebeta.delivery.state;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.Function;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -15,7 +16,6 @@ import app.gebeta.delivery.domain.Order;
 import app.gebeta.delivery.domain.OrderStatus;
 import app.gebeta.delivery.domain.PaymentKind;
 import app.gebeta.delivery.domain.PaymentMethod;
-import app.gebeta.delivery.domain.Profile;
 import app.gebeta.delivery.domain.Sanitize;
 import app.gebeta.delivery.domain.Storage;
 import app.gebeta.delivery.i18n.Languages;
@@ -26,8 +26,6 @@ import app.gebeta.delivery.i18n.Languages;
  * thrown. A bad payload comes back as an empty PersistedState.
  */
 public final class PersistedCodec {
-
-    private static final int MAX_MEDIA_URL = Sanitize.DEFAULT_MEDIA_URL_MAX_LEN;
 
     private PersistedCodec() {
     }
@@ -51,15 +49,8 @@ public final class PersistedCodec {
         Object hasOnboarded = o.opt("hasOnboarded");
         if (hasOnboarded instanceof Boolean) out.hasOnboarded = (Boolean) hasOnboarded;
 
-        JSONArray cartArr = optArray(o, "cart");
-        if (cartArr != null) {
-            List<CartItem> cart = new ArrayList<>();
-            for (int i = 0; i < cartArr.length(); i++) {
-                CartItem item = decodeCartItem(cartArr.opt(i));
-                if (item != null) cart.add(item);
-            }
-            out.cart = cart;
-        }
+        List<CartItem> cart = decodeList(o, "cart", PersistedCodec::decodeCartItem);
+        if (cart != null) out.cart = cart;
 
         out.favR = asStringArray(o, "favR");
         out.favD = asStringArray(o, "favD");
@@ -72,39 +63,19 @@ public final class PersistedCodec {
         Object deliveryNote = o.opt("deliveryNote");
         if (deliveryNote instanceof String) out.deliveryNote = slice((String) deliveryNote, 300);
 
-        JSONArray addrArr = optArray(o, "addresses");
-        if (addrArr != null) {
-            List<Address> addresses = new ArrayList<>();
-            for (int i = 0; i < addrArr.length(); i++) {
-                Address a = decodeAddress(addrArr.opt(i));
-                if (a != null) addresses.add(a);
-            }
-            if (!addresses.isEmpty()) out.addresses = addresses;
-        }
+        // Empty address, payment and order lists are treated as absent, so the defaults apply.
+        List<Address> addresses = decodeList(o, "addresses", PersistedCodec::decodeAddress);
+        if (addresses != null && !addresses.isEmpty()) out.addresses = addresses;
 
         out.addressId = asNonEmptyString(o, "addressId");
 
-        JSONArray payArr = optArray(o, "payments");
-        if (payArr != null) {
-            List<PaymentMethod> payments = new ArrayList<>();
-            for (int i = 0; i < payArr.length(); i++) {
-                PaymentMethod pm = decodePayment(payArr.opt(i));
-                if (pm != null) payments.add(pm);
-            }
-            if (!payments.isEmpty()) out.payments = payments;
-        }
+        List<PaymentMethod> payments = decodeList(o, "payments", PersistedCodec::decodePayment);
+        if (payments != null && !payments.isEmpty()) out.payments = payments;
 
         out.paymentId = asNonEmptyString(o, "paymentId");
 
-        JSONArray orderArr = optArray(o, "orders");
-        if (orderArr != null) {
-            List<Order> orders = new ArrayList<>();
-            for (int i = 0; i < orderArr.length(); i++) {
-                Order order = decodeOrder(orderArr.opt(i));
-                if (order != null) orders.add(order);
-            }
-            if (!orders.isEmpty()) out.orders = orders;
-        }
+        List<Order> orders = decodeList(o, "orders", PersistedCodec::decodeOrder);
+        if (orders != null && !orders.isEmpty()) out.orders = orders;
 
         Object profile = o.opt("profile");
         if (profile instanceof JSONObject) {
@@ -344,7 +315,8 @@ public final class PersistedCodec {
 
         String label = Storage.sanitizePaymentLabel(rawLabel);
         String detail = Storage.sanitizePaymentDetail(stringOrEmpty(o.opt("detail")));
-        String logo = Sanitize.sanitizeMediaUrl(stringOrEmpty(o.opt("logo")), true, MAX_MEDIA_URL);
+        // Logos are raster or https/relative URLs only. The app never creates SVG logos.
+        String logo = Sanitize.sanitizeMediaUrl(stringOrEmpty(o.opt("logo")));
         Object removable = o.opt("removable");
         Boolean removableFlag = removable instanceof Boolean ? (Boolean) removable : null;
         return new PaymentMethod(id, label, detail, kind, logo.isEmpty() ? null : logo, removableFlag);
@@ -419,6 +391,21 @@ public final class PersistedCodec {
     }
 
     // ---- Small helpers ----------------------------------------------------------------------
+
+    /**
+     * Decodes each element of a JSON array with the given decoder and drops the ones that come back
+     * null. Returns null when the key is missing or is not an array.
+     */
+    private static <T> List<T> decodeList(JSONObject o, String key, Function<Object, T> decoder) {
+        JSONArray arr = optArray(o, key);
+        if (arr == null) return null;
+        List<T> out = new ArrayList<>();
+        for (int i = 0; i < arr.length(); i++) {
+            T item = decoder.apply(arr.opt(i));
+            if (item != null) out.add(item);
+        }
+        return out;
+    }
 
     private static JSONArray optArray(JSONObject o, String key) {
         Object v = o.opt(key);

@@ -74,7 +74,7 @@ public final class SavedAddressesScreen extends BaseScreen implements AppStore.L
             String glyph = "Work".equals(x.label) ? AccountGroupSupport.G_BAG_FILL
                     : "Home".equals(x.label) ? AccountGroupSupport.G_HOME_FILL
                     : AccountGroupSupport.G_PIN_FILL;
-            String title = AccountGroupSupport.addressLabel(requireContext(), x.label)
+            String title = BaseScreen.addressLabel(requireContext(), x.label)
                     + (isDefault ? " · " + t("common.default") : "");
             String detail = x.line1 + (x.apt == null || x.apt.isEmpty() ? "" : ", " + x.apt);
             Row row = new Row(glyph, isDefault ? "tomato" : "ink", title)

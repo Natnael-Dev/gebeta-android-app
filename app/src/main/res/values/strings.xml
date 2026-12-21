@@ -3,7 +3,6 @@
     <string name="app_name">Gebeta</string>
     <string name="app_tagline">Good food · moving fast</string>
     <string name="app_cityEst">Addis Ababa · Est. 2024</string>
-    <string name="app_versionWeb">Gebeta for Web · 2.0</string>
     <string name="app_versionAndroid">Gebeta for Android · 2.0</string>
     <string name="nav_home">Home</string>
     <string name="nav_explore">Explore</string>
@@ -28,7 +27,6 @@
     <string name="common_freeDelivery">Free delivery</string>
     <string name="common_min">min</string>
     <string name="common_required">Required</string>
-    <string name="common_optional">Optional</string>
     <string name="common_default">Default</string>
     <string name="welcome_kicker">Delivery, but make it delicious</string>
     <string name="welcome_titleLine1">Food worth</string>
@@ -61,7 +59,6 @@
     <string name="auth_newPassword">New password</string>
     <string name="auth_confirmPassword">Confirm password</string>
     <string name="auth_continueGoogle">Continue with Google</string>
-    <string name="auth_continueApple">Continue with Apple</string>
     <string name="auth_alreadyMember">Already a member?</string>
     <string name="auth_newToGebeta">New to Gebeta?</string>
     <string name="auth_digitLabel">Digit %1$s</string>
@@ -101,7 +98,6 @@
     <string name="explore_emptyTitle">Nothing matches yet</string>
     <string name="explore_emptyText">Try another cuisine, dish, or loosen your filters.</string>
     <string name="explore_resetFilters">Reset filters</string>
-    <string name="explore_searchAction">Browse dishes &amp; kitchens</string>
     <string name="filters_title">Filter &amp; sort</string>
     <string name="filters_sortBy">Sort by</string>
     <string name="filters_price">Price</string>
@@ -125,7 +121,6 @@
     <string name="restaurant_clubPerk">Club perk · Free delivery on orders over %1$s</string>
     <string name="restaurant_menu">Menu</string>
     <string name="restaurant_madeToOrder">%1$s dishes · made to order</string>
-    <string name="discovery_deliveryPerk">Member perk on Br 1,000+ orders</string>
     <string name="dish_makeItYours">Make it yours</string>
     <string name="dish_chooseAny">Optional · choose any</string>
     <string name="dish_kitchenNote">Note for the kitchen</string>
@@ -251,8 +246,6 @@
     <string name="stage_deliveredTitle">Delivered</string>
     <string name="stage_deliveredDetail">Left at your door</string>
     <string name="completed_title">Enjoy every bite.</string>
-    <string name="completed_subtitle">Left at your door, still hot. How did we do?</string>
-    <string name="completed_continueReview">Continue review</string>
     <string name="completed_done">Done</string>
     <string name="review_title">Review</string>
     <string name="review_howWasIt">How was it?</string>
@@ -306,7 +299,6 @@
     <string name="addresses_useCurrent">Use current location</string>
     <string name="addresses_suggestions">Suggestions</string>
     <string name="addresses_results">Results</string>
-    <string name="addresses_dragMap">Drag the map to adjust</string>
     <string name="addresses_deliveryPin">Delivery pin</string>
     <string name="addresses_confirmLocation">Confirm location</string>
     <string name="addresses_details">Details</string>
@@ -403,7 +395,6 @@
     <string name="toast_pressBackExit">Press back again to exit</string>
     <string name="toast_testNoticeSent">Test notification sent</string>
     <string name="toast_enableNotices">Enable notifications in device settings</string>
-    <string name="toast_noticesUnsupported">Notifications aren’t supported here</string>
     <string name="toast_welcomeBack">Welcome back, %1$s</string>
     <string name="toast_reordered">%1$s items added to bag</string>
     <string name="dialog_newBagTitle">Start a new bag?</string>
@@ -438,7 +429,7 @@
     <string name="auth_pwPlaceholder">At least 8 characters</string>
     <string name="auth_confirmPlaceholder">Re-enter password</string>
     <string name="auth_emailPlaceholder">you@example.com</string>
-    <string name="auth_namePlaceholder">Natnael Tezazu</string>
+    <string name="auth_namePlaceholder">Your name</string>
     <string name="auth_orDivider">or</string>
     <string name="auth_otpHint">Quick demo verify — enter any 4 digits.</string>
     <string name="auth_pwUpdated">Password updated — sign in again</string>
@@ -457,12 +448,9 @@
     <string name="tracking_protoHint">Live delivery simulation — stages advance automatically.</string>
     <string name="tracking_msgCourierLabel">Message courier</string>
     <string name="tracking_callCourierLabel">Contact courier</string>
-    <string name="tracking_expandDetails">Show details</string>
-    <string name="tracking_collapseDetails">Hide details</string>
     <string name="order_title">Order %1$s</string>
     <string name="order_item">%1$s item</string>
     <string name="order_items">%1$s items</string>
-    <string name="order_totalPaid">Total paid</string>
     <string name="review_word1">Not great</string>
     <string name="review_word2">Could be better</string>
     <string name="review_word3">Pretty good</string>
@@ -496,7 +484,6 @@
     <string name="addresses_streetErr">Enter a street address.</string>
     <string name="addresses_aptPlaceholder">Apt 4B</string>
     <string name="addresses_notesPlaceholder">Gate code, landmarks, where to leave it…</string>
-    <string name="addresses_change">Change</string>
     <string name="instructions_p1">Leave at the door</string>
     <string name="instructions_p2">Hand it to me</string>
     <string name="instructions_p3">Ring the bell</string>
@@ -512,11 +499,9 @@
     <string name="chat_reply5">Your courier is close — the map in Orders updates live.</string>
     <string name="chat_reply6">Got it. Is there anything else I can do for you?</string>
     <string name="chat_deliveredBody">Your %1$s order has been delivered.</string>
-    <string name="editProfile_title">Edit profile</string>
     <string name="editProfile_changePhoto">Change photo</string>
     <string name="editProfile_removePhoto">Remove photo</string>
     <string name="editProfile_phone">Phone</string>
-    <string name="editProfile_saveChanges">Save changes</string>
     <string name="help_resultsCount">%1$s results</string>
     <string name="faq_q1">Where is my order?</string>
     <string name="faq_a1">Open Orders and tap your active order. You’ll see live status, your courier, and an updated arrival window.</string>

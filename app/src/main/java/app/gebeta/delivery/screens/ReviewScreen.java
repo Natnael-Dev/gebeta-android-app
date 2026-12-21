@@ -1,6 +1,5 @@
 package app.gebeta.delivery.screens;
 
-import android.content.Context;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,7 +7,6 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.HashSet;
@@ -28,7 +26,6 @@ public final class ReviewScreen extends BaseScreen {
 
     private final AppStore.Listener listener = this::render;
     private final Set<String> tags = new HashSet<>();
-    private boolean staticBound;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
@@ -38,7 +35,6 @@ public final class ReviewScreen extends BaseScreen {
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        Context c = requireContext();
         ImageView art = view.findViewById(R.id.review_art);
         art.setBackground(TrackingGroupSupport.oval(TrackingGroupSupport.IMAGE_PLACEHOLDER, 0, 0));
         TrackingGroupSupport.clipToBackground(art);
@@ -46,7 +42,6 @@ public final class ReviewScreen extends BaseScreen {
         ((TextView) view.findViewById(R.id.review_title)).setText(t("review_howWasIt"));
         ((TextView) view.findViewById(R.id.review_note_label)).setText(t("review_anythingElse"));
         ((EditText) view.findViewById(R.id.review_note)).setHint(t("review_placeholder"));
-        staticBound = c != null;
     }
 
     @Override
@@ -64,7 +59,7 @@ public final class ReviewScreen extends BaseScreen {
 
     private void render() {
         View root = getView();
-        if (root == null || !isAdded() || !staticBound) return;
+        if (root == null || !isAdded()) return;
         AppStore s = store();
 
         TrackingGroupSupport.bindTopbar(root, t("review_title"), () -> nav().back());

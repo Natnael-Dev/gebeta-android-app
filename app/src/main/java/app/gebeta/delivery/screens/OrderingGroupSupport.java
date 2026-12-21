@@ -24,7 +24,6 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.snackbar.Snackbar;
 
 import java.util.List;
-import java.util.Locale;
 
 import app.gebeta.delivery.GebetaApp;
 import app.gebeta.delivery.MainActivity;
@@ -40,6 +39,7 @@ import app.gebeta.delivery.i18n.T;
 import app.gebeta.delivery.nav.Navigator;
 import app.gebeta.delivery.state.AppStore;
 import app.gebeta.delivery.state.Screen;
+import app.gebeta.delivery.ui.BaseScreen;
 
 /**
  * Shared helpers for the ordering screens and their sheets (group OrderingGroup). Builds the small
@@ -51,7 +51,6 @@ public final class OrderingGroupSupport {
     private static final int HAIR_FILL = 0x0F15140F;   // rgba(21,20,15,0.06)
     private static final int HAIR_STROKE = 0x2415140F; // rgba(21,20,15,0.14)
     private static final int TOMATO_TRACK = 0x59C92A0E; // tomato-ink at 35 percent
-    private static final int WHITE_15 = 0x26FFFFFF;
 
     private OrderingGroupSupport() {
     }
@@ -68,12 +67,6 @@ public final class OrderingGroupSupport {
 
     // ---- formatting ---------------------------------------------------------------------------
 
-    /** Port of money(): "Br 1,250" or "Br 12.50", with a no-break space after Br. */
-    public static String money(double n) {
-        boolean whole = n == Math.floor(n);
-        return "Br " + String.format(Locale.US, whole ? "%,.0f" : "%,.2f", n);
-    }
-
     public static String itemsText(Context c, int count) {
         return T.plural(c, "order.item", "order.items", count);
     }
@@ -81,13 +74,6 @@ public final class OrderingGroupSupport {
     /** "15-20 min" style window from a restaurant, as in React. */
     public static String minutesWindow(Context c, Restaurant r) {
         return r.getMinuteMin() + "–" + r.getMinuteMax() + " " + T.get(c, "common.min");
-    }
-
-    public static String addressLabel(Context c, String label) {
-        if ("Home".equals(label)) return T.get(c, "addresses.home");
-        if ("Work".equals(label)) return T.get(c, "addresses.work");
-        if ("Other".equals(label)) return T.get(c, "addresses.other");
-        return label;
     }
 
     public static String paymentLabel(Context c, PaymentMethod p) {
@@ -118,11 +104,6 @@ public final class OrderingGroupSupport {
 
     // ---- drawables and views ------------------------------------------------------------------
 
-    public static int dp(Context c, float v) {
-        return Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v,
-                c.getResources().getDisplayMetrics()));
-    }
-
     public static int color(Context c, int res) {
         return ContextCompat.getColor(c, res);
     }
@@ -131,9 +112,9 @@ public final class OrderingGroupSupport {
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.RECTANGLE);
         g.setColor(fill);
-        g.setCornerRadius(dp(c, radiusDp));
+        g.setCornerRadius(BaseScreen.dp(c, radiusDp));
         if (strokeDp > 0) {
-            g.setStroke(dp(c, strokeDp), strokeColor);
+            g.setStroke(BaseScreen.dp(c, strokeDp), strokeColor);
         }
         return g;
     }
@@ -169,7 +150,7 @@ public final class OrderingGroupSupport {
 
     public static LinearLayout.LayoutParams lpMargin(Context c, int w, int h, float l, float t, float r, float b) {
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(w, h);
-        p.setMargins(dp(c, l), dp(c, t), dp(c, r), dp(c, b));
+        p.setMargins(BaseScreen.dp(c, l), BaseScreen.dp(c, t), BaseScreen.dp(c, r), BaseScreen.dp(c, b));
         return p;
     }
 
@@ -207,7 +188,7 @@ public final class OrderingGroupSupport {
             ImageView iv = new ImageView(c);
             iv.setImageDrawable(d);
             iv.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            int pad = dp(c, 6);
+            int pad = BaseScreen.dp(c, 6);
             iv.setPadding(pad, pad, pad, pad);
             box.addView(iv, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
@@ -220,7 +201,7 @@ public final class OrderingGroupSupport {
             t.setGravity(Gravity.CENTER);
             t.setSingleLine(true);
             t.setTextColor(fg);
-            int pad = dp(c, 2);
+            int pad = BaseScreen.dp(c, 2);
             t.setPadding(pad, 0, pad, 0);
             box.addView(t, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT));
@@ -248,7 +229,7 @@ public final class OrderingGroupSupport {
 
         FrameLayout icon = new FrameLayout(c);
         icon.setBackground(circle(c, toneRes != TONE_NONE ? color(c, toneRes) : HAIR_FILL, 0, 0));
-        icon.setLayoutParams(lp(dp(c, 36), dp(c, 36)));
+        icon.setLayoutParams(lp(BaseScreen.dp(c, 36), BaseScreen.dp(c, 36)));
         int glyphColor = toneRes == R.color.gebeta_butter || toneRes == TONE_NONE
                 ? color(c, R.color.gebeta_ink) : color(c, R.color.gebeta_paper);
         TextView g = text(c, glyph, 16, R.color.gebeta_ink, R.font.space_grotesk_bold);
@@ -262,7 +243,7 @@ public final class OrderingGroupSupport {
         copy.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams copyLp = lp(0, ViewGroup.LayoutParams.WRAP_CONTENT);
         copyLp.weight = 1;
-        copyLp.setMargins(dp(c, 12), 0, dp(c, 8), 0);
+        copyLp.setMargins(BaseScreen.dp(c, 12), 0, BaseScreen.dp(c, 8), 0);
         copy.setLayoutParams(copyLp);
         copy.addView(text(c, title, 15, R.color.gebeta_ink, R.font.space_grotesk_semibold));
         if (detail != null && !detail.isEmpty()) {
@@ -288,7 +269,7 @@ public final class OrderingGroupSupport {
         FrameLayout radio = new FrameLayout(c);
         radio.setBackground(circle(c, on ? color(c, R.color.gebeta_ink) : 0, on
                 ? color(c, R.color.gebeta_ink) : HAIR_STROKE, 1.5f));
-        radio.setLayoutParams(lp(dp(c, 22), dp(c, 22)));
+        radio.setLayoutParams(lp(BaseScreen.dp(c, 22), BaseScreen.dp(c, 22)));
         if (on) {
             TextView check = text(c, "✓", 12, R.color.gebeta_paper, R.font.space_grotesk_bold);
             check.setGravity(Gravity.CENTER);
@@ -299,7 +280,7 @@ public final class OrderingGroupSupport {
 
         if (leading != null) {
             LinearLayout.LayoutParams lpLead = new LinearLayout.LayoutParams(leading.getLayoutParams());
-            lpLead.setMargins(dp(c, 12), 0, 0, 0);
+            lpLead.setMargins(BaseScreen.dp(c, 12), 0, 0, 0);
             r.addView(leading, lpLead);
         }
 
@@ -307,7 +288,7 @@ public final class OrderingGroupSupport {
         copy.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams copyLp = lp(0, ViewGroup.LayoutParams.WRAP_CONTENT);
         copyLp.weight = 1;
-        copyLp.setMargins(dp(c, 12), 0, dp(c, 4), 0);
+        copyLp.setMargins(BaseScreen.dp(c, 12), 0, BaseScreen.dp(c, 4), 0);
         copy.setLayoutParams(copyLp);
         copy.addView(text(c, title, 15, R.color.gebeta_ink, R.font.space_grotesk_semibold));
         if (detail != null && !detail.isEmpty()) {
@@ -321,9 +302,9 @@ public final class OrderingGroupSupport {
         LinearLayout r = new LinearLayout(c);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setMinimumHeight(dp(c, 60));
-        int pad = dp(c, 14);
-        r.setPadding(pad, dp(c, 10), pad, dp(c, 10));
+        r.setMinimumHeight(BaseScreen.dp(c, 60));
+        int pad = BaseScreen.dp(c, 14);
+        r.setPadding(pad, BaseScreen.dp(c, 10), pad, BaseScreen.dp(c, 10));
         r.setBackground(ripple(c));
         r.setClickable(true);
         r.setFocusable(true);
@@ -336,7 +317,7 @@ public final class OrderingGroupSupport {
         if (card.getChildCount() > 0) {
             View hair = new View(c);
             hair.setBackgroundColor(color(c, R.color.gebeta_hair));
-            card.addView(hair, lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, 1)));
+            card.addView(hair, lp(ViewGroup.LayoutParams.MATCH_PARENT, BaseScreen.dp(c, 1)));
         }
         card.addView(row);
     }
@@ -345,18 +326,18 @@ public final class OrderingGroupSupport {
     public static TextView addButton(Context c, String glyph, String label, View.OnClickListener click) {
         TextView t = text(c, glyph + "  " + label, 14, R.color.gebeta_ink_2, R.font.space_grotesk_semibold);
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(dp(c, 54));
+        t.setMinHeight(BaseScreen.dp(c, 54));
         t.setBackground(dashed(c));
         t.setClickable(true);
         t.setFocusable(true);
         t.setOnClickListener(click);
-        t.setLayoutParams(lpMargin(c, ViewGroup.LayoutParams.MATCH_PARENT, dp(c, 54), 0, 0, 0, 12));
+        t.setLayoutParams(lpMargin(c, ViewGroup.LayoutParams.MATCH_PARENT, BaseScreen.dp(c, 54), 0, 0, 0, 12));
         return t;
     }
 
     private static GradientDrawable dashed(Context c) {
         GradientDrawable g = shape(c, 0, 18, 0, 0);
-        g.setStroke(dp(c, 1.5f), 0x3815140F, dp(c, 6), dp(c, 4));
+        g.setStroke(BaseScreen.dp(c, 1.5f), 0x3815140F, BaseScreen.dp(c, 6), BaseScreen.dp(c, 4));
         return g;
     }
 
@@ -364,9 +345,9 @@ public final class OrderingGroupSupport {
     public static TextView chip(Context c, String s, boolean on, View.OnClickListener click) {
         TextView t = text(c, s, 13, on ? R.color.gebeta_paper : R.color.gebeta_ink, R.font.space_grotesk_semibold);
         t.setGravity(Gravity.CENTER);
-        t.setMinHeight(dp(c, 44));
-        int padH = dp(c, 14);
-        t.setPadding(padH, dp(c, 8), padH, dp(c, 8));
+        t.setMinHeight(BaseScreen.dp(c, 44));
+        int padH = BaseScreen.dp(c, 14);
+        t.setPadding(padH, BaseScreen.dp(c, 8), padH, BaseScreen.dp(c, 8));
         t.setBackground(on ? shape(c, color(c, R.color.gebeta_ink), 999, 0, 0)
                 : shape(c, color(c, R.color.gebeta_paper), 999, HAIR_STROKE, 1));
         t.setClickable(true);
@@ -392,7 +373,7 @@ public final class OrderingGroupSupport {
             int fill = done ? color(c, R.color.gebeta_ink) : now ? color(c, R.color.gebeta_tomato_ink) : 0;
             int stroke = done || now ? fill : HAIR_STROKE;
             dot.setBackground(circle(c, fill, stroke, 1));
-            dot.setLayoutParams(lp(dp(c, 20), dp(c, 20)));
+            dot.setLayoutParams(lp(BaseScreen.dp(c, 20), BaseScreen.dp(c, 20)));
             dot.setContentDescription(labels[i]);
             TextView n = text(c, done ? "✓" : String.valueOf(i + 1), 10,
                     done || now ? R.color.gebeta_paper : R.color.gebeta_muted, R.font.space_grotesk_bold);
@@ -405,9 +386,9 @@ public final class OrderingGroupSupport {
                 int barColor = i < current ? color(c, R.color.gebeta_ink)
                         : i == current ? TOMATO_TRACK : color(c, R.color.gebeta_hair_2);
                 bar.setBackgroundColor(barColor);
-                LinearLayout.LayoutParams bp = lp(0, dp(c, 2));
+                LinearLayout.LayoutParams bp = lp(0, BaseScreen.dp(c, 2));
                 bp.weight = 1;
-                bp.setMargins(dp(c, 4), 0, dp(c, 4), 0);
+                bp.setMargins(BaseScreen.dp(c, 4), 0, BaseScreen.dp(c, 4), 0);
                 bp.gravity = Gravity.CENTER_VERTICAL;
                 track.addView(bar, bp);
             }
@@ -419,29 +400,29 @@ public final class OrderingGroupSupport {
         box.removeAllViews();
         String deliveryLabel = T.get(c, "costs.delivery")
                 + (deliveryOption == 1 ? " · " + T.get(c, "costs.priority") : "");
-        box.addView(costLine(c, T.get(c, "costs.subtotal"), money(t.subtotal), R.color.gebeta_ink, false));
+        box.addView(costLine(c, T.get(c, "costs.subtotal"), BaseScreen.money(t.subtotal), R.color.gebeta_ink, false));
         box.addView(costLine(c, deliveryLabel,
-                t.deliveryFee > 0 ? money(t.deliveryFee) : T.get(c, "common.free"),
+                t.deliveryFee > 0 ? BaseScreen.money(t.deliveryFee) : T.get(c, "common.free"),
                 t.deliveryFee > 0 ? R.color.gebeta_ink : R.color.gebeta_cobalt, false));
-        box.addView(costLine(c, T.get(c, "costs.serviceFee"), money(t.serviceFee), R.color.gebeta_ink, false));
-        box.addView(costLine(c, T.get(c, "costs.vat"), money(t.tax), R.color.gebeta_ink, false));
+        box.addView(costLine(c, T.get(c, "costs.serviceFee"), BaseScreen.money(t.serviceFee), R.color.gebeta_ink, false));
+        box.addView(costLine(c, T.get(c, "costs.vat"), BaseScreen.money(t.tax), R.color.gebeta_ink, false));
         if (promo != null && !promo.isEmpty()) {
             box.addView(costLine(c, T.get(c, "costs.promo") + " · " + promo,
-                    "−" + money(t.discount), R.color.gebeta_tomato_ink, false));
+                    "−" + BaseScreen.money(t.discount), R.color.gebeta_tomato_ink, false));
         }
         View hair = new View(c);
         hair.setBackgroundColor(color(c, R.color.gebeta_hair));
-        LinearLayout.LayoutParams hp = lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, 1));
-        hp.setMargins(0, dp(c, 8), 0, 0);
+        LinearLayout.LayoutParams hp = lp(ViewGroup.LayoutParams.MATCH_PARENT, BaseScreen.dp(c, 1));
+        hp.setMargins(0, BaseScreen.dp(c, 8), 0, 0);
         box.addView(hair, hp);
-        box.addView(costLine(c, T.get(c, "costs.total"), money(t.total), R.color.gebeta_ink, true));
+        box.addView(costLine(c, T.get(c, "costs.total"), BaseScreen.money(t.total), R.color.gebeta_ink, true));
     }
 
     private static LinearLayout costLine(Context c, String label, String value, int valueColor, boolean total) {
         LinearLayout r = new LinearLayout(c);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
-        r.setPadding(0, dp(c, total ? 10 : 5), 0, dp(c, total ? 2 : 5));
+        r.setPadding(0, BaseScreen.dp(c, total ? 10 : 5), 0, BaseScreen.dp(c, total ? 2 : 5));
         r.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         TextView l = text(c, label, total ? 15 : 13.5f,
                 total ? R.color.gebeta_ink : R.color.gebeta_muted,
@@ -498,14 +479,14 @@ public final class OrderingGroupSupport {
         LinearLayout b = new LinearLayout(c);
         b.setOrientation(LinearLayout.HORIZONTAL);
         b.setGravity(Gravity.CENTER_VERTICAL);
-        b.setMinimumHeight(dp(c, 52));
-        int padH = dp(c, 18);
+        b.setMinimumHeight(BaseScreen.dp(c, 52));
+        int padH = BaseScreen.dp(c, 18);
         b.setPadding(padH, 0, padH, 0);
         b.setBackgroundResource(bgRes);
         b.setClickable(true);
         b.setFocusable(true);
         b.setOnClickListener(click);
-        b.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, 52)));
+        b.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, BaseScreen.dp(c, 52)));
         TextView l = text(c, label, 16, R.color.gebeta_paper, R.font.space_grotesk_semibold);
         LinearLayout.LayoutParams ll = lp(0, ViewGroup.LayoutParams.WRAP_CONTENT);
         ll.weight = 1;
@@ -574,18 +555,6 @@ public final class OrderingGroupSupport {
                 .show();
     }
 
-    /** Payment label for the wallet card and rows (React paymentLabel). */
-    public static String payLabel(Context c, PaymentMethod p) {
-        return paymentLabel(c, p);
-    }
-
-    /** Sum of quantities. */
-    public static int itemCount(List<CartItem> items) {
-        int n = 0;
-        for (CartItem i : items) n += i.getQty();
-        return n;
-    }
-
     /** A TextWatcher that runs onChanged after each edit. */
     public static TextWatcher onTextChanged(final Runnable onChanged) {
         return new TextWatcher() {
@@ -649,7 +618,7 @@ public final class OrderingGroupSupport {
             View leading = logoBadge(c, p,
                     p.logo != null ? color(c, R.color.white) : color(c, R.color.gebeta_ink),
                     p.logo != null ? color(c, R.color.gebeta_ink) : color(c, R.color.gebeta_paper),
-                    dp(c, 34), dp(c, 34));
+                    BaseScreen.dp(c, 34), BaseScreen.dp(c, 34));
             LinearLayout select = selectRow(c, on, leading, label, paymentDetail(c, p), v -> {
                 s.setPaymentId(p.id);
                 if (manage) notice(contentOf(f), "toast.defaultPayment", label);
@@ -663,8 +632,8 @@ public final class OrderingGroupSupport {
             if (Boolean.TRUE.equals(p.removable)) {
                 TextView rm = text(c, "×", 18, R.color.gebeta_muted, R.font.space_grotesk_regular);
                 rm.setGravity(Gravity.CENTER);
-                rm.setMinWidth(dp(c, 44));
-                rm.setMinHeight(dp(c, 44));
+                rm.setMinWidth(BaseScreen.dp(c, 44));
+                rm.setMinHeight(BaseScreen.dp(c, 44));
                 rm.setClickable(true);
                 rm.setFocusable(true);
                 rm.setContentDescription(T.get(c, "payment.removeCard"));
@@ -697,8 +666,8 @@ public final class OrderingGroupSupport {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setBackgroundResource(isCash ? R.drawable.ordering_bg_wallet_cash : R.drawable.ordering_bg_wallet);
-        int padV = dp(c, 20);
-        int padH = dp(c, 22);
+        int padV = BaseScreen.dp(c, 20);
+        int padH = BaseScreen.dp(c, 22);
         card.setPadding(padH, padV, padH, padV);
         card.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
@@ -714,7 +683,7 @@ public final class OrderingGroupSupport {
         if (pm.logo != null || isCash) {
             int chipBg = pm.logo != null ? color(c, R.color.white) : 0x26FFFFFF;
             int chipFg = pm.logo != null ? color(c, R.color.gebeta_ink) : color(c, R.color.gebeta_butter);
-            top.addView(logoBadge(c, pm, chipBg, chipFg, ViewGroup.LayoutParams.WRAP_CONTENT, dp(c, 34)));
+            top.addView(logoBadge(c, pm, chipBg, chipFg, ViewGroup.LayoutParams.WRAP_CONTENT, BaseScreen.dp(c, 34)));
         }
         card.addView(top, lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -739,8 +708,8 @@ public final class OrderingGroupSupport {
                     R.font.ibm_plex_mono_regular);
             badge.setAllCaps(true);
             badge.setBackground(shape(c, 0x2EFFFFFF, 999, 0, 0));
-            int pH = dp(c, 10);
-            int pV = dp(c, 5);
+            int pH = BaseScreen.dp(c, 10);
+            int pV = BaseScreen.dp(c, 5);
             badge.setPadding(pH, pV, pH, pV);
             bottom.addView(badge, lp(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         }

@@ -55,7 +55,7 @@ public final class CompletedScreen extends BaseScreen {
 
         FrameLayout art = view.findViewById(R.id.completed_art);
         art.setBackground(TrackingGroupSupport.rect(TrackingGroupSupport.IMAGE_PLACEHOLDER,
-                TrackingGroupSupport.dp(c, 28), 0, 0));
+                BaseScreen.dp(c, 28), 0, 0));
         TrackingGroupSupport.clipToBackground(art);
 
         ((TextView) view.findViewById(R.id.completed_note_label)).setText(t("review_anythingElse"));

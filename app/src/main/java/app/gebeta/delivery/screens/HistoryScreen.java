@@ -71,7 +71,7 @@ public final class HistoryScreen extends BaseScreen {
             TextView chip = TrackingGroupSupport.chip(c, label, key.equals(filter));
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-            p.setMarginEnd(TrackingGroupSupport.dp(c, 8));
+            p.setMarginEnd(BaseScreen.dp(c, 8));
             chip.setLayoutParams(p);
             chip.setOnClickListener(v -> {
                 filter = key;

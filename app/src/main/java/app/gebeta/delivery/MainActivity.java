@@ -31,6 +31,10 @@ public class MainActivity extends AppCompatActivity {
         bindTabs();
         if (savedInstanceState == null) {
             navigator.resetTo("splash");
+        } else {
+            // Rotation recreates the activity; the fragments come back via FragmentManager,
+            // the back stack comes from here.
+            navigator.restoreState(savedInstanceState);
         }
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -38,6 +42,12 @@ public class MainActivity extends AppCompatActivity {
                 handleBack();
             }
         });
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle outState) {
+        super.onSaveInstanceState(outState);
+        navigator.saveState(outState);
     }
 
     @Override

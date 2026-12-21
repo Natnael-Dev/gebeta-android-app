@@ -14,7 +14,7 @@ public final class ScreenFactory {
     private ScreenFactory() {
     }
 
-    public static String classNameFor(String id) {
+    private static String classNameFor(String id) {
         StringBuilder sb = new StringBuilder();
         boolean upper = true;
         for (char c : id.toCharArray()) {

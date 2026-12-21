@@ -3,7 +3,6 @@
     <string name="app_name">Gebeta</string>
     <string name="app_tagline">Nyaata gaarii · saffisaan balbala keessanitti</string>
     <string name="app_cityEst">Finfinnee · 2024 irraa eegalee</string>
-    <string name="app_versionWeb">Gebeta Weebiif · 2.0</string>
     <string name="app_versionAndroid">Gebeta Androidiif · 2.0</string>
     <string name="nav_home">Mana</string>
     <string name="nav_explore">Barbaadi</string>
@@ -28,7 +27,6 @@
     <string name="common_freeDelivery">Geejjiba bilisaa</string>
     <string name="common_min">daq</string>
     <string name="common_required">Dirqama</string>
-    <string name="common_optional">Filannoo</string>
     <string name="common_default">Idilee</string>
     <string name="welcome_kicker">Geejjiba, garuu mi’aawaa</string>
     <string name="welcome_titleLine1">Nyaata gaarii</string>
@@ -61,7 +59,6 @@
     <string name="auth_newPassword">Jecha iccitii haaraa</string>
     <string name="auth_confirmPassword">Jecha iccitii mirkaneessi</string>
     <string name="auth_continueGoogle">Google waliin itti fufi</string>
-    <string name="auth_continueApple">Apple waliin itti fufi</string>
     <string name="auth_alreadyMember">Duraan miseensaa?</string>
     <string name="auth_newToGebeta">Gebetaaf haaraadhaa?</string>
     <string name="auth_digitLabel">Dijiitii %1$s</string>
@@ -101,7 +98,6 @@
     <string name="explore_emptyTitle">Homtuu hin argamne</string>
     <string name="explore_emptyText">Gosa nyaataa biraa yaalaa ykn calleessituu hir’isaa.</string>
     <string name="explore_resetFilters">Calleessitoota haaraa godhi</string>
-    <string name="explore_searchAction">Nyaatawwan &amp; manneen nyaataa ilaali</string>
     <string name="filters_title">Calleessi &amp; tartiibessi</string>
     <string name="filters_sortBy">Tartiibessi</string>
     <string name="filters_price">Gatii</string>
@@ -125,7 +121,6 @@
     <string name="restaurant_clubPerk">Faayidaa Kilabii · Ajaja %1$s oliif geejjiba bilisaa</string>
     <string name="restaurant_menu">Tarree nyaataa</string>
     <string name="restaurant_madeToOrder">Nyaata %1$s · ajajaan qophaa’u</string>
-    <string name="discovery_deliveryPerk">Faayidaa miseensaa ajaja Br 1,000 oliif</string>
     <string name="dish_makeItYours">Akka fedha keessaniitti</string>
     <string name="dish_chooseAny">Filannoo · kan feetan filadhaa</string>
     <string name="dish_kitchenNote">Yaada mana nyaataaf</string>
@@ -251,8 +246,6 @@
     <string name="stage_deliveredTitle">Gaheera</string>
     <string name="stage_deliveredDetail">Balbala keessan biratti dhiifameera</string>
     <string name="completed_title">Ciniinnaa hundatti gammadaa.</string>
-    <string name="completed_subtitle">Hoo’aa balbala keessan gaheera. Akkam ture?</string>
-    <string name="completed_continueReview">Madaallii itti fufi</string>
     <string name="completed_done">Xumurame</string>
     <string name="review_title">Madaallii</string>
     <string name="review_howWasIt">Akkam ture?</string>
@@ -306,7 +299,6 @@
     <string name="addresses_useCurrent">Bakka ammaa fayyadami</string>
     <string name="addresses_suggestions">Yaadota</string>
     <string name="addresses_results">Bu’aawwan</string>
-    <string name="addresses_dragMap">Sirreessuuf kaartaa harkisaa</string>
     <string name="addresses_deliveryPin">Bakka geessuu</string>
     <string name="addresses_confirmLocation">Bakka mirkaneessi</string>
     <string name="addresses_details">Bal’ina</string>
@@ -403,7 +395,6 @@
     <string name="toast_pressBackExit">Ba’uuf ammas duubatti tuqaa</string>
     <string name="toast_testNoticeSent">Beeksisni yaalii ergameera</string>
     <string name="toast_enableNotices">Qindaa’ina meeshaa keessatti beeksisa banaa</string>
-    <string name="toast_noticesUnsupported">Beeksisni asitti hin deeggaramu</string>
     <string name="toast_welcomeBack">Baga nagaan deebitan, %1$s</string>
     <string name="toast_reordered">Wantoonni %1$s boorsaatti dabalaman</string>
     <string name="dialog_newBagTitle">Boorsaa haaraa jalqabuu?</string>
@@ -438,7 +429,7 @@
     <string name="auth_pwPlaceholder">Yoo xiqqaate qubee 8</string>
     <string name="auth_confirmPlaceholder">Jecha iccitii irra deebi’ii galchi</string>
     <string name="auth_emailPlaceholder">you@example.com</string>
-    <string name="auth_namePlaceholder">Natnael Tezazu</string>
+    <string name="auth_namePlaceholder">Your name</string>
     <string name="auth_orDivider">ykn</string>
     <string name="auth_otpHint">Mirkaneessaa yaalii saffisaa — dijiitii kamiyyuu 4 galchaa.</string>
     <string name="auth_pwUpdated">Jechi iccitii haaromfameera — ammas seenaa</string>
@@ -457,12 +448,9 @@
     <string name="tracking_protoHint">Agarsiisa geejjibaa kallattii — sadarkaaleen ofumaan adeemu.</string>
     <string name="tracking_msgCourierLabel">Geejjibsiisaaf ergaa ergi</string>
     <string name="tracking_callCourierLabel">Geejjibsiisaa qunnami</string>
-    <string name="tracking_expandDetails">Bal’ina agarsiisi</string>
-    <string name="tracking_collapseDetails">Bal’ina dhoksi</string>
     <string name="order_title">Ajaja %1$s</string>
     <string name="order_item">Wanta %1$s</string>
     <string name="order_items">Wantoota %1$s</string>
-    <string name="order_totalPaid">Waliigala kaffalame</string>
     <string name="review_word1">Gaarii hin turre</string>
     <string name="review_word2">Fooyya’uu danda’a</string>
     <string name="review_word3">Gaariidha</string>
@@ -496,7 +484,6 @@
     <string name="addresses_streetErr">Teessoo daandii galchi.</string>
     <string name="addresses_aptPlaceholder">Apt 4B</string>
     <string name="addresses_notesPlaceholder">Koodii karraa, mallattoo, bakka kaa’amu…</string>
-    <string name="addresses_change">Jijjiiri</string>
     <string name="instructions_p1">Balbala biratti dhiisi</string>
     <string name="instructions_p2">Harkatti naaf kenni</string>
     <string name="instructions_p3">Bilbila balbalaa tuqi</string>
@@ -512,11 +499,9 @@
     <string name="chat_reply5">Geejjibsiisaan dhihoo jira — kaartaan Ajaja keessaa kallattiin haaroma.</string>
     <string name="chat_reply6">Naaf gale. Waan biraa isin gargaaruu danda’aa?</string>
     <string name="chat_deliveredBody">Ajajni keessan %1$s gaheera.</string>
-    <string name="editProfile_title">Profaayilii gulaali</string>
     <string name="editProfile_changePhoto">Suuraa jijjiiri</string>
     <string name="editProfile_removePhoto">Suuraa baasi</string>
     <string name="editProfile_phone">Bilbila</string>
-    <string name="editProfile_saveChanges">Jijjiirama olkaa’i</string>
     <string name="help_resultsCount">Bu’aa %1$s</string>
     <string name="faq_q1">Ajajni koo eessa jira?</string>
     <string name="faq_a1">Ajajawwan banaa ajaja sochii irra jiru tuqaa. Haala kallattii, geejjibsiisaa fi yeroo gahumsaa argitu.</string>

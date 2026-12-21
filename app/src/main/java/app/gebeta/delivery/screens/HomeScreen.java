@@ -14,8 +14,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
-
 import com.google.android.material.card.MaterialCardView;
 
 import java.util.Calendar;
@@ -47,7 +45,6 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
     private static final int COLOR_GREEN = 0xFF1FA45A;
     private static final int COLOR_BUTTER = 0xFFF5D547;
     private static final int COLOR_HAIR = 0x2415140F;
-    private static final int COLOR_MEDIA = 0xFFE7E1D2;
     private static final int POPULAR_COUNT = 5;
     private static final int FAST_MAX_MINUTES = 25;
 
@@ -123,7 +120,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
 
         TextView filter = v.findViewById(R.id.home_filter);
         filter.setContentDescription(t("explore.filters"));
-        filter.setOnClickListener(x -> showFiltersStub(ctx));
+        filter.setOnClickListener(x -> FiltersSheet.show(getParentFragmentManager()));
 
         live = v.findViewById(R.id.home_live);
         livePulse = v.findViewById(R.id.home_live_pulse);
@@ -145,16 +142,12 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
                 R.id.home_gursha_headline, R.id.home_gursha_meta, R.id.home_gursha_arrow,
                 R.id.home_gursha_title, R.id.home_gursha_detail,
                 Catalog.CAMPAIGN_ETHIOPIAN, "home.gurshaTitle", "home.gurshaDetail",
-                "home.editorsPick", "home.gurshaHeadline",
-                "A shared injera platter with doro wot, misir, gomen, shiro and tibs",
-                "gursha", "Gursha House · 20–30 ");
+                "home.editorsPick", "home.gurshaHeadline", "gursha");
         setupFeature(v, R.id.home_heat, R.id.home_heat_img, R.id.home_heat_kicker,
                 R.id.home_heat_headline, R.id.home_heat_meta, R.id.home_heat_arrow,
                 R.id.home_heat_title, R.id.home_heat_detail,
                 Catalog.CAMPAIGN_HEAT, "home.heatTitle", "home.heatDetail",
-                "home.fromGrill", "home.heatHeadline",
-                "Colorful plates of grilled chicken, noodles and salad",
-                "smoke", "Smoke & Salt · 30–45 ");
+                "home.fromGrill", "home.heatHeadline", "smoke");
 
         ((TextView) v.findViewById(R.id.home_popular_title)).setText(t("home.popularNearby"));
         Button seeAll = v.findViewById(R.id.home_see_all);
@@ -202,15 +195,15 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         Address addr = s.getAddress();
         Profile p = s.getProfile();
 
-        String label = addr == null ? "" : AuthGroupSupport.addressLabel(ctx, addr.label);
+        String label = addr == null ? "" : BaseScreen.addressLabel(ctx, addr.label);
         ((TextView) root.findViewById(R.id.home_address_label))
                 .setText(t("home.deliverTo") + " · " + label);
         addressLine.setText(addr == null ? "" : addr.line1);
 
-        String ini = AuthGroupSupport.initials(p.name);
+        String ini = BaseScreen.initials(p.name);
         avatar.setText(ini);
         avatar.setContentDescription(ini + " · " + t("nav.profile"));
-        avatar.setBackground(AuthGroupSupport.shape(COLOR_BUTTER, AuthGroupSupport.dp(ctx, 999f), 0, 0));
+        avatar.setBackground(AuthGroupSupport.shape(COLOR_BUTTER, BaseScreen.dp(ctx, 999f), 0, 0));
 
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         String greetKey = hour < 12 ? "home.morning" : hour < 18 ? "home.afternoon" : "home.evening";
@@ -248,7 +241,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         liveStage.setText(st >= 4 ? t("tracking.rateOrder") : stageTitle(st));
 
         livePulse.setBackground(AuthGroupSupport.shape(st >= 4 ? COLOR_GREEN : COLOR_TOMATO,
-                AuthGroupSupport.dp(requireContext(), 999f), 0, 0));
+                BaseScreen.dp(requireContext(), 999f), 0, 0));
 
         if (!o.items.isEmpty()) {
             String thumb = Catalog.thumbOf(o.items.get(0).getDishId());
@@ -261,7 +254,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         for (int i = 0; i < liveSegments.length; i++) {
             int color = st > i ? COLOR_PAPER : st == i ? COLOR_TOMATO : 0x33FFFDF8;
             liveSegments[i].setBackground(AuthGroupSupport.shape(color,
-                    AuthGroupSupport.dp(requireContext(), 2f), 0, 0));
+                    BaseScreen.dp(requireContext(), 2f), 0, 0));
         }
     }
 
@@ -336,9 +329,9 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
             item.setOnClickListener(x -> openExplore(cuisine, false));
 
             MaterialCardView circle = new MaterialCardView(ctx);
-            circle.setRadius(AuthGroupSupport.dp(ctx, 33f));
-            circle.setCardElevation(AuthGroupSupport.dp(ctx, 2f));
-            circle.setStrokeWidth(AuthGroupSupport.dpi(ctx, 3f));
+            circle.setRadius(BaseScreen.dp(ctx, 33f));
+            circle.setCardElevation(BaseScreen.dp(ctx, 2f));
+            circle.setStrokeWidth(BaseScreen.dp(ctx, 3f));
             circle.setStrokeColor(COLOR_PAPER);
             ImageView img = new ImageView(ctx);
             img.setScaleType(ImageView.ScaleType.CENTER_CROP);
@@ -346,7 +339,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
             AuthGroupSupport.setImage(img, image);
             circle.addView(img, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-            int size = AuthGroupSupport.dpi(ctx, 66f);
+            int size = BaseScreen.dp(ctx, 66f);
             item.addView(circle, new LinearLayout.LayoutParams(size, size));
 
             TextView label = new TextView(ctx);
@@ -357,12 +350,12 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
             label.setTypeface(androidx.core.content.res.ResourcesCompat.getFont(ctx, R.font.space_grotesk_semibold));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     size, LinearLayout.LayoutParams.WRAP_CONTENT);
-            lp.topMargin = AuthGroupSupport.dpi(ctx, 8f);
+            lp.topMargin = BaseScreen.dp(ctx, 8f);
             item.addView(label, lp);
 
             LinearLayout.LayoutParams itemLp = new LinearLayout.LayoutParams(
                     size, LinearLayout.LayoutParams.WRAP_CONTENT);
-            itemLp.setMarginEnd(AuthGroupSupport.dpi(ctx, 14f));
+            itemLp.setMarginEnd(BaseScreen.dp(ctx, 14f));
             cuisineRow.addView(item, itemLp);
         }
     }
@@ -380,23 +373,24 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
     private void setupFeature(View v, int cardId, int imgId, int kickerId, int headlineId,
                               int metaId, int arrowId, int titleId, int detailId,
                               String image, String titleKey, String detailKey, String kickerKey,
-                              String headlineKey, String alt, String restaurantId, String metaPrefix) {
+                              String headlineKey, String restaurantId) {
         Context ctx = requireContext();
+        Restaurant r = Catalog.findRestaurant(restaurantId);
         ((TextView) v.findViewById(titleId)).setText(t(titleKey));
         ((TextView) v.findViewById(detailId)).setText(t(detailKey));
 
         ImageView img = v.findViewById(imgId);
-        img.setContentDescription(alt);
+        img.setContentDescription(r.getName());
         AuthGroupSupport.setImage(img, image);
 
         ((TextView) v.findViewById(kickerId)).setText(t(kickerKey));
         ((TextView) v.findViewById(headlineId)).setText(t(headlineKey));
-        ((TextView) v.findViewById(metaId)).setText(metaPrefix + t("common.min")
-                + (restaurantId.equals("gursha")
-                ? " · " + t("common.freeDelivery") : ""));
+        ((TextView) v.findViewById(metaId)).setText(r.getName() + " · " + r.getMinuteMin() + "–"
+                + r.getMinuteMax() + " " + t("common.min")
+                + (r.getFee() == 0 ? " · " + t("common.freeDelivery") : ""));
 
         TextView arrow = v.findViewById(arrowId);
-        arrow.setBackground(AuthGroupSupport.shape(COLOR_BUTTER, AuthGroupSupport.dp(ctx, 999f), 0, 0));
+        arrow.setBackground(AuthGroupSupport.shape(COLOR_BUTTER, BaseScreen.dp(ctx, 999f), 0, 0));
 
         MaterialCardView card = v.findViewById(cardId);
         card.setOnClickListener(x -> openRestaurant(restaurantId));
@@ -410,8 +404,8 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         for (int i = 0; i < count; i++) {
             Restaurant r = Catalog.RESTAURANTS.get(i);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    AuthGroupSupport.dpi(ctx, 252f), LinearLayout.LayoutParams.WRAP_CONTENT);
-            lp.setMarginEnd(AuthGroupSupport.dpi(ctx, 14f));
+                    BaseScreen.dp(ctx, 252f), LinearLayout.LayoutParams.WRAP_CONTENT);
+            lp.setMarginEnd(BaseScreen.dp(ctx, 14f));
             popularRow.addView(buildRestaurantCard(ctx, r, favs.contains(r.getId())), lp);
         }
     }
@@ -425,7 +419,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
 
         FrameLayout media = new FrameLayout(ctx);
         MaterialCardView mediaCard = new MaterialCardView(ctx);
-        mediaCard.setRadius(AuthGroupSupport.dp(ctx, 26f));
+        mediaCard.setRadius(BaseScreen.dp(ctx, 26f));
         mediaCard.setCardElevation(0f);
         mediaCard.setStrokeWidth(0);
         ImageView img = new ImageView(ctx);
@@ -435,24 +429,24 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         mediaCard.addView(img, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
         media.addView(mediaCard, new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT, AuthGroupSupport.dpi(ctx, 204f)));
+                FrameLayout.LayoutParams.MATCH_PARENT, BaseScreen.dp(ctx, 204f)));
 
         TextView chip = new TextView(ctx);
         String chipText = r.getFee() != 0
-                ? AuthGroupSupport.money(r.getFee()) + " " + t("costs.delivery").toLowerCase(Locale.ROOT)
+                ? BaseScreen.money(r.getFee()) + " " + t("costs.delivery").toLowerCase(Locale.ROOT)
                 : t("common.freeDelivery");
         chip.setText(chipText);
         chip.setTextSize(11f);
         chip.setTextColor(COLOR_INK);
-        int chipPadH = AuthGroupSupport.dpi(ctx, 11f);
-        int chipPadV = AuthGroupSupport.dpi(ctx, 6f);
+        int chipPadH = BaseScreen.dp(ctx, 11f);
+        int chipPadV = BaseScreen.dp(ctx, 6f);
         chip.setPadding(chipPadH, chipPadV, chipPadH, chipPadV);
-        chip.setBackground(AuthGroupSupport.shape(0xEBFFFDF8, AuthGroupSupport.dp(ctx, 999f),
-                COLOR_HAIR, AuthGroupSupport.dpi(ctx, 1f)));
+        chip.setBackground(AuthGroupSupport.shape(0xEBFFFDF8, BaseScreen.dp(ctx, 999f),
+                COLOR_HAIR, BaseScreen.dp(ctx, 1f)));
         FrameLayout.LayoutParams chipLp = new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                 Gravity.BOTTOM | Gravity.START);
-        int inset = AuthGroupSupport.dpi(ctx, 10f);
+        int inset = BaseScreen.dp(ctx, 10f);
         chipLp.setMargins(inset, inset, inset, inset);
         media.addView(chip, chipLp);
 
@@ -463,15 +457,15 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         favButton.setGravity(Gravity.CENTER);
         favButton.setClickable(true);
         favButton.setFocusable(true);
-        favButton.setBackground(AuthGroupSupport.shape(0xEBFFFDF8, AuthGroupSupport.dp(ctx, 999f),
-                COLOR_HAIR, AuthGroupSupport.dpi(ctx, 1f)));
+        favButton.setBackground(AuthGroupSupport.shape(0xEBFFFDF8, BaseScreen.dp(ctx, 999f),
+                COLOR_HAIR, BaseScreen.dp(ctx, 1f)));
         favButton.setContentDescription(fav
                 ? t("favorites.remove", r.getName())
                 : t("favorites.save", r.getName()));
         favButton.setOnClickListener(x -> store().toggleFavoriteRestaurant(r.getId()));
-        int fab = AuthGroupSupport.dpi(ctx, 44f);
+        int fab = BaseScreen.dp(ctx, 44f);
         FrameLayout.LayoutParams favLp = new FrameLayout.LayoutParams(fab, fab, Gravity.TOP | Gravity.END);
-        favLp.setMargins(0, AuthGroupSupport.dpi(ctx, 6f), AuthGroupSupport.dpi(ctx, 6f), 0);
+        favLp.setMargins(0, BaseScreen.dp(ctx, 6f), BaseScreen.dp(ctx, 6f), 0);
         media.addView(favButton, favLp);
         card.addView(media);
 
@@ -480,7 +474,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         meta.setGravity(Gravity.TOP);
         LinearLayout.LayoutParams metaLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        metaLp.topMargin = AuthGroupSupport.dpi(ctx, 12f);
+        metaLp.topMargin = BaseScreen.dp(ctx, 12f);
         card.addView(meta, metaLp);
 
         LinearLayout names = new LinearLayout(ctx);
@@ -496,7 +490,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         type.setTextColor(0xFF625E54);
         LinearLayout.LayoutParams typeLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        typeLp.topMargin = AuthGroupSupport.dpi(ctx, 3f);
+        typeLp.topMargin = BaseScreen.dp(ctx, 3f);
         names.addView(name);
         names.addView(type, typeLp);
         meta.addView(names, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -506,21 +500,21 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
         rating.setTextSize(12f);
         rating.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
         rating.setTextColor(COLOR_INK);
-        int rp = AuthGroupSupport.dpi(ctx, 9f);
-        int rv = AuthGroupSupport.dpi(ctx, 5f);
+        int rp = BaseScreen.dp(ctx, 9f);
+        int rv = BaseScreen.dp(ctx, 5f);
         rating.setPadding(rp, rv, rp, rv);
-        rating.setBackground(AuthGroupSupport.shape(0x0F15140F, AuthGroupSupport.dp(ctx, 999f), 0, 0));
+        rating.setBackground(AuthGroupSupport.shape(0x0F15140F, BaseScreen.dp(ctx, 999f), 0, 0));
         meta.addView(rating, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
         TextView time = new TextView(ctx);
         time.setText(r.getMinuteMin() + "–" + r.getMinuteMax() + " " + t("common.min")
-                + "  ·  " + AuthGroupSupport.priceTierLabel(ctx, r.getPrice()));
+                + "  ·  " + BaseScreen.priceTierLabel(ctx, r.getPrice()));
         time.setTextSize(12f);
         time.setTextColor(0xFF625E54);
         LinearLayout.LayoutParams timeLp = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        timeLp.topMargin = AuthGroupSupport.dpi(ctx, 6f);
+        timeLp.topMargin = BaseScreen.dp(ctx, 6f);
         card.addView(time, timeLp);
 
         return card;
@@ -538,22 +532,22 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
                 View divider = new View(ctx);
                 divider.setBackgroundColor(COLOR_HAIR);
                 quickList.addView(divider, new LinearLayout.LayoutParams(
-                        LinearLayout.LayoutParams.MATCH_PARENT, AuthGroupSupport.dpi(ctx, 1f)));
+                        LinearLayout.LayoutParams.MATCH_PARENT, BaseScreen.dp(ctx, 1f)));
             }
             first = false;
 
             LinearLayout row = new LinearLayout(ctx);
             row.setOrientation(LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            int pad = AuthGroupSupport.dpi(ctx, 12f);
-            int padH = AuthGroupSupport.dpi(ctx, 14f);
+            int pad = BaseScreen.dp(ctx, 12f);
+            int padH = BaseScreen.dp(ctx, 14f);
             row.setPadding(padH, pad, padH, pad);
             row.setClickable(true);
             row.setFocusable(true);
             row.setOnClickListener(x -> openRestaurant(r.getId()));
 
             MaterialCardView thumbCard = new MaterialCardView(ctx);
-            thumbCard.setRadius(AuthGroupSupport.dp(ctx, 15f));
+            thumbCard.setRadius(BaseScreen.dp(ctx, 15f));
             thumbCard.setCardElevation(0f);
             thumbCard.setStrokeWidth(0);
             ImageView thumb = new ImageView(ctx);
@@ -561,7 +555,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
             AuthGroupSupport.setImage(thumb, AuthGroupSupport.pick(r.getThumb(), r.getImage()));
             thumbCard.addView(thumb, new FrameLayout.LayoutParams(
                     FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-            int size = AuthGroupSupport.dpi(ctx, 54f);
+            int size = BaseScreen.dp(ctx, 54f);
             row.addView(thumbCard, new LinearLayout.LayoutParams(size, size));
 
             LinearLayout texts = new LinearLayout(ctx);
@@ -579,7 +573,7 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
             texts.addView(type);
             LinearLayout.LayoutParams textsLp = new LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            textsLp.setMarginStart(AuthGroupSupport.dpi(ctx, 12f));
+            textsLp.setMarginStart(BaseScreen.dp(ctx, 12f));
             row.addView(texts, textsLp);
 
             LinearLayout timeBox = new LinearLayout(ctx);
@@ -622,15 +616,6 @@ public class HomeScreen extends BaseScreen implements AppStore.Listener {
     private void openTab(String id) {
         store().tab(id);
         nav().switchTab(id);
-    }
-
-    /** Stub: the filters sheet is provided by Discovery. Recorded as a gap in the report. */
-    private void showFiltersStub(Context ctx) {
-        new AlertDialog.Builder(ctx)
-                .setTitle(t("explore.filters"))
-                .setMessage("Filters are provided by Discovery. Not ported in this screen yet.")
-                .setPositiveButton(android.R.string.ok, null)
-                .show();
     }
 
     private static String formatNumber(double v) {

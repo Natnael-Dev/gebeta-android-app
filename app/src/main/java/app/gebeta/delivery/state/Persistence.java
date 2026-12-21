@@ -1,5 +1,6 @@
 package app.gebeta.delivery.state;
 
+import org.json.JSONException;
 import org.json.JSONObject;
 
 import app.gebeta.delivery.domain.Storage;
@@ -9,9 +10,13 @@ import app.gebeta.delivery.domain.Storage;
  *
  * Load reads "gebeta.state.v1". If that key is absent, it reads the legacy "morsel.state.v1" once,
  * writes the migrated state to the new key, and returns it. A corrupt payload gives an empty state
- * and never throws. Save never throws either: a quota or I/O failure is ignored, as in the TS.
+ * and never throws. The corrupt text is first copied to "gebeta.state.v1.corrupt", so the next save
+ * does not destroy it. Save never throws either: a quota or I/O failure is ignored, as in the TS.
  */
 public final class Persistence {
+
+    /** Suffix of the backup key that keeps a corrupt payload. */
+    static final String CORRUPT_KEY_SUFFIX = ".corrupt";
 
     private Persistence() {
     }
@@ -21,7 +26,12 @@ public final class Persistence {
         try {
             String current = store.getString(Storage.STORAGE_KEY);
             if (current != null) {
-                return PersistedCodec.sanitize(new JSONObject(current));
+                try {
+                    return PersistedCodec.sanitize(new JSONObject(current));
+                } catch (JSONException e) {
+                    backUpCorrupt(store, current);
+                    return new PersistedState();
+                }
             }
 
             String legacy = store.getString(Storage.LEGACY_STORAGE_KEY);
@@ -45,6 +55,15 @@ public final class Persistence {
             store.putString(Storage.STORAGE_KEY, PersistedCodec.toJson(state));
         } catch (RuntimeException ignored) {
             // Quota or private-mode failure. Ignored, as in the TS.
+        }
+    }
+
+    /** Keeps the unreadable text under a backup key. Failures here are ignored. */
+    private static void backUpCorrupt(KeyValueStore store, String raw) {
+        try {
+            store.putString(Storage.STORAGE_KEY + CORRUPT_KEY_SUFFIX, raw);
+        } catch (RuntimeException ignored) {
+            // Broken store. Nothing else can be done here.
         }
     }
 }

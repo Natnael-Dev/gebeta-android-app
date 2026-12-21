@@ -10,12 +10,10 @@ android {
 
     defaultConfig {
         applicationId = "app.gebeta.delivery"
-        minSdk = 24
+        minSdk = 26
         targetSdk = 37
         versionCode = 1
         versionName = "1.0"
-
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -34,12 +32,9 @@ android {
 
 dependencies {
     implementation(libs.appcompat)
-    implementation(libs.recyclerview)
     implementation(libs.constraintlayout)
     implementation(libs.material)
     testImplementation(libs.junit)
     // Real org.json for JVM tests. The android.jar stub throws "Stub!" on the unit-test classpath.
     testImplementation("org.json:json:20240303")
-    androidTestImplementation(libs.espresso.core)
-    androidTestImplementation(libs.ext.junit)
 }

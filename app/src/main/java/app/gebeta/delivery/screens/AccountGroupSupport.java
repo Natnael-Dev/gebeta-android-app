@@ -30,6 +30,7 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.Nullable;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
@@ -38,10 +39,6 @@ import androidx.fragment.app.Fragment;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
-import java.util.Locale;
 
 import app.gebeta.delivery.MainActivity;
 import app.gebeta.delivery.R;
@@ -50,6 +47,7 @@ import app.gebeta.delivery.domain.Draft;
 import app.gebeta.delivery.domain.Profile;
 import app.gebeta.delivery.i18n.T;
 import app.gebeta.delivery.nav.Navigator;
+import app.gebeta.delivery.ui.BaseScreen;
 
 /**
  * Helpers shared by the account screens (AccountGroup). Keeps the row/tile/avatar/topbar views,
@@ -60,7 +58,6 @@ public final class AccountGroupSupport {
 
     // Text glyphs stand in for React's icon registry (no Android icon drawables exist yet).
     public static final String G_BACK = "←";
-    public static final String G_FORWARD = "→";
     public static final String G_CHEVRON = "›";
     public static final String G_CLOSE = "✕";
     public static final String G_CHECK = "✓";
@@ -70,8 +67,6 @@ public final class AccountGroupSupport {
     public static final String G_ORDERS = "≡";
     public static final String G_HEART = "♥";
     public static final String G_PIN = "⌖";
-    public static final String G_HOME = "⌂";
-    public static final String G_BAG = "▣";
     public static final String G_CARD = "▭";
     public static final String G_BELL = "♪";
     public static final String G_TRANSLATE = "Aa";
@@ -89,7 +84,6 @@ public final class AccountGroupSupport {
     public static final String G_BAG_FILL = "bag_fill";
     public static final String G_PIN_FILL = "pin_fill";
     public static final String G_SEARCH = "⌕";
-    public static final String G_DOT = "●";
 
     static final String CHANNEL_ID = "gebeta_notices";
     static final long LOCATION_MAX_AGE_MS = 120_000L;
@@ -99,40 +93,6 @@ public final class AccountGroupSupport {
     }
 
     // ==== Formatting ========================================================================
-
-    /** Port of ui.tsx money(): "Br 1,250" for whole amounts, two decimals otherwise. */
-    public static String money(double n) {
-        boolean whole = n == Math.floor(n);
-        DecimalFormat f = new DecimalFormat(whole ? "#,##0" : "#,##0.00",
-                DecimalFormatSymbols.getInstance(Locale.US));
-        f.setRoundingMode(RoundingMode.HALF_UP);
-        return "Br " + f.format(n);
-    }
-
-    /** Port of Shared.tsx initials(): first letters of the first two words. */
-    public static String initials(String name) {
-        String clean = name == null ? "" : name.trim();
-        if (clean.isEmpty()) {
-            return "G";
-        }
-        StringBuilder sb = new StringBuilder();
-        for (String part : clean.split("\\s+")) {
-            if (!part.isEmpty()) {
-                sb.appendCodePoint(part.codePointAt(0));
-            }
-        }
-        String s = sb.toString();
-        int end = s.offsetByCodePoints(0, Math.min(2, s.codePointCount(0, s.length())));
-        return s.substring(0, end).toUpperCase(Locale.ROOT);
-    }
-
-    /** Port of Shared.tsx addressLabel(): Home/Work/Other are localised, others pass through. */
-    public static String addressLabel(Context ctx, String label) {
-        if ("Home".equals(label)) return T.get(ctx, "addresses.home");
-        if ("Work".equals(label)) return T.get(ctx, "addresses.work");
-        if ("Other".equals(label)) return T.get(ctx, "addresses.other");
-        return label == null ? "" : label;
-    }
 
     /** Port of the React FAQ list (i18n.ts getLocalizedFaqs): pairs of [question, answer]. */
     public static String[][] faqs(Context ctx) {
@@ -161,15 +121,11 @@ public final class AccountGroupSupport {
 
     // ==== Layout helpers ====================================================================
 
-    public static int dp(Context ctx, float v) {
-        return Math.round(v * ctx.getResources().getDisplayMetrics().density);
-    }
-
     static GradientDrawable shape(Context ctx, int color, float radiusDp) {
         GradientDrawable d = new GradientDrawable();
         d.setShape(GradientDrawable.RECTANGLE);
         d.setColor(color);
-        d.setCornerRadius(dp(ctx, radiusDp));
+        d.setCornerRadius(BaseScreen.dp(ctx, radiusDp));
         return d;
     }
 
@@ -204,7 +160,7 @@ public final class AccountGroupSupport {
     public static void styleGlassCircle(View v) {
         Context ctx = v.getContext();
         GradientDrawable d = oval(color(ctx, R.color.gebeta_paper));
-        d.setStroke(dp(ctx, 1), color(ctx, R.color.gebeta_hair_2));
+        d.setStroke(BaseScreen.dp(ctx, 1), color(ctx, R.color.gebeta_hair_2));
         v.setBackground(d);
     }
 
@@ -306,8 +262,8 @@ public final class AccountGroupSupport {
                 View divider = new View(ctx);
                 divider.setBackgroundColor(color(ctx, R.color.gebeta_hair));
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT, dp(ctx, 1));
-                lp.setMarginStart(dp(ctx, 62));
+                        ViewGroup.LayoutParams.MATCH_PARENT, BaseScreen.dp(ctx, 1));
+                lp.setMarginStart(BaseScreen.dp(ctx, 62));
                 list.addView(divider, lp);
             }
             View row = inflater.inflate(R.layout.item_account_row, list, false);
@@ -332,7 +288,7 @@ public final class AccountGroupSupport {
         if (brand != null) {
             box.setVisibility(View.VISIBLE);
             GradientDrawable white = shape(ctx, Color.WHITE, 11);
-            white.setStroke(dp(ctx, 1), color(ctx, R.color.gebeta_hair_2));
+            white.setStroke(BaseScreen.dp(ctx, 1), color(ctx, R.color.gebeta_hair_2));
             box.setBackground(white);
             icon.setVisibility(View.GONE);
             logoText.setText(brand);
@@ -353,7 +309,7 @@ public final class AccountGroupSupport {
 
         if (r.detail != null) {
             detail.setText(r.detail);
-            detail.setPadding(0, dp(ctx, 2), 0, 0);
+            detail.setPadding(0, BaseScreen.dp(ctx, 2), 0, 0);
             detail.setVisibility(View.VISIBLE);
         } else {
             detail.setVisibility(View.GONE);
@@ -381,13 +337,13 @@ public final class AccountGroupSupport {
             radio.setText("");
             Drawable check = r.radioOn ? iconFor(ctx, G_CHECK, color(ctx, R.color.white)) : null;
             if (check != null) {
-                int s12 = dp(ctx, 12);
+                int s12 = BaseScreen.dp(ctx, 12);
                 check.setBounds(0, 0, s12, s12);
             }
             radio.setCompoundDrawables(check, null, null, null);
             GradientDrawable d = oval(r.radioOn ? color(ctx, R.color.gebeta_ink) : color(ctx, R.color.gebeta_paper));
             if (!r.radioOn) {
-                d.setStroke(dp(ctx, 1), color(ctx, R.color.gebeta_hair_2));
+                d.setStroke(BaseScreen.dp(ctx, 1), color(ctx, R.color.gebeta_hair_2));
             }
             radio.setBackground(d);
         } else {
@@ -399,7 +355,7 @@ public final class AccountGroupSupport {
             toggle.setVisibility(View.VISIBLE);
             toggle.setBackground(shape(ctx,
                     r.toggleOn ? color(ctx, R.color.gebeta_cobalt) : Color.argb(36, 21, 20, 15), 999));
-            toggle.findViewById(R.id.row_switch_knob).setTranslationX(r.toggleOn ? dp(ctx, 20) : 0);
+            toggle.findViewById(R.id.row_switch_knob).setTranslationX(r.toggleOn ? BaseScreen.dp(ctx, 20) : 0);
             toggle.setClickable(false);
             toggle.setFocusable(false);
         } else {
@@ -512,12 +468,12 @@ public final class AccountGroupSupport {
             rowView.setOrientation(LinearLayout.HORIZONTAL);
             LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            rowLp.bottomMargin = dp(ctx, 12);
+            rowLp.bottomMargin = BaseScreen.dp(ctx, 12);
             container.addView(rowView, rowLp);
             for (int j = i; j < i + 2; j++) {
                 LinearLayout.LayoutParams cellLp = new LinearLayout.LayoutParams(0,
                         ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
-                if (j == i) cellLp.setMarginEnd(dp(ctx, 12));
+                if (j == i) cellLp.setMarginEnd(BaseScreen.dp(ctx, 12));
                 if (j < tiles.length) {
                     Tile t = tiles[j];
                     View v = inflater.inflate(R.layout.item_account_tile, rowView, false);
@@ -552,7 +508,7 @@ public final class AccountGroupSupport {
             initialsView.setVisibility(View.GONE);
         } else {
             image.setVisibility(View.GONE);
-            initialsView.setText(initials(profile == null ? "" : profile.name));
+            initialsView.setText(BaseScreen.initials(profile == null ? "" : profile.name));
             initialsView.setVisibility(View.VISIBLE);
         }
     }
@@ -571,11 +527,11 @@ public final class AccountGroupSupport {
 
     /** Port of utils/image.ts compressImageDataUrl: 256 px max side, JPEG 80. Null on failure. */
     public static String imageToDataUrl(Context ctx, Uri uri) {
-        try (InputStream in = ctx.getContentResolver().openInputStream(uri)) {
-            if (in == null) return null;
-            Bitmap src = BitmapFactory.decodeStream(in);
+        final int maxSide = 256;
+        try {
+            Bitmap src = decodeSampled(ctx, uri, maxSide);
             if (src == null) return null;
-            float scale = Math.min(1f, 256f / Math.max(src.getWidth(), src.getHeight()));
+            float scale = Math.min(1f, (float) maxSide / Math.max(src.getWidth(), src.getHeight()));
             Bitmap scaled = Bitmap.createScaledBitmap(src,
                     Math.max(1, Math.round(src.getWidth() * scale)),
                     Math.max(1, Math.round(src.getHeight() * scale)), true);
@@ -585,6 +541,38 @@ public final class AccountGroupSupport {
         } catch (IOException | SecurityException e) {
             return null;
         }
+    }
+
+    /**
+     * Decodes an image without loading it at full size: first reads only the bounds, then decodes
+     * at the largest power-of-two fraction whose longer side is still at least maxSide px.
+     * Returns null when the URI has no readable image.
+     */
+    @Nullable
+    static Bitmap decodeSampled(Context ctx, Uri uri, int maxSide) throws IOException {
+        BitmapFactory.Options bounds = new BitmapFactory.Options();
+        bounds.inJustDecodeBounds = true;
+        try (InputStream in = ctx.getContentResolver().openInputStream(uri)) {
+            if (in == null) return null;
+            BitmapFactory.decodeStream(in, null, bounds);
+        }
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null;
+
+        BitmapFactory.Options decode = new BitmapFactory.Options();
+        decode.inSampleSize = sampleSizeFor(bounds.outWidth, bounds.outHeight, maxSide);
+        try (InputStream in = ctx.getContentResolver().openInputStream(uri)) {
+            if (in == null) return null;
+            return BitmapFactory.decodeStream(in, null, decode);
+        }
+    }
+
+    /** Largest power-of-two sample size that keeps the longer side at or above target px. */
+    static int sampleSizeFor(int width, int height, int target) {
+        int sample = 1;
+        while (Math.max(width, height) / (sample * 2) >= target) {
+            sample *= 2;
+        }
+        return sample;
     }
 
     // ==== Toasts ============================================================================
@@ -679,6 +667,21 @@ public final class AccountGroupSupport {
             pending = null;
         }
 
+        /**
+         * The provider's last known fix, but only if it is at most LOCATION_MAX_AGE_MS old.
+         * Shared by the address map and the location screen so both apply the same rule.
+         * Null when there is no fix or it is stale. The caller must hold a location permission.
+         */
+        @SuppressLint("MissingPermission")
+        @Nullable
+        public static Location freshLastKnown(LocationManager manager, String provider) {
+            Location last = manager.getLastKnownLocation(provider);
+            if (last != null && System.currentTimeMillis() - last.getTime() < LOCATION_MAX_AGE_MS) {
+                return last;
+            }
+            return null;
+        }
+
         @SuppressLint("MissingPermission")
         private void startFix() {
             Context ctx = fragment.requireContext().getApplicationContext();
@@ -697,8 +700,8 @@ public final class AccountGroupSupport {
                 fail();
                 return;
             }
-            Location last = manager.getLastKnownLocation(provider);
-            if (last != null && System.currentTimeMillis() - last.getTime() < LOCATION_MAX_AGE_MS) {
+            Location last = freshLastKnown(manager, provider);
+            if (last != null) {
                 succeed(last);
                 return;
             }

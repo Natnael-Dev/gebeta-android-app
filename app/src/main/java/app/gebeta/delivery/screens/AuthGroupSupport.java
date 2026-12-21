@@ -25,9 +25,6 @@ import android.widget.Toast;
 
 import androidx.core.content.ContextCompat;
 
-import java.math.RoundingMode;
-import java.text.DecimalFormat;
-import java.text.DecimalFormatSymbols;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
@@ -49,14 +46,6 @@ public final class AuthGroupSupport {
     static final Pattern EMAIL = Pattern.compile("\\S+@\\S+\\.\\S+");
 
     private AuthGroupSupport() {
-    }
-
-    public static float dp(Context c, float v) {
-        return v * c.getResources().getDisplayMetrics().density;
-    }
-
-    public static int dpi(Context c, float v) {
-        return Math.round(dp(c, v));
     }
 
     /** Resolves a drawable by its resource name (PORT_SPEC naming). Returns 0 when missing. */
@@ -82,34 +71,6 @@ public final class AuthGroupSupport {
         return primary != null && !primary.isEmpty() ? primary : fallback;
     }
 
-    /** Port of ui.tsx money(): "Br 1,234" for whole numbers, two decimals otherwise. */
-    public static String money(double n) {
-        boolean whole = n == Math.rint(n);
-        DecimalFormat f = new DecimalFormat(whole ? "#,##0" : "#,##0.00",
-                DecimalFormatSymbols.getInstance(Locale.US));
-        f.setRoundingMode(RoundingMode.HALF_UP);
-        return "Br " + f.format(n);
-    }
-
-    /** Port of initials() in Shared.tsx. */
-    public static String initials(String name) {
-        String clean = name == null ? "" : name.trim();
-        if (clean.isEmpty()) {
-            return "G";
-        }
-        StringBuilder sb = new StringBuilder();
-        for (String part : clean.split("\\s+")) {
-            if (!part.isEmpty()) {
-                sb.appendCodePoint(part.codePointAt(0));
-            }
-        }
-        String s = sb.toString();
-        if (s.length() > 2) {
-            s = s.substring(0, 2);
-        }
-        return s.toUpperCase(Locale.ROOT);
-    }
-
     /** Port of profile.name.split(' ')[0]. */
     public static String firstName(String name) {
         if (name == null) {
@@ -117,20 +78,6 @@ public final class AuthGroupSupport {
         }
         int i = name.indexOf(' ');
         return i < 0 ? name : name.substring(0, i);
-    }
-
-    /** Port of addressLabel() in Shared.tsx. */
-    public static String addressLabel(Context c, String label) {
-        if ("Home".equals(label)) {
-            return T.get(c, "addresses.home");
-        }
-        if ("Work".equals(label)) {
-            return T.get(c, "addresses.work");
-        }
-        if ("Other".equals(label)) {
-            return T.get(c, "addresses.other");
-        }
-        return label;
     }
 
     /** Port of cuisineLabel() in Shared.tsx. */
@@ -157,20 +104,6 @@ public final class AuthGroupSupport {
         }
     }
 
-    /** Port of priceTierLabel() in Shared.tsx. */
-    public static String priceTierLabel(Context c, int price) {
-        if (price == 1) {
-            return T.get(c, "price.budget");
-        }
-        if (price == 2) {
-            return T.get(c, "price.midrange");
-        }
-        if (price == 3) {
-            return T.get(c, "price.premium");
-        }
-        return "";
-    }
-
     /**
      * Platform toast. AppStore only exposes toasts raised by its own actions, so screen-level
      * toasts (auth, location errors) use the Android toast with the same localised text.
@@ -195,7 +128,7 @@ public final class AuthGroupSupport {
         GradientDrawable g = new GradientDrawable();
         g.setShape(GradientDrawable.OVAL);
         g.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        g.setGradientRadius(dp(c, radiusDp));
+        g.setGradientRadius(BaseScreen.dp(c, radiusDp));
         g.setColors(new int[] {color, color & 0x00FFFFFF});
         return g;
     }

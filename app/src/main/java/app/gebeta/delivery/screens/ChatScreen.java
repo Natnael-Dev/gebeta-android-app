@@ -2,12 +2,13 @@ package app.gebeta.delivery.screens;
 
 import android.content.Context;
 import android.database.Cursor;
-import android.graphics.Typeface;
+import android.graphics.Bitmap;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.OpenableColumns;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.LruCache;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -25,6 +26,8 @@ import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.content.res.ResourcesCompat;
+
+import java.io.IOException;
 
 import app.gebeta.delivery.R;
 import app.gebeta.delivery.domain.ChatIntent;
@@ -50,6 +53,10 @@ public final class ChatScreen extends BaseScreen {
     private TextView send;
     private boolean staticBound;
 
+    private static final int THUMB_MAX_PX = 512;
+    /** Decoded photo thumbnails by URI. Bounded: a few photos at 512 px each. */
+    private final LruCache<String, Bitmap> thumbnails = new LruCache<>(4);
+
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         return inflater.inflate(R.layout.screen_chat, container, false);
@@ -66,13 +73,13 @@ public final class ChatScreen extends BaseScreen {
         online.setGravity(Gravity.CENTER_VERTICAL);
         View dot = new View(c);
         dot.setBackground(TrackingGroupSupport.oval(TrackingGroupSupport.GREEN_INK, 0, 0));
-        online.addView(dot, new LinearLayout.LayoutParams(TrackingGroupSupport.dp(c, 7),
-                TrackingGroupSupport.dp(c, 7)));
+        online.addView(dot, new LinearLayout.LayoutParams(BaseScreen.dp(c, 7),
+                BaseScreen.dp(c, 7)));
         TextView onlineLabel = TrackingGroupSupport.text(c, t("chat_online"), 12,
                 TrackingGroupSupport.GREEN_INK, R.font.space_grotesk_semibold);
         LinearLayout.LayoutParams ol = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        ol.setMarginStart(TrackingGroupSupport.dp(c, 6));
+        ol.setMarginStart(BaseScreen.dp(c, 6));
         online.addView(onlineLabel, ol);
         TrackingGroupSupport.setTopbarAction(view, online);
 
@@ -195,8 +202,8 @@ public final class ChatScreen extends BaseScreen {
         bubbles.removeAllViews();
         // React .bubble max-width: 78% of the content width (screen minus the 18dp gutters).
         int contentWidth = getResources().getDisplayMetrics().widthPixels
-                - 2 * TrackingGroupSupport.dp(c, 18);
-        int maxWidth = (int) (contentWidth * 0.78f) - 2 * TrackingGroupSupport.dp(c, 15);
+                - 2 * BaseScreen.dp(c, 18);
+        int maxWidth = (int) (contentWidth * 0.78f) - 2 * BaseScreen.dp(c, 15);
         for (ChatEntry e : s.getMessages()) {
             boolean spaced = bubbles.getChildCount() > 0;
             bubbles.addView(buildBubble(c, e, rtl, maxWidth, spaced));
@@ -221,12 +228,29 @@ public final class ChatScreen extends BaseScreen {
         scroll.post(() -> scroll.fullScroll(View.FOCUS_DOWN));
     }
 
+    /**
+     * Downsampled thumbnail for an attached photo. render() rebuilds every bubble on each store
+     * change, so decoded thumbnails are kept per URI in a small cache for this screen.
+     * Null when the URI cannot be read.
+     */
+    private Bitmap thumbnailFor(Context c, String url) {
+        Bitmap cached = thumbnails.get(url);
+        if (cached != null) return cached;
+        try {
+            Bitmap decoded = AccountGroupSupport.decodeSampled(c, Uri.parse(url), THUMB_MAX_PX);
+            if (decoded != null) thumbnails.put(url, decoded);
+            return decoded;
+        } catch (IOException | RuntimeException ignored) {
+            return null;
+        }
+    }
+
     private void addQuick(LinearLayout quick, String text, ChatIntent intent) {
         Context c = quick.getContext();
         TextView chip = TrackingGroupSupport.chip(c, text, false);
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        p.setMarginEnd(TrackingGroupSupport.dp(c, 8));
+        p.setMarginEnd(BaseScreen.dp(c, 8));
         chip.setLayoutParams(p);
         chip.setOnClickListener(v -> store().sendMessage(new ChatMessage(ChatSender.ME, text, null, null, intent)));
         quick.addView(chip);
@@ -240,33 +264,32 @@ public final class ChatScreen extends BaseScreen {
         row.setGravity((me ? Gravity.END : Gravity.START) | Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams rp = TrackingGroupSupport.lp(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        if (spaced) rp.topMargin = TrackingGroupSupport.dp(c, 8);
+        if (spaced) rp.topMargin = BaseScreen.dp(c, 8);
         row.setLayoutParams(rp);
 
         LinearLayout bubble = TrackingGroupSupport.box(c, LinearLayout.VERTICAL);
         bubble.setBackground(TrackingGroupSupport.bubble(c,
                 me ? TrackingGroupSupport.INK : TrackingGroupSupport.PAPER,
                 me ? 0 : TrackingGroupSupport.CHIP_HAIR, me, rtl));
-        int padH = TrackingGroupSupport.dp(c, 15);
-        int padV = TrackingGroupSupport.dp(c, 11);
+        int padH = BaseScreen.dp(c, 15);
+        int padV = BaseScreen.dp(c, 11);
         bubble.setPadding(padH, padV, padH, padV);
 
         int textColor = me ? TrackingGroupSupport.PAPER : TrackingGroupSupport.INK;
         if (m.imageUrl != null) {
             ImageView img = new ImageView(c);
             LinearLayout.LayoutParams ip = TrackingGroupSupport.lp(
-                    TrackingGroupSupport.dp(c, 210), TrackingGroupSupport.dp(c, 180));
-            ip.bottomMargin = TrackingGroupSupport.dp(c, 6);
+                    BaseScreen.dp(c, 210), BaseScreen.dp(c, 180));
+            ip.bottomMargin = BaseScreen.dp(c, 6);
             img.setLayoutParams(ip);
             img.setScaleType(ImageView.ScaleType.CENTER_CROP);
             img.setBackground(TrackingGroupSupport.rect(TrackingGroupSupport.IMAGE_PLACEHOLDER,
-                    TrackingGroupSupport.dp(c, 14), 0, 0));
+                    BaseScreen.dp(c, 14), 0, 0));
             TrackingGroupSupport.clipToBackground(img);
-            try {
-                img.setImageURI(Uri.parse(m.imageUrl));
-            } catch (RuntimeException ignored) {
-                // Unreadable URI after a restart: keep the placeholder.
-            }
+            Bitmap thumb = thumbnailFor(c, m.imageUrl);
+            if (thumb != null) {
+                img.setImageBitmap(thumb);
+            } // else: unreadable URI after a restart, keep the placeholder
             bubble.addView(img);
         }
         if (m.file != null) {
@@ -278,7 +301,7 @@ public final class ChatScreen extends BaseScreen {
         if (body != null && !body.isEmpty()) {
             TextView tv = TrackingGroupSupport.text(c, body, 14.5f, textColor, R.font.space_grotesk_regular);
             tv.setMaxWidth(maxWidth);
-            if (m.file != null) tv.setPadding(0, TrackingGroupSupport.dp(c, 4), 0, 0);
+            if (m.file != null) tv.setPadding(0, BaseScreen.dp(c, 4), 0, 0);
             bubble.addView(tv);
         }
         row.addView(bubble, new LinearLayout.LayoutParams(
@@ -292,21 +315,21 @@ public final class ChatScreen extends BaseScreen {
         row.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams rp = TrackingGroupSupport.lp(
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
-        if (spaced) rp.topMargin = TrackingGroupSupport.dp(c, 8);
+        if (spaced) rp.topMargin = BaseScreen.dp(c, 8);
         row.setLayoutParams(rp);
 
         LinearLayout bubble = TrackingGroupSupport.box(c, LinearLayout.HORIZONTAL);
         bubble.setGravity(Gravity.CENTER_VERTICAL);
         bubble.setBackground(TrackingGroupSupport.bubble(c, TrackingGroupSupport.PAPER,
                 TrackingGroupSupport.HAIR_STRONG, false, rtl));
-        int pad = TrackingGroupSupport.dp(c, 16);
-        bubble.setPadding(pad, TrackingGroupSupport.dp(c, 14), pad, TrackingGroupSupport.dp(c, 14));
+        int pad = BaseScreen.dp(c, 16);
+        bubble.setPadding(pad, BaseScreen.dp(c, 14), pad, BaseScreen.dp(c, 14));
         for (int i = 0; i < 3; i++) {
             View d = new View(c);
             d.setBackground(TrackingGroupSupport.oval(TrackingGroupSupport.MUTED, 0, 0));
             LinearLayout.LayoutParams dp = new LinearLayout.LayoutParams(
-                    TrackingGroupSupport.dp(c, 7), TrackingGroupSupport.dp(c, 7));
-            if (i > 0) dp.setMarginStart(TrackingGroupSupport.dp(c, 4));
+                    BaseScreen.dp(c, 7), BaseScreen.dp(c, 7));
+            if (i > 0) dp.setMarginStart(BaseScreen.dp(c, 4));
             bubble.addView(d, dp);
         }
         row.addView(bubble, new LinearLayout.LayoutParams(

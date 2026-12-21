@@ -31,11 +31,9 @@ import static app.gebeta.delivery.screens.OrderingGroupSupport.bindCosts;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.bindEmpty;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.bindSteps;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.bindTopbar;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.dp;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.goFromCheckout;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.lp;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.minutesWindow;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.money;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.openExplore;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.paymentDetail;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.paymentLabel;
@@ -172,7 +170,7 @@ public class CheckoutScreen extends BaseScreen implements AppStore.Listener {
                         + courierNote, null,
                 v -> goFromCheckout(store(), nav(), Screen.ADDRESSES)));
         addRow(c, rows, row(c, "◷", R.color.gebeta_butter, deliveryLabel,
-                s.getTotals().deliveryFee > 0 ? money(s.getTotals().deliveryFee) : T.get(c, "common.free"),
+                s.getTotals().deliveryFee > 0 ? BaseScreen.money(s.getTotals().deliveryFee) : T.get(c, "common.free"),
                 null, v -> goFromCheckout(store(), nav(), Screen.DELIVERY)));
         addRow(c, rows, row(c, "▭", R.color.gebeta_tomato, pmLabel,
                 pm != null ? paymentDetail(c, pm) : null, null,
@@ -194,7 +192,7 @@ public class CheckoutScreen extends BaseScreen implements AppStore.Listener {
             label = T.get(c, "checkout.placeOrder");
         }
         action.removeAllViews();
-        action.addView(splitButton(c, label, money(s.getTotals().total), R.drawable.bg_button_tomato,
+        action.addView(splitButton(c, label, BaseScreen.money(s.getTotals().total), R.drawable.bg_button_tomato,
                 v -> onPlace()));
     }
 
@@ -203,7 +201,7 @@ public class CheckoutScreen extends BaseScreen implements AppStore.Listener {
         LinearLayout line = new LinearLayout(c);
         line.setOrientation(LinearLayout.HORIZONTAL);
         line.setGravity(Gravity.CENTER_VERTICAL);
-        line.setPadding(0, dp(c, 11), 0, dp(c, 11));
+        line.setPadding(0, BaseScreen.dp(c, 11), 0, BaseScreen.dp(c, 11));
         line.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         LinearLayout copy = new LinearLayout(c);
@@ -215,7 +213,7 @@ public class CheckoutScreen extends BaseScreen implements AppStore.Listener {
                 R.font.space_grotesk_semibold));
         copy.addView(text(c, i.getSummary(), 12, R.color.gebeta_muted, R.font.space_grotesk_regular));
         line.addView(copy);
-        line.addView(text(c, money(i.getUnit() * i.getQty()), 14, R.color.gebeta_ink,
+        line.addView(text(c, BaseScreen.money(i.getUnit() * i.getQty()), 14, R.color.gebeta_ink,
                 R.font.space_grotesk_semibold));
         return line;
     }

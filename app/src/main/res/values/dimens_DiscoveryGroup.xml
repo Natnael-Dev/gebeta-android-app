@@ -3,8 +3,6 @@
     <!-- DiscoveryGroup: Explore, Restaurant, Food, Favorites, Filters sheet. React: screens.css / shell.css -->
     <dimen name="discovery_screen_px">18dp</dimen>
     <dimen name="discovery_touch">44dp</dimen>
-    <dimen name="discovery_radius_card">26dp</dimen>
-    <dimen name="discovery_radius_media">26dp</dimen>
     <dimen name="discovery_search_height">54dp</dimen>
     <dimen name="discovery_chip_height">44dp</dimen>
     <dimen name="discovery_card_media_height">204dp</dimen>
@@ -12,16 +10,7 @@
     <dimen name="discovery_card_compact_width">252dp</dimen>
     <dimen name="discovery_thumb_list">54dp</dimen>
     <dimen name="discovery_menu_image">110dp</dimen>
-    <dimen name="discovery_hero_height">260dp</dimen>
-    <dimen name="discovery_hero_tall_height">300dp</dimen>
-    <dimen name="discovery_venue_overlap">56dp</dimen>
     <dimen name="discovery_bag_bar_height">62dp</dimen>
     <dimen name="discovery_stepper_height">56dp</dimen>
     <dimen name="discovery_textarea_height">96dp</dimen>
-    <dimen name="discovery_sticky_inset">12dp</dimen>
-    <dimen name="discovery_section_gap">20dp</dimen>
-    <dimen name="discovery_grid_gap">14dp</dimen>
-    <dimen name="discovery_tile_gap">12dp</dimen>
-    <dimen name="discovery_two_col_min">640dp</dimen>
-    <dimen name="discovery_three_col_min">960dp</dimen>
 </resources>

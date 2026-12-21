@@ -21,9 +21,7 @@ import app.gebeta.delivery.ui.BaseScreen;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.back;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.bindEmpty;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.bindTopbar;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.itemCount;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.itemsText;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.money;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.orderImage;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.setPhoto;
 
@@ -91,7 +89,7 @@ public class ConfirmationScreen extends BaseScreen {
         kicker.setText(T.get(c, "order.title", o.id));
         lede.setText(T.get(c, "confirm.subtitle", r.getName()));
         setPhoto(image, orderImage(o.items.get(0)));
-        caption.setText(itemsText(c, itemCount(o.items)) + " · " + money(o.total));
+        caption.setText(itemsText(c, BaseScreen.itemCount(o.items)) + " · " + BaseScreen.money(o.total));
         track.setText(t("confirm.trackOrder"));
         home.setText(t("confirm.backHome"));
     }

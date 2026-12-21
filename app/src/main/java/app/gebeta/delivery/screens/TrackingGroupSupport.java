@@ -10,13 +10,8 @@ import android.graphics.drawable.GradientDrawable;
 import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PathMeasure;
-import android.graphics.Typeface;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.SpannableStringBuilder;
-import android.text.Spanned;
-import android.text.style.ForegroundColorSpan;
-import android.text.style.RelativeSizeSpan;
 import android.util.TypedValue;
 import android.view.HapticFeedbackConstants;
 import android.view.LayoutInflater;
@@ -29,11 +24,9 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
@@ -47,6 +40,7 @@ import app.gebeta.delivery.domain.Orders;
 import app.gebeta.delivery.domain.Restaurant;
 import app.gebeta.delivery.i18n.T;
 import app.gebeta.delivery.state.AppStore;
+import app.gebeta.delivery.ui.BaseScreen;
 
 /**
  * Shared helpers for the Tracking group: Orders, History, OrderDetail, Tracking, Completed,
@@ -81,10 +75,6 @@ public final class TrackingGroupSupport {
 
     // ---------------------------------------------------------------- resources and shapes
 
-    public static int dp(Context c, float value) {
-        return Math.round(value * c.getResources().getDisplayMetrics().density);
-    }
-
     public static int withAlpha(int color, float alpha) {
         int a = Math.round(255f * alpha);
         return (color & 0x00FFFFFF) | (a << 24);
@@ -109,8 +99,8 @@ public final class TrackingGroupSupport {
 
     /** Chat bubble with the tail corner on the side the bubble sits on (React .bubble radii). */
     static GradientDrawable bubble(Context c, int fill, int stroke, boolean me, boolean rtl) {
-        float r = dp(c, 20);
-        float tail = dp(c, 6);
+        float r = BaseScreen.dp(c, 20);
+        float tail = BaseScreen.dp(c, 6);
         boolean tailRight = me ? !rtl : rtl;
         float bottomRight = tailRight ? tail : r;
         float bottomLeft = tailRight ? r : tail;
@@ -118,7 +108,7 @@ public final class TrackingGroupSupport {
         d.setShape(GradientDrawable.RECTANGLE);
         d.setColor(fill);
         d.setCornerRadii(new float[] {r, r, r, r, bottomRight, bottomRight, bottomLeft, bottomLeft});
-        if (stroke != 0) d.setStroke(dp(c, 1), stroke);
+        if (stroke != 0) d.setStroke(BaseScreen.dp(c, 1), stroke);
         return d;
     }
 
@@ -154,25 +144,7 @@ public final class TrackingGroupSupport {
         return v;
     }
 
-    public static Typeface typeface(Context c, int fontRes) {
-        return ResourcesCompat.getFont(c, fontRes);
-    }
-
     // ---------------------------------------------------------------- data formatting
-
-    /** React money(): "Br 1,234.50" with a no-break space. */
-    public static String money(double n) {
-        String body = (n == Math.rint(n))
-                ? String.format(Locale.US, "%,.0f", n)
-                : String.format(Locale.US, "%,.2f", n);
-        return "Br " + body;
-    }
-
-    public static int itemCount(List<CartItem> items) {
-        int total = 0;
-        if (items != null) for (CartItem i : items) total += i.getQty();
-        return total;
-    }
 
     public static String itemsLabel(Context c, int count) {
         return T.plural(c, "order_item", "order_items", count);
@@ -251,7 +223,7 @@ public final class TrackingGroupSupport {
         iv.setLayoutParams(new LinearLayout.LayoutParams(sizePx, sizePx));
         iv.setBackground(circle
                 ? oval(IMAGE_PLACEHOLDER, 0, 0)
-                : rect(IMAGE_PLACEHOLDER, dp(c, radiusDp), 0, 0));
+                : rect(IMAGE_PLACEHOLDER, BaseScreen.dp(c, radiusDp), 0, 0));
         clipToBackground(iv);
         iv.setScaleType(ImageView.ScaleType.CENTER_CROP);
         return iv;
@@ -283,7 +255,7 @@ public final class TrackingGroupSupport {
         final View bar = root.findViewById(R.id.tracking_topbar);
         final TextView title = root.findViewById(R.id.tracking_topbar_title);
         if (bar == null || title == null || scroll == null) return;
-        final int lift = dp(root.getContext(), 6);
+        final int lift = BaseScreen.dp(root.getContext(), 6);
         final int cream = 0xF0F4F1E8;
         final Runnable apply = () -> {
             boolean scrolled = scroll.getScrollY() > 0;
@@ -326,30 +298,18 @@ public final class TrackingGroupSupport {
         }
     }
 
-    /** Glass circle button with a glyph (React .glass-circle). */
-    public static TextView glassCircle(Context c, String glyph, int sizeDp) {
-        TextView tv = text(c, glyph, 18, INK, R.font.space_grotesk_semibold);
-        tv.setGravity(android.view.Gravity.CENTER);
-        int size = dp(c, sizeDp);
-        tv.setLayoutParams(new LinearLayout.LayoutParams(size, size));
-        tv.setBackground(oval(withAlpha(PAPER, 0.92f), HAIR_STRONG, dp(c, 1)));
-        tv.setClickable(true);
-        tv.setFocusable(true);
-        return tv;
-    }
-
     /** React SectionHead: title on the left, optional action on the right. */
     public static View sectionHead(Context c, String title, String action, View.OnClickListener onAction) {
         LinearLayout row = box(c, LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.setPadding(0, dp(c, 20), 0, dp(c, 10));
+        row.setPadding(0, BaseScreen.dp(c, 20), 0, BaseScreen.dp(c, 10));
         TextView t = text(c, title, 19, INK, R.font.syne_bold);
         row.addView(t, new LinearLayout.LayoutParams(0, ViewGroupLp.WRAP, 1f));
         if (action != null) {
             TextView a = text(c, action, 13, COBALT, R.font.space_grotesk_semibold);
-            a.setMinHeight(dp(c, 44));
+            a.setMinHeight(BaseScreen.dp(c, 44));
             a.setGravity(android.view.Gravity.CENTER_VERTICAL);
-            a.setPadding(dp(c, 8), 0, 0, 0);
+            a.setPadding(BaseScreen.dp(c, 8), 0, 0, 0);
             a.setClickable(true);
             a.setOnClickListener(onAction);
             row.addView(a);
@@ -361,8 +321,8 @@ public final class TrackingGroupSupport {
     public static TextView chip(Context c, CharSequence label, boolean on) {
         TextView tv = text(c, label, 13, INK, R.font.space_grotesk_semibold);
         tv.setGravity(android.view.Gravity.CENTER);
-        tv.setMinHeight(dp(c, 44));
-        tv.setPadding(dp(c, 14), dp(c, 8), dp(c, 14), dp(c, 8));
+        tv.setMinHeight(BaseScreen.dp(c, 44));
+        tv.setPadding(BaseScreen.dp(c, 14), BaseScreen.dp(c, 8), BaseScreen.dp(c, 14), BaseScreen.dp(c, 8));
         tv.setClickable(true);
         styleChip(tv, on);
         return tv;
@@ -371,10 +331,10 @@ public final class TrackingGroupSupport {
     public static void styleChip(TextView tv, boolean on) {
         Context c = tv.getContext();
         if (on) {
-            tv.setBackground(rect(INK, dp(c, 999), 0, 0));
+            tv.setBackground(rect(INK, BaseScreen.dp(c, 999), 0, 0));
             tv.setTextColor(PAPER);
         } else {
-            tv.setBackground(rect(PAPER, dp(c, 999), CHIP_HAIR, dp(c, 1)));
+            tv.setBackground(rect(PAPER, BaseScreen.dp(c, 999), CHIP_HAIR, BaseScreen.dp(c, 1)));
             tv.setTextColor(INK);
         }
     }
@@ -389,7 +349,7 @@ public final class TrackingGroupSupport {
                 final String key = TAG_KEYS[j];
                 TextView tag = chip(c, T.get(c, key), selected.contains(key));
                 LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, ViewGroupLp.WRAP, 1f);
-                p.setMargins(dp(c, 4), dp(c, 4), dp(c, 4), dp(c, 4));
+                p.setMargins(BaseScreen.dp(c, 4), BaseScreen.dp(c, 4), BaseScreen.dp(c, 4), BaseScreen.dp(c, 4));
                 tag.setLayoutParams(p);
                 tag.setOnClickListener(v -> {
                     haptic(v);
@@ -413,8 +373,8 @@ public final class TrackingGroupSupport {
             boolean on = n <= rating;
             TextView star = text(c, on ? "★" : "☆", sp, on ? GOLD : withAlpha(INK, 0.18f), 0);
             star.setGravity(android.view.Gravity.CENTER);
-            star.setMinWidth(dp(c, 44));
-            star.setMinHeight(dp(c, 44));
+            star.setMinWidth(BaseScreen.dp(c, 44));
+            star.setMinHeight(BaseScreen.dp(c, 44));
             star.setClickable(true);
             star.setContentDescription(T.plural(c, "review_starOne", "review_starMany", n));
             star.setOnClickListener(v -> {
@@ -443,12 +403,12 @@ public final class TrackingGroupSupport {
                 fill.setPivotX(0f);
                 seg.addView(fill, new FrameLayout.LayoutParams(
                         FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT));
-                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, dp(c, heightDp), 1f);
-                p.setMargins(dp(c, gapDp) / 2, 0, dp(c, gapDp) / 2, 0);
+                LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, BaseScreen.dp(c, heightDp), 1f);
+                p.setMargins(BaseScreen.dp(c, gapDp) / 2, 0, BaseScreen.dp(c, gapDp) / 2, 0);
                 row.addView(seg, p);
             }
         }
-        float radius = dp(c, heightDp) / 2f;
+        float radius = BaseScreen.dp(c, heightDp) / 2f;
         for (int i = 0; i < 4; i++) {
             FrameLayout seg = (FrameLayout) row.getChildAt(i);
             View fill = seg.getChildAt(0);
@@ -483,11 +443,11 @@ public final class TrackingGroupSupport {
         Restaurant r = Catalog.findRestaurant(o.restaurantId);
         int mins = etaMinutes(s, o, r);
         String[] stage = stageCopy(c, Math.max(0, st));
-        int count = itemCount(o.items);
+        int count = BaseScreen.itemCount(o.items);
 
-        card.setBackground(rect(INK, dp(c, 26), 0, 0));
-        int pad = compact ? dp(c, 14) : dp(c, 18);
-        card.setPadding(dp(c, 18), pad, dp(c, 18), pad);
+        card.setBackground(rect(INK, BaseScreen.dp(c, 26), 0, 0));
+        int pad = compact ? BaseScreen.dp(c, 14) : BaseScreen.dp(c, 18);
+        card.setPadding(BaseScreen.dp(c, 18), pad, BaseScreen.dp(c, 18), pad);
         card.setOnClickListener(v -> {
             if (onOpen != null) onOpen.run();
         });
@@ -515,7 +475,7 @@ public final class TrackingGroupSupport {
             sub.setVisibility(View.GONE);
         } else {
             sub.setVisibility(View.VISIBLE);
-            sub.setText(r.getName() + " · " + itemsLabel(c, count) + " · " + money(o.total));
+            sub.setText(r.getName() + " · " + itemsLabel(c, count) + " · " + BaseScreen.money(o.total));
         }
 
         updateSegments((LinearLayout) card.findViewById(R.id.live_segments), st, s.elapsedOf(o),
@@ -530,14 +490,14 @@ public final class TrackingGroupSupport {
     public static void bindOrderRow(View row, final Order o, final Consumer<Order> onOpen) {
         Context c = row.getContext();
         Restaurant r = Catalog.findRestaurant(o.restaurantId);
-        int count = itemCount(o.items);
+        int count = BaseScreen.itemCount(o.items);
 
         setImage((ImageView) row.findViewById(R.id.order_image), firstItemImage(o));
         clipToBackground(row.findViewById(R.id.order_image));
 
         ((TextView) row.findViewById(R.id.order_name)).setText(r.getName());
         ((TextView) row.findViewById(R.id.order_meta)).setText(
-                o.date + " · " + itemsLabel(c, count) + " · " + money(o.total));
+                o.date + " · " + itemsLabel(c, count) + " · " + BaseScreen.money(o.total));
 
         TextView status = row.findViewById(R.id.order_status);
         status.setText(statusLabel(c, o));
@@ -553,7 +513,7 @@ public final class TrackingGroupSupport {
             fill = withAlpha(COBALT, 0.1f);
             ink = COBALT;
         }
-        status.setBackground(rect(fill, dp(c, 999), 0, 0));
+        status.setBackground(rect(fill, BaseScreen.dp(c, 999), 0, 0));
         status.setTextColor(ink);
 
         row.setClickable(true);
@@ -569,8 +529,8 @@ public final class TrackingGroupSupport {
         for (int i = 0; i < orders.size(); i++) {
             if (i > 0) {
                 // React .order-row + .order-row::before: hairline starts after the 56px thumb (82px).
-                LinearLayout.LayoutParams hp = lp(ViewGroupLp.MATCH, dp(list.getContext(), 1));
-                hp.setMarginStart(dp(list.getContext(), 82));
+                LinearLayout.LayoutParams hp = lp(ViewGroupLp.MATCH, BaseScreen.dp(list.getContext(), 1));
+                hp.setMarginStart(BaseScreen.dp(list.getContext(), 82));
                 list.addView(hairline(list.getContext()), hp);
             }
             View row = inflateOrderRow(inflater, list);
@@ -591,16 +551,16 @@ public final class TrackingGroupSupport {
             boolean now = i == st;
 
             LinearLayout row = box(c, LinearLayout.HORIZONTAL);
-            row.setPadding(0, 0, 0, dp(c, 18));
+            row.setPadding(0, 0, 0, BaseScreen.dp(c, 18));
 
             FrameLayout column = new FrameLayout(c);
-            column.setLayoutParams(new LinearLayout.LayoutParams(dp(c, 22), ViewGroupLp.MATCH));
+            column.setLayoutParams(new LinearLayout.LayoutParams(BaseScreen.dp(c, 22), ViewGroupLp.MATCH));
             if (i < 4) {
                 View connector = new View(c);
                 connector.setBackgroundColor(done ? INK : HAIR_STRONG);
-                FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(dp(c, 1.5f), ViewGroupLp.MATCH);
+                FrameLayout.LayoutParams cp = new FrameLayout.LayoutParams(BaseScreen.dp(c, 1.5f), ViewGroupLp.MATCH);
                 cp.gravity = android.view.Gravity.CENTER_HORIZONTAL;
-                cp.topMargin = dp(c, 24);
+                cp.topMargin = BaseScreen.dp(c, 24);
                 column.addView(connector, cp);
             }
             TextView dot = text(c, done ? "✓" : "", 11, PAPER, R.font.space_grotesk_bold);
@@ -608,22 +568,22 @@ public final class TrackingGroupSupport {
             if (done) {
                 dot.setBackground(oval(INK, INK, 0));
             } else if (now) {
-                dot.setBackground(oval(PAPER, TOMATO, dp(c, 6)));
+                dot.setBackground(oval(PAPER, TOMATO, BaseScreen.dp(c, 6)));
             } else {
-                dot.setBackground(oval(PAPER, HAIR_STRONG, dp(c, 1)));
+                dot.setBackground(oval(PAPER, HAIR_STRONG, BaseScreen.dp(c, 1)));
             }
-            column.addView(dot, new FrameLayout.LayoutParams(dp(c, 22), dp(c, 22)));
+            column.addView(dot, new FrameLayout.LayoutParams(BaseScreen.dp(c, 22), BaseScreen.dp(c, 22)));
             row.addView(column);
 
             LinearLayout texts = box(c, LinearLayout.VERTICAL);
-            texts.setPadding(dp(c, 14), dp(c, 2), 0, 0);
+            texts.setPadding(BaseScreen.dp(c, 14), BaseScreen.dp(c, 2), 0, 0);
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, ViewGroupLp.WRAP, 1f);
             texts.setLayoutParams(tp);
             TextView title = text(c, copy[0], 14.5f, done || now ? INK : MUTED, R.font.space_grotesk_semibold);
             texts.addView(title);
             if (now) {
                 TextView detail = text(c, copy[1], 12.5f, MUTED, R.font.space_grotesk_regular);
-                detail.setPadding(0, dp(c, 3), 0, 0);
+                detail.setPadding(0, BaseScreen.dp(c, 3), 0, 0);
                 texts.addView(detail);
             }
             row.addView(texts);
@@ -817,8 +777,8 @@ public final class TrackingGroupSupport {
         public HoldButton(Context c) {
             super(c);
             setClickable(true);
-            setMinimumHeight(dp(c, 52));
-            setBackground(rect(PAPER, dp(c, 999), HAIR_STRONG, dp(c, 1)));
+            setMinimumHeight(BaseScreen.dp(c, 52));
+            setBackground(rect(PAPER, BaseScreen.dp(c, 999), HAIR_STRONG, BaseScreen.dp(c, 1)));
             clipToBackground(this);
             fill = new View(c);
             fill.setBackground(rect(withAlpha(TOMATO, 0.18f), 0, 0, 0));
@@ -827,7 +787,7 @@ public final class TrackingGroupSupport {
             addView(fill, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.MATCH_PARENT));
             label = text(c, "", 15, TOMATO_INK, R.font.space_grotesk_semibold);
             label.setGravity(android.view.Gravity.CENTER);
-            label.setPadding(dp(c, 18), dp(c, 12), dp(c, 18), dp(c, 12));
+            label.setPadding(BaseScreen.dp(c, 18), BaseScreen.dp(c, 12), BaseScreen.dp(c, 18), BaseScreen.dp(c, 12));
             addView(label, new LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT,
                     android.view.Gravity.CENTER_VERTICAL));
         }

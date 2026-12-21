@@ -92,11 +92,11 @@ public class OnboardingScreen extends BaseScreen {
 
         Context ctx = requireContext();
         // Glass circle back button (React .glass-circle.small) instead of the pill background.
-        back.setBackground(AuthGroupSupport.shape(0xF5FFFDF8, AuthGroupSupport.dp(ctx, 22f),
-                0x1A15140F, AuthGroupSupport.dpi(ctx, 1f)));
+        back.setBackground(AuthGroupSupport.shape(0xF5FFFDF8, BaseScreen.dp(ctx, 22f),
+                0x1A15140F, BaseScreen.dp(ctx, 1f)));
         // Sticker pill (React .ob-sticker): paper fill, hairline border.
-        sticker.setBackground(AuthGroupSupport.shape(0xEBFFFDF8, AuthGroupSupport.dp(ctx, 999f),
-                0x2415140F, AuthGroupSupport.dpi(ctx, 1f)));
+        sticker.setBackground(AuthGroupSupport.shape(0xEBFFFDF8, BaseScreen.dp(ctx, 999f),
+                0x2415140F, BaseScreen.dp(ctx, 1f)));
 
         skip.setText(t("common.skip"));
         skip.setOnClickListener(x -> finish());
@@ -150,7 +150,7 @@ public class OnboardingScreen extends BaseScreen {
         int hair = 0x2415140F;
         for (int n = 0; n < segments.length; n++) {
             segments[n].setBackground(AuthGroupSupport.shape(n <= index ? ink : hair,
-                    AuthGroupSupport.dp(ctx, 2f), 0, 0));
+                    BaseScreen.dp(ctx, 2f), 0, 0));
         }
 
         back.setVisibility(index > 0 ? View.VISIBLE : View.GONE);
@@ -171,7 +171,7 @@ public class OnboardingScreen extends BaseScreen {
                 tracking = false;
                 float sign = store().isRtl() ? -1f : 1f;
                 float dx = (ev.getX() - downX) * sign;
-                float threshold = AuthGroupSupport.dp(requireContext(), SWIPE_DP);
+                float threshold = BaseScreen.dp(requireContext(), SWIPE_DP);
                 if (dx < -threshold && index < SLIDE_COUNT - 1) {
                     index++;
                     render();
