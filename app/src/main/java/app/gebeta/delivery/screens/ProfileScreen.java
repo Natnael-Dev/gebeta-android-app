@@ -40,7 +40,6 @@ import static app.gebeta.delivery.screens.AccountGroupSupport.addRows;
 import static app.gebeta.delivery.screens.AccountGroupSupport.addTiles;
 import static app.gebeta.delivery.screens.AccountGroupSupport.bindAvatar;
 import static app.gebeta.delivery.screens.AccountGroupSupport.iconFor;
-import static app.gebeta.delivery.screens.AccountGroupSupport.money;
 import static app.gebeta.delivery.screens.AccountGroupSupport.styleGlassCircle;
 import app.gebeta.delivery.screens.AccountGroupSupport.Row;
 import app.gebeta.delivery.screens.AccountGroupSupport.Tile;
@@ -186,7 +185,7 @@ public final class ProfileScreen extends BaseScreen implements AppStore.Listener
     private void renderClub(ClubMetrics club) {
         setText(R.id.club_name, t("profile.clubName"));
         setText(R.id.club_tier, tierLabel(club.tier));
-        setText(R.id.club_saved, money(club.savedTotal) + " " + t("profile.clubSaved"));
+        setText(R.id.club_saved, BaseScreen.money(club.savedTotal) + " " + t("profile.clubSaved"));
         setText(R.id.club_subtitle, t("profile.clubSubtitle"));
 
         int pct = Math.max(0, Math.min(100, club.progressPct));
@@ -200,7 +199,8 @@ public final class ProfileScreen extends BaseScreen implements AppStore.Listener
                 tierLabel(club.nextTier))
                 : t("profile.clubMaxTier");
         setText(R.id.club_next, foot);
-        setText(R.id.club_number, "No. 0482");
+        // No membership number is stored yet, so the line is hidden instead of showing a fake one.
+        root.findViewById(R.id.club_number).setVisibility(View.GONE);
     }
 
     private String tierLabel(String tier) {

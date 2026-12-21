@@ -35,12 +35,10 @@ import static app.gebeta.delivery.screens.OrderingGroupSupport.cartImage;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.circle;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.color;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.confirm;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.dp;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.itemsText;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.lp;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.lpMargin;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.minutesWindow;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.money;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.notice;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.openExplore;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.photo;
@@ -184,7 +182,7 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
         CartTotals totals = s.getTotals();
         addRow(c, extras, row(c, "%", R.color.gebeta_tomato,
                 hasPromo ? t("cart.promoApplied", promo) : t("cart.addPromo"),
-                hasPromo ? t("cart.youSave", money(totals.discount)) : t("cart.tryPromo"), null,
+                hasPromo ? t("cart.youSave", BaseScreen.money(totals.discount)) : t("cart.tryPromo"), null,
                 v -> PromoSheet.show(getParentFragmentManager())));
 
         bindCosts(c, costs, totals, s.getDeliveryOption(), promo);
@@ -193,9 +191,9 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
         stickyNote.setText(address + (r != null ? " · " + minutesWindow(c, r) : ""));
         stickyAction.removeAllViews();
         // React sticky .btn: 56dp tall, 15px semibold label.
-        LinearLayout checkout = splitButton(c, t("cart.checkout"), money(totals.total),
+        LinearLayout checkout = splitButton(c, t("cart.checkout"), BaseScreen.money(totals.total),
                 R.drawable.bg_button_tomato, v -> nav().go(Screen.ADDRESSES));
-        checkout.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, dp(c, 56)));
+        checkout.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, BaseScreen.dp(c, 56)));
         ((TextView) checkout.getChildAt(0)).setTextSize(15);
         stickyAction.addView(checkout);
     }
@@ -203,10 +201,10 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
     private View cartLine(Context c, CartItem i) {
         LinearLayout r = new LinearLayout(c);
         r.setOrientation(LinearLayout.HORIZONTAL);
-        r.setPadding(dp(c, 14), dp(c, 14), dp(c, 14), dp(c, 14));
+        r.setPadding(BaseScreen.dp(c, 14), BaseScreen.dp(c, 14), BaseScreen.dp(c, 14), BaseScreen.dp(c, 14));
         r.setLayoutParams(lp(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
-        ImageView img = photo(c, dp(c, 64), dp(c, 64), 16);
+        ImageView img = photo(c, BaseScreen.dp(c, 64), BaseScreen.dp(c, 64), 16);
         setPhoto(img, cartImage(i));
         r.addView(img);
 
@@ -214,12 +212,12 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
         copy.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams copyLp = lp(0, ViewGroup.LayoutParams.WRAP_CONTENT);
         copyLp.weight = 1;
-        copyLp.setMargins(dp(c, 12), 0, dp(c, 8), 0);
+        copyLp.setMargins(BaseScreen.dp(c, 12), 0, BaseScreen.dp(c, 8), 0);
         copy.setLayoutParams(copyLp);
         copy.addView(text(c, i.getName(), 14.5f, R.color.gebeta_ink, R.font.space_grotesk_semibold));
         copy.addView(text(c, i.getSummary(), 12, R.color.gebeta_muted, R.font.space_grotesk_regular));
         TextView edit = text(c, t("common.edit"), 12.5f, R.color.gebeta_cobalt, R.font.space_grotesk_semibold);
-        edit.setMinHeight(dp(c, 44));
+        edit.setMinHeight(BaseScreen.dp(c, 44));
         edit.setGravity(Gravity.CENTER_VERTICAL);
         edit.setClickable(true);
         edit.setFocusable(true);
@@ -233,7 +231,7 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
         LinearLayout end = new LinearLayout(c);
         end.setOrientation(LinearLayout.VERTICAL);
         end.setGravity(Gravity.END);
-        end.addView(text(c, money(i.getUnit() * i.getQty()), 14.5f, R.color.gebeta_ink,
+        end.addView(text(c, BaseScreen.money(i.getUnit() * i.getQty()), 14.5f, R.color.gebeta_ink,
                 R.font.space_grotesk_semibold));
         end.addView(stepper(c, i));
         r.addView(end);
@@ -255,7 +253,7 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
         TextView count = text(c, String.valueOf(i.getQty()), 13, R.color.gebeta_ink,
                 R.font.space_grotesk_bold);
         count.setGravity(Gravity.CENTER);
-        count.setMinWidth(dp(c, 22));
+        count.setMinWidth(BaseScreen.dp(c, 22));
         TextView plus = stepButton(c, "+");
         plus.setOnClickListener(v -> store().setQty(i.getKey(), i.getQty() + 1));
 
@@ -268,8 +266,8 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
     private TextView stepButton(Context c, String glyph) {
         TextView b = text(c, glyph, 16, R.color.gebeta_ink, R.font.space_grotesk_bold);
         b.setGravity(Gravity.CENTER);
-        b.setMinWidth(dp(c, 44));
-        b.setMinHeight(dp(c, 44));
+        b.setMinWidth(BaseScreen.dp(c, 44));
+        b.setMinHeight(BaseScreen.dp(c, 44));
         b.setClickable(true);
         b.setFocusable(true);
         return b;
@@ -277,11 +275,11 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
 
     private View pairingCard(Context c, Dish d) {
         FrameLayout f = new FrameLayout(c);
-        f.setLayoutParams(lpMargin(c, dp(c, 140), ViewGroup.LayoutParams.WRAP_CONTENT, 0, 0, 12, 0));
+        f.setLayoutParams(lpMargin(c, BaseScreen.dp(c, 140), ViewGroup.LayoutParams.WRAP_CONTENT, 0, 0, 12, 0));
 
         LinearLayout col = new LinearLayout(c);
         col.setOrientation(LinearLayout.VERTICAL);
-        ImageView img = photo(c, dp(c, 140), dp(c, 108), 18);
+        ImageView img = photo(c, BaseScreen.dp(c, 140), BaseScreen.dp(c, 108), 18);
         setPhoto(img, d.getThumb() != null ? d.getThumb() : d.getImage());
         col.addView(img);
         TextView name = text(c, d.getName(), 13, R.color.gebeta_ink, R.font.space_grotesk_semibold);
@@ -290,15 +288,15 @@ public class CartScreen extends BaseScreen implements AppStore.Listener {
         name.setLayoutParams(lpMargin(c, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT,
                 0, 8, 0, 0));
         col.addView(name);
-        col.addView(text(c, money(d.getPrice()), 12, R.color.gebeta_muted, R.font.space_grotesk_regular));
-        f.addView(col, new FrameLayout.LayoutParams(dp(c, 140), ViewGroup.LayoutParams.WRAP_CONTENT));
+        col.addView(text(c, BaseScreen.money(d.getPrice()), 12, R.color.gebeta_muted, R.font.space_grotesk_regular));
+        f.addView(col, new FrameLayout.LayoutParams(BaseScreen.dp(c, 140), ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView plus = text(c, "+", 16, R.color.gebeta_ink, R.font.space_grotesk_bold);
         plus.setGravity(Gravity.CENTER);
         plus.setBackground(circle(c, color(c, R.color.gebeta_paper), 0, 0));
-        FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(dp(c, 32), dp(c, 32),
+        FrameLayout.LayoutParams pl = new FrameLayout.LayoutParams(BaseScreen.dp(c, 32), BaseScreen.dp(c, 32),
                 Gravity.TOP | Gravity.END);
-        pl.setMargins(0, dp(c, 70), dp(c, 8), 0);
+        pl.setMargins(0, BaseScreen.dp(c, 70), BaseScreen.dp(c, 8), 0);
         f.addView(plus, pl);
 
         f.setClickable(true);

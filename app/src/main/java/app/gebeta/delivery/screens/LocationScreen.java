@@ -93,7 +93,7 @@ public class LocationScreen extends BaseScreen {
         Context ctx = requireContext();
 
         int ringColor = 0x66FF4423;
-        int stroke = AuthGroupSupport.dpi(ctx, 1.5f);
+        int stroke = BaseScreen.dp(ctx, 1.5f);
         View[] rings = new View[] {v.findViewById(R.id.loc_ring0), v.findViewById(R.id.loc_ring1),
                 v.findViewById(R.id.loc_ring2)};
         for (View ringView : rings) {
@@ -107,8 +107,8 @@ public class LocationScreen extends BaseScreen {
 
         // Glass pin disc (React .radar i: glass-light, 68px).
         ImageView pin = v.findViewById(R.id.loc_pin);
-        pin.setBackground(AuthGroupSupport.shape(0xE6FFFDF8, AuthGroupSupport.dp(ctx, 34f),
-                0x1F15140F, AuthGroupSupport.dpi(ctx, 1f)));
+        pin.setBackground(AuthGroupSupport.shape(0xE6FFFDF8, BaseScreen.dp(ctx, 34f),
+                0x1F15140F, BaseScreen.dp(ctx, 1f)));
 
         ((TextView) v.findViewById(R.id.loc_kicker)).setText(t("location.kicker"));
         ((TextView) v.findViewById(R.id.loc_title)).setText(t("location.title"));
@@ -174,7 +174,7 @@ public class LocationScreen extends BaseScreen {
             LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
             if (lm != null) {
                 for (String provider : lm.getProviders(true)) {
-                    Location l = lm.getLastKnownLocation(provider);
+                    Location l = AccountGroupSupport.Locator.freshLastKnown(lm, provider);
                     if (l != null && (best == null || l.getTime() > best.getTime())) {
                         best = l;
                     }
@@ -226,10 +226,10 @@ public class LocationScreen extends BaseScreen {
             MaterialButton b = (MaterialButton) useCurrent;
             b.setIcon(on ? ContextCompat.getDrawable(ctx, R.drawable.ic_locate) : null);
             b.setIconGravity(MaterialButton.ICON_GRAVITY_TEXT_START);
-            b.setIconPadding(AuthGroupSupport.dpi(ctx, 8f));
-            b.setIconSize(AuthGroupSupport.dpi(ctx, 18f));
+            b.setIconPadding(BaseScreen.dp(ctx, 8f));
+            b.setIconSize(BaseScreen.dp(ctx, 18f));
         } else {
-            useCurrent.setCompoundDrawablePadding(AuthGroupSupport.dpi(ctx, 8f));
+            useCurrent.setCompoundDrawablePadding(BaseScreen.dp(ctx, 8f));
             useCurrent.setCompoundDrawablesRelativeWithIntrinsicBounds(on ? R.drawable.ic_locate : 0, 0, 0, 0);
         }
     }

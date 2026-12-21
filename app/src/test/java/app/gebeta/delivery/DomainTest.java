@@ -264,7 +264,6 @@ public class DomainTest {
         @Test
         public void usesStageIntervalsAndResolvesOrderStagesAccurately() {
             assertEquals(12000L, Orders.STAGE_MS);
-            assertEquals(5, Orders.STAGES.size());
 
             Order active = makeOrder();
             active.placedAt = 1000;
@@ -428,7 +427,7 @@ public class DomainTest {
             assertEquals(4.5, Orders.computeAverageRating(Arrays.asList(r5, r4, unrated)), 0.0);
 
             long sampleTs = java.time.Instant.parse("2026-06-22T12:00:00Z").toEpochMilli();
-            assertEquals("June 22", Orders.formatOrderDate(sampleTs));
+            assertEquals("June 22", Orders.formatOrderDate(sampleTs, "en-US"));
             String formattedFr = Orders.formatOrderDate(sampleTs, "fr");
             assertTrue(formattedFr.contains("22"));
             assertNotEquals("June 22", formattedFr);
@@ -476,19 +475,19 @@ public class DomainTest {
             Date refNow = localDate(2026, 10, 26, 12, 0); // Nov 26, 2026
 
             Validation.CardResult zeroCard = Validation.validateCard(
-                    new Validation.CardInput("Natnael Tezazu", "0000 0000 0000 0000", "12/28", "123"),
+                    new Validation.CardInput("Test Holder", "0000 0000 0000 0000", "12/28", "123"),
                     refNow, NONE);
             assertFalse(zeroCard.valid);
             assertNotNull(zeroCard.errors.get("number"));
 
             Validation.CardResult expiredCard = Validation.validateCard(
-                    new Validation.CardInput("Natnael Tezazu", "4242 4242 4242 4242", "10/26", "123"),
+                    new Validation.CardInput("Test Holder", "4242 4242 4242 4242", "10/26", "123"),
                     refNow, NONE);
             assertFalse(expiredCard.valid);
             assertNotNull(expiredCard.errors.get("exp"));
 
             Validation.CardResult sameMonthCard = Validation.validateCard(
-                    new Validation.CardInput("Natnael Tezazu", "4242 4242 4242 4242", "11/26", "123"),
+                    new Validation.CardInput("Test Holder", "4242 4242 4242 4242", "11/26", "123"),
                     refNow, NONE);
             assertTrue(sameMonthCard.valid);
             assertEquals(Validation.Brand.VISA, sameMonthCard.brand);
@@ -563,17 +562,17 @@ public class DomainTest {
     public static class StorageDomain {
 
         @Test
-        public void migratesLegacyMorselProfileNamesAndEmailToNatnaelTezazu() {
+        public void migratesLegacyMorselProfileNamesAndEmailToTheDefaultProfile() {
             // Typed port of sanitizeProfile. The TS test feeds the same values as JSON.
             Profile migratedA = Storage.sanitizeProfile(
                     "Selam Tadesse", "selam.tadesse@example.com", "+251 91 123 4548", "");
-            assertEquals("Natnael Tezazu", migratedA.name);
-            assertEquals("natnael.tezazu@example.com", migratedA.email);
+            assertEquals(Storage.DEFAULT_PROFILE.name, migratedA.name);
+            assertEquals(Storage.DEFAULT_PROFILE.email, migratedA.email);
 
             Profile migratedB = Storage.sanitizeProfile(
                     "Selam Tesfaye", "selam.tesfaye@example.com", "+251 91 123 4548", "javascript:alert(1)");
-            assertEquals("Natnael Tezazu", migratedB.name);
-            assertEquals("natnael.tezazu@example.com", migratedB.email);
+            assertEquals(Storage.DEFAULT_PROFILE.name, migratedB.name);
+            assertEquals(Storage.DEFAULT_PROFILE.email, migratedB.email);
             assertEquals("", migratedB.avatar);
 
             // Custom user profile is preserved untouched
@@ -638,6 +637,23 @@ public class DomainTest {
         }
 
         @Test
+        public void keepsCorruptSavedPayloadAsBackupBeforeTheNextSaveOverwritesIt() throws Exception {
+            MemoryStore store = new MemoryStore();
+            String corrupt = "{\"hasOnboarded\": tru";
+            store.data.put(Storage.STORAGE_KEY, corrupt);
+
+            PersistedState loaded = Persistence.load(store);
+            assertNull(loaded.hasOnboarded);
+            assertEquals(corrupt, store.data.get(Storage.STORAGE_KEY + ".corrupt"));
+
+            PersistedState next = new PersistedState();
+            next.promo = "BITE20";
+            Persistence.save(store, next);
+            assertEquals(corrupt, store.data.get(Storage.STORAGE_KEY + ".corrupt"));
+            assertEquals("BITE20", new JSONObject(store.data.get(Storage.STORAGE_KEY)).getString("promo"));
+        }
+
+        @Test
         public void sanitizesMediaUrlsAcrossAvatarsCartItemsOrderItemsAndPaymentLogos() {
             // Rejects unsafe schemes, http://, protocol-relative, stale /src/ dev URLs, SVG scripts/handlers, oversized payloads
             assertEquals("", Sanitize.sanitizeMediaUrl("/src/assets/brands/cbe.png"));
@@ -648,16 +664,14 @@ public class DomainTest {
             assertEquals("", Sanitize.sanitizeMediaUrl("data:text/html,<script>alert(1)</script>"));
             assertEquals("", Sanitize.sanitizeMediaUrl(
                     "data:image/svg+xml,<svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"));
+            // SVG is rejected everywhere now, including clean SVG and base64 SVG (no SVG path is ported).
             assertEquals("", Sanitize.sanitizeMediaUrl(
-                    "data:image/svg+xml,<svg onload=\"alert(1)\"><script>alert(1)</script></svg>", true,
-                    Sanitize.DEFAULT_MEDIA_URL_MAX_LEN));
+                    "data:image/svg+xml,<svg onload=\"alert(1)\"><script>alert(1)</script></svg>"));
             assertEquals("", Sanitize.sanitizeMediaUrl(
                     "data:image/svg+xml;base64," + java.util.Base64.getEncoder().encodeToString(
-                            "<svg onclick=\"alert(1)\"></svg>".getBytes(java.nio.charset.StandardCharsets.UTF_8)),
-                    true, Sanitize.DEFAULT_MEDIA_URL_MAX_LEN));
+                            "<svg onclick=\"alert(1)\"></svg>".getBytes(java.nio.charset.StandardCharsets.UTF_8))));
             assertEquals("", Sanitize.sanitizeMediaUrl(
-                    "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Ca%20href=%22JAVASCRIPT:alert(1)%22%3E%3C/a%3E%3C/svg%3E",
-                    true, Sanitize.DEFAULT_MEDIA_URL_MAX_LEN));
+                    "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%3E%3Ca%20href=%22JAVASCRIPT:alert(1)%22%3E%3C/a%3E%3C/svg%3E"));
             assertEquals("", Sanitize.sanitizeMediaUrl(
                     "data:image/png;base64," + "A".repeat(250_005)));
 
@@ -668,8 +682,7 @@ public class DomainTest {
             assertEquals("data:image/webp;base64,UklGRh4AAABXRUJQVlA4",
                     Sanitize.sanitizeMediaUrl("data:image/webp;base64,UklGRh4AAABXRUJQVlA4"));
             String cleanSvgLogo = "data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Ccircle%20r=%2210%22/%3E%3C/svg%3E";
-            assertEquals(cleanSvgLogo, Sanitize.sanitizeMediaUrl(cleanSvgLogo, true,
-                    Sanitize.DEFAULT_MEDIA_URL_MAX_LEN));
+            assertEquals("", Sanitize.sanitizeMediaUrl(cleanSvgLogo));
 
             // Not ported here: the TS integration check runs sanitizePersistedState over cart,
             // order and payment JSON. That belongs to the state/ port.
@@ -751,8 +764,8 @@ public class DomainTest {
             assertEquals("ገበታ", dicts.get("values-am").get("app_name"));
             assertEquals("መነሻ", dicts.get("values-am").get("nav_home"));
             assertEquals("الطلبات", dicts.get("values-ar").get("nav_orders"));
-            assertTrue(Strings.format(dicts.get("values-ar").get("auth_otpSub"), "natnael@gebeta.et")
-                    .contains("natnael@gebeta.et"));
+            assertTrue(Strings.format(dicts.get("values-ar").get("auth_otpSub"), "guest@example.com")
+                    .contains("guest@example.com"));
             assertEquals("Boorsaa", dicts.get("values-om").get("nav_bag"));
             assertEquals("ገበታ", dicts.get("values-ti").get("app_name"));
             assertEquals("Passer la commande", dicts.get("values-fr").get("checkout_placeOrder"));

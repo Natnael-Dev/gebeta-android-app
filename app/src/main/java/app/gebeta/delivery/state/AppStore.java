@@ -138,6 +138,8 @@ public final class AppStore {
     private List<Order> prevOrders;
     private final Set<String> notifiedDelivered = new HashSet<>();
     private boolean saveDirty;
+    /** Encoded state at the last successful save. Lets saveNow skip UI-only changes. */
+    private String lastSavedRaw;
 
     private final Runnable saveRunnable = new Runnable() {
         @Override
@@ -162,12 +164,7 @@ public final class AppStore {
     };
     private Runnable typingRunnable;
 
-    /** Production constructor. Uses SharedPreferences "gebeta_state". */
-    public AppStore(Context context) {
-        this(context, new SharedPrefsKeyValueStore(context));
-    }
-
-    /** Constructor with an injected store (tests, previews). */
+    /** Constructor with an injected store. GebetaApp passes the SharedPreferences store. */
     public AppStore(Context context, KeyValueStore store) {
         this.appContext = context.getApplicationContext();
         this.kv = store;
@@ -265,7 +262,19 @@ public final class AppStore {
     private void saveNow() {
         handler.removeCallbacks(saveRunnable);
         saveDirty = false;
-        Persistence.save(kv, snapshot());
+        PersistedState state = snapshot();
+        // UI-only changes (sheet, FAQ index, explore filter) leave the persisted fields unchanged.
+        // Compare the encoded state with the last save and skip the sanitize pass and the write when
+        // they match. The output is a pure function of this encoding, so the stored JSON is the same.
+        String raw;
+        try {
+            raw = PersistedCodec.encode(state).toString();
+        } catch (RuntimeException e) {
+            return;
+        }
+        if (raw.equals(lastSavedRaw)) return;
+        Persistence.save(kv, state);
+        lastSavedRaw = raw;
     }
 
     private PersistedState snapshot() {
@@ -388,10 +397,6 @@ public final class AppStore {
 
     public String getScreen() {
         return screen;
-    }
-
-    public List<String> getHistory() {
-        return Collections.unmodifiableList(new ArrayList<>(history));
     }
 
     public String getSheet() {
@@ -591,10 +596,6 @@ public final class AppStore {
 
     public String getRestaurantId() {
         return restaurantId;
-    }
-
-    public Restaurant getRestaurant() {
-        return Catalog.findRestaurant(restaurantId);
     }
 
     public String getDishId() {
@@ -1191,19 +1192,8 @@ public final class AppStore {
         if (replaceBag || cart.isEmpty()) {
             cart = new ArrayList<>(items);
         } else {
-            List<CartItem> merged = new ArrayList<>(cart);
-            for (CartItem incoming : items) {
-                boolean found = false;
-                for (int k = 0; k < merged.size(); k++) {
-                    CartItem existing = merged.get(k);
-                    if (existing.getKey().equals(incoming.getKey())) {
-                        merged.set(k, existing.withQty(existing.getQty() + incoming.getQty()));
-                        found = true;
-                        break;
-                    }
-                }
-                if (!found) merged.add(incoming);
-            }
+            List<CartItem> merged = cart;
+            for (CartItem incoming : items) merged = addedTo(merged, incoming);
             cart = merged;
         }
         showToast("toast.reordered", Toast.Tone.SUCCESS, count);

@@ -3,7 +3,6 @@
     <string name="app_name">Gebeta</string>
     <string name="app_tagline">De bons plats · livrés vite</string>
     <string name="app_cityEst">Addis-Abeba · Est. 2024</string>
-    <string name="app_versionWeb">Gebeta pour le Web · 2.0</string>
     <string name="app_versionAndroid">Gebeta pour Android · 2.0</string>
     <string name="nav_home">Accueil</string>
     <string name="nav_explore">Explorer</string>
@@ -28,7 +27,6 @@
     <string name="common_freeDelivery">Livraison gratuite</string>
     <string name="common_min">min</string>
     <string name="common_required">Requis</string>
-    <string name="common_optional">Optionnel</string>
     <string name="common_default">Par défaut</string>
     <string name="welcome_kicker">La livraison, version gourmande</string>
     <string name="welcome_titleLine1">Des plats qui valent</string>
@@ -61,7 +59,6 @@
     <string name="auth_newPassword">Nouveau mot de passe</string>
     <string name="auth_confirmPassword">Confirmer le mot de passe</string>
     <string name="auth_continueGoogle">Continuer avec Google</string>
-    <string name="auth_continueApple">Continuer avec Apple</string>
     <string name="auth_alreadyMember">Déjà membre ?</string>
     <string name="auth_newToGebeta">Nouveau sur Gebeta ?</string>
     <string name="auth_digitLabel">Chiffre %1$s</string>
@@ -101,7 +98,6 @@
     <string name="explore_emptyTitle">Aucun résultat</string>
     <string name="explore_emptyText">Essayez une autre cuisine, un plat ou allégez vos filtres.</string>
     <string name="explore_resetFilters">Réinitialiser les filtres</string>
-    <string name="explore_searchAction">Parcourir plats et cuisines</string>
     <string name="filters_title">Filtrer &amp; trier</string>
     <string name="filters_sortBy">Trier par</string>
     <string name="filters_price">Prix</string>
@@ -125,7 +121,6 @@
     <string name="restaurant_clubPerk">Avantage Club · Livraison gratuite dès %1$s</string>
     <string name="restaurant_menu">Menu</string>
     <string name="restaurant_madeToOrder">%1$s plats · préparés à la commande</string>
-    <string name="discovery_deliveryPerk">Avantage membre dès 1 000 Br</string>
     <string name="dish_makeItYours">Personnalisez</string>
     <string name="dish_chooseAny">Optionnel · au choix</string>
     <string name="dish_kitchenNote">Note pour la cuisine</string>
@@ -251,8 +246,6 @@
     <string name="stage_deliveredTitle">Livrée</string>
     <string name="stage_deliveredDetail">Déposée à votre porte</string>
     <string name="completed_title">Savourez chaque bouchée.</string>
-    <string name="completed_subtitle">Livrée chaude à votre porte. Comment était-ce ?</string>
-    <string name="completed_continueReview">Continuer l’avis</string>
     <string name="completed_done">Terminé</string>
     <string name="review_title">Avis</string>
     <string name="review_howWasIt">Comment était-ce ?</string>
@@ -306,7 +299,6 @@
     <string name="addresses_useCurrent">Utiliser la position actuelle</string>
     <string name="addresses_suggestions">Suggestions</string>
     <string name="addresses_results">Résultats</string>
-    <string name="addresses_dragMap">Faites glisser la carte pour ajuster</string>
     <string name="addresses_deliveryPin">Point de livraison</string>
     <string name="addresses_confirmLocation">Confirmer la position</string>
     <string name="addresses_details">Détails</string>
@@ -403,7 +395,6 @@
     <string name="toast_pressBackExit">Appuyez encore pour quitter</string>
     <string name="toast_testNoticeSent">Notification test envoyée</string>
     <string name="toast_enableNotices">Activez les notifications dans les réglages</string>
-    <string name="toast_noticesUnsupported">Notifications non prises en charge ici</string>
     <string name="toast_welcomeBack">Bon retour, %1$s</string>
     <string name="toast_reordered">%1$s articles ajoutés au panier</string>
     <string name="dialog_newBagTitle">Nouveau panier ?</string>
@@ -438,7 +429,7 @@
     <string name="auth_pwPlaceholder">Au moins 8 caractères</string>
     <string name="auth_confirmPlaceholder">Ressaisissez le mot de passe</string>
     <string name="auth_emailPlaceholder">vous@exemple.com</string>
-    <string name="auth_namePlaceholder">Natnael Tezazu</string>
+    <string name="auth_namePlaceholder">Your name</string>
     <string name="auth_orDivider">ou</string>
     <string name="auth_otpHint">Vérification démo rapide — saisissez 4 chiffres.</string>
     <string name="auth_pwUpdated">Mot de passe mis à jour — reconnectez-vous</string>
@@ -457,12 +448,9 @@
     <string name="tracking_protoHint">Simulation de livraison en direct — les étapes avancent automatiquement.</string>
     <string name="tracking_msgCourierLabel">Envoyer un message au livreur</string>
     <string name="tracking_callCourierLabel">Contacter le livreur</string>
-    <string name="tracking_expandDetails">Afficher les détails</string>
-    <string name="tracking_collapseDetails">Masquer les détails</string>
     <string name="order_title">Commande %1$s</string>
     <string name="order_item">%1$s article</string>
     <string name="order_items">%1$s articles</string>
-    <string name="order_totalPaid">Total payé</string>
     <string name="review_word1">Décevant</string>
     <string name="review_word2">Peut mieux faire</string>
     <string name="review_word3">Plutôt bon</string>
@@ -496,7 +484,6 @@
     <string name="addresses_streetErr">Entrez une adresse.</string>
     <string name="addresses_aptPlaceholder">Appt 4B</string>
     <string name="addresses_notesPlaceholder">Code porte, repères, où déposer…</string>
-    <string name="addresses_change">Modifier</string>
     <string name="instructions_p1">Laisser devant la porte</string>
     <string name="instructions_p2">Remettre en main propre</string>
     <string name="instructions_p3">Sonner</string>
@@ -512,11 +499,9 @@
     <string name="chat_reply5">Votre livreur approche — la carte dans Commandes se met à jour en direct.</string>
     <string name="chat_reply6">Compris. Puis-je faire autre chose pour vous ?</string>
     <string name="chat_deliveredBody">Votre commande %1$s a été livrée.</string>
-    <string name="editProfile_title">Modifier le profil</string>
     <string name="editProfile_changePhoto">Changer la photo</string>
     <string name="editProfile_removePhoto">Supprimer la photo</string>
     <string name="editProfile_phone">Téléphone</string>
-    <string name="editProfile_saveChanges">Enregistrer</string>
     <string name="help_resultsCount">%1$s résultats</string>
     <string name="faq_q1">Où est ma commande ?</string>
     <string name="faq_a1">Ouvrez Commandes et touchez votre commande active pour voir le statut en direct, le livreur et l’heure estimée.</string>

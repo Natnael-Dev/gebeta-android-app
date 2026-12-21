@@ -201,11 +201,6 @@ public final class Validation {
                 cleanedNumber.substring(Math.max(0, cleanedNumber.length() - 4)));
     }
 
-    /** Overload using the English defaults and the current time. */
-    public static CardResult validateCard(CardInput input) {
-        return validateCard(input, new Date(), null);
-    }
-
     /** Name at least 2 characters, a plausible email, and at least 10 digits in the phone. */
     public static ProfileResult validateProfile(String name, String email, String phone, Translator t) {
         Map<String, String> errors = new HashMap<>();

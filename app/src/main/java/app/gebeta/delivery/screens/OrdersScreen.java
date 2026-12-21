@@ -71,7 +71,7 @@ public final class OrdersScreen extends BaseScreen {
             ((TextView) root.findViewById(R.id.orders_idle_text)).setText(t("orders_idleText"));
             TextView action = root.findViewById(R.id.orders_idle_action);
             action.setText(t("nav_explore"));
-            action.setOnClickListener(v -> s.openExplore(null, false));
+            action.setOnClickListener(v -> OrderingGroupSupport.openExplore(s, nav()));
         } else {
             idle.setVisibility(View.GONE);
             activeSlot.addView(TrackingGroupSupport.sectionHead(c, t("orders_inProgress"), null, null));

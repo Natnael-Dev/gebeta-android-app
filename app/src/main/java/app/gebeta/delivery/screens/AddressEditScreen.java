@@ -213,7 +213,7 @@ public final class AddressEditScreen extends BaseScreen implements AppStore.List
         }
         final MainActivity host = (MainActivity) requireActivity();
         final String id = d.address.id;
-        String label = AccountGroupSupport.addressLabel(requireContext(), d.address.label);
+        String label = BaseScreen.addressLabel(requireContext(), d.address.label);
         String line1 = d.address.line1 == null ? "" : d.address.line1;
         store().confirm(new DialogSpec(
                 "addresses.deleteConfirmTitle",

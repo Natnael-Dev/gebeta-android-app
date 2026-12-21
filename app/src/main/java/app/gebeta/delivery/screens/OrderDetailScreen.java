@@ -80,12 +80,12 @@ public final class OrderDetailScreen extends BaseScreen {
         TrackingGroupSupport.bindTopbar(root, t("order_title", o.id), () -> nav().back());
 
         Restaurant r = Catalog.findRestaurant(o.restaurantId);
-        int count = TrackingGroupSupport.itemCount(o.items);
+        int count = BaseScreen.itemCount(o.items);
 
         ImageView image = root.findViewById(R.id.od_image);
         TrackingGroupSupport.setImage(image, TrackingGroupSupport.restaurantImage(r));
         image.setBackground(TrackingGroupSupport.rect(TrackingGroupSupport.IMAGE_PLACEHOLDER,
-                TrackingGroupSupport.dp(c, 20), 0, 0));
+                BaseScreen.dp(c, 20), 0, 0));
         TrackingGroupSupport.clipToBackground(image);
 
         TextView status = root.findViewById(R.id.od_status);
@@ -155,7 +155,7 @@ public final class OrderDetailScreen extends BaseScreen {
             fill = TrackingGroupSupport.withAlpha(TrackingGroupSupport.COBALT, 0.1f);
             ink = TrackingGroupSupport.COBALT;
         }
-        status.setBackground(TrackingGroupSupport.rect(fill, TrackingGroupSupport.dp(c, 999), 0, 0));
+        status.setBackground(TrackingGroupSupport.rect(fill, BaseScreen.dp(c, 999), 0, 0));
         status.setTextColor(ink);
     }
 
@@ -167,20 +167,20 @@ public final class OrderDetailScreen extends BaseScreen {
         for (int i = 0; i < o.items.size(); i++) {
             CartItem item = o.items.get(i);
             if (i > 0) target.addView(TrackingGroupSupport.hairline(c), TrackingGroupSupport.lp(
-                    LinearLayout.LayoutParams.MATCH_PARENT, TrackingGroupSupport.dp(c, 1)));
+                    LinearLayout.LayoutParams.MATCH_PARENT, BaseScreen.dp(c, 1)));
 
             LinearLayout row = TrackingGroupSupport.box(c, LinearLayout.HORIZONTAL);
             row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, TrackingGroupSupport.dp(c, 11), 0, TrackingGroupSupport.dp(c, 11));
+            row.setPadding(0, BaseScreen.dp(c, 11), 0, BaseScreen.dp(c, 11));
 
-            ImageView thumb = TrackingGroupSupport.roundedImage(c, TrackingGroupSupport.dp(c, 38), 10, false);
+            ImageView thumb = TrackingGroupSupport.roundedImage(c, BaseScreen.dp(c, 38), 10, false);
             TrackingGroupSupport.setImage(thumb, TrackingGroupSupport.itemImage(item));
             row.addView(thumb);
 
             LinearLayout texts = TrackingGroupSupport.box(c, LinearLayout.VERTICAL);
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0,
                     LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-            tp.setMarginStart(TrackingGroupSupport.dp(c, 10));
+            tp.setMarginStart(BaseScreen.dp(c, 10));
             texts.setLayoutParams(tp);
 
             String qty = item.getQty() + "× ";
@@ -196,7 +196,7 @@ public final class OrderDetailScreen extends BaseScreen {
             }
             row.addView(texts);
 
-            row.addView(TrackingGroupSupport.text(c, TrackingGroupSupport.money(item.getUnit() * item.getQty()),
+            row.addView(TrackingGroupSupport.text(c, BaseScreen.money(item.getUnit() * item.getQty()),
                     14, TrackingGroupSupport.INK, app.gebeta.delivery.R.font.space_grotesk_bold));
             target.addView(row);
         }
@@ -209,28 +209,28 @@ public final class OrderDetailScreen extends BaseScreen {
         CartTotals b = Cart.calculateTotals(o.items, r, option, o.discount != null ? "BITE20" : "");
         double discount = o.discount != null ? o.discount : b.discount;
 
-        addCostRow(target, t("costs_subtotal"), TrackingGroupSupport.money(b.subtotal), false, false);
+        addCostRow(target, t("costs_subtotal"), BaseScreen.money(b.subtotal), false, false);
         String deliveryLabel = t("costs_delivery") + (option == 1 ? " · " + t("costs_priority") : "");
         addCostRow(target, deliveryLabel,
-                b.deliveryFee > 0 ? TrackingGroupSupport.money(b.deliveryFee) : t("common_free"), false, false);
-        addCostRow(target, t("costs_serviceFee"), TrackingGroupSupport.money(b.serviceFee), false, false);
-        addCostRow(target, t("costs_vat"), TrackingGroupSupport.money(b.tax), false, false);
+                b.deliveryFee > 0 ? BaseScreen.money(b.deliveryFee) : t("common_free"), false, false);
+        addCostRow(target, t("costs_serviceFee"), BaseScreen.money(b.serviceFee), false, false);
+        addCostRow(target, t("costs_vat"), BaseScreen.money(b.tax), false, false);
         if (discount > 0) {
-            addCostRow(target, t("costs_promo"), "−" + TrackingGroupSupport.money(discount), true, false);
+            addCostRow(target, t("costs_promo"), "−" + BaseScreen.money(discount), true, false);
         }
-        addCostRow(target, t("costs_total"), TrackingGroupSupport.money(o.total), false, true);
+        addCostRow(target, t("costs_total"), BaseScreen.money(o.total), false, true);
     }
 
     private void addCostRow(LinearLayout target, String label, String value, boolean discount, boolean total) {
         Context c = target.getContext();
         if (target.getChildCount() > 0) {
             target.addView(TrackingGroupSupport.hairline(c), TrackingGroupSupport.lp(
-                    LinearLayout.LayoutParams.MATCH_PARENT, TrackingGroupSupport.dp(c, 1)));
+                    LinearLayout.LayoutParams.MATCH_PARENT, BaseScreen.dp(c, 1)));
         }
         LinearLayout row = TrackingGroupSupport.box(c, LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         // React .costs p: 5px padding (rows are about 30px tall).
-        row.setPadding(0, TrackingGroupSupport.dp(c, 6), 0, TrackingGroupSupport.dp(c, 6));
+        row.setPadding(0, BaseScreen.dp(c, 6), 0, BaseScreen.dp(c, 6));
         int color = discount ? TrackingGroupSupport.TOMATO_INK : TrackingGroupSupport.INK;
         TextView l = TrackingGroupSupport.text(c, label, total ? 16 : 14, color,
                 app.gebeta.delivery.R.font.space_grotesk_semibold);

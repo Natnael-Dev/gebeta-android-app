@@ -2,6 +2,8 @@ package app.gebeta.delivery.screens;
 
 import android.content.Context;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -33,6 +35,7 @@ public final class EditProfileSheet extends BottomSheetDialogFragment {
     public static final String TAG = "edit-profile";
 
     private ActivityResultLauncher<String> photoPicker;
+    private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private String avatar = "";
 
     /** Shows the sheet once. Safe to call from a screen. */
@@ -49,11 +52,17 @@ public final class EditProfileSheet extends BottomSheetDialogFragment {
             if (uri == null || !isAdded()) {
                 return;
             }
-            String dataUrl = AccountGroupSupport.imageToDataUrl(requireContext(), uri);
-            if (dataUrl != null) {
-                avatar = dataUrl;
-                refreshAvatar();
-            }
+            // Decoding the photo takes time: do it off the main thread, then update the UI.
+            Context appContext = requireContext().getApplicationContext();
+            new Thread(() -> {
+                String dataUrl = AccountGroupSupport.imageToDataUrl(appContext, uri);
+                mainHandler.post(() -> {
+                    if (dataUrl != null && isAdded()) {
+                        avatar = dataUrl;
+                        refreshAvatar();
+                    }
+                });
+            }).start();
         });
     }
 

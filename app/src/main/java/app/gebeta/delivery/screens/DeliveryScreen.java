@@ -29,12 +29,10 @@ import static app.gebeta.delivery.screens.OrderingGroupSupport.bindSteps;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.bindTopbar;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.chip;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.color;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.dp;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.finishCheckoutEdit;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.lp;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.lpMargin;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.minutesWindow;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.money;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.row;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.shape;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.text;
@@ -100,7 +98,7 @@ public class DeliveryScreen extends BaseScreen implements AppStore.Listener {
         String[][] opts = {
                 {T.get(c, "checkout.standard"), standardWindow, T.get(c, "checkout.included")},
                 {T.get(c, "checkout.priority"), T.get(c, "checkout.priorityDesc"),
-                        "+" + money(Pricing.PRIORITY_FEE)},
+                        "+" + BaseScreen.money(Pricing.PRIORITY_FEE)},
                 {T.get(c, "checkout.schedule"), T.get(c, "checkout.scheduleDesc"), T.get(c, "common.free")}
         };
         int option = s.getDeliveryOption();
@@ -155,7 +153,7 @@ public class DeliveryScreen extends BaseScreen implements AppStore.Listener {
         LinearLayout card = new LinearLayout(c);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        int pad = dp(c, 16);
+        int pad = BaseScreen.dp(c, 16);
         card.setPadding(pad, pad, pad, pad);
         card.setBackground(shape(c, color(c, R.color.gebeta_paper), 22, color(c, R.color.gebeta_ink),
                 on ? 1.5f : 0));
@@ -167,21 +165,21 @@ public class DeliveryScreen extends BaseScreen implements AppStore.Listener {
 
         FrameLayout icon = new FrameLayout(c);
         icon.setBackground(shape(c, on ? color(c, R.color.gebeta_tomato) : 0x0F15140F, 14, 0, 0));
-        icon.setLayoutParams(lp(dp(c, 42), dp(c, 42)));
+        icon.setLayoutParams(lp(BaseScreen.dp(c, 42), BaseScreen.dp(c, 42)));
         // React icons: clock, sparkle, bell (vector drawables, tinted paper when selected).
         int iconRes = index == 0 ? R.drawable.ic_clock : index == 1 ? R.drawable.ic_sparkle : R.drawable.ic_bell;
         ImageView g = new ImageView(c);
         g.setImageResource(iconRes);
         g.setColorFilter(color(c, on ? R.color.gebeta_paper : R.color.gebeta_ink));
         g.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        icon.addView(g, new FrameLayout.LayoutParams(dp(c, 20), dp(c, 20), Gravity.CENTER));
+        icon.addView(g, new FrameLayout.LayoutParams(BaseScreen.dp(c, 20), BaseScreen.dp(c, 20), Gravity.CENTER));
         card.addView(icon);
 
         LinearLayout copy = new LinearLayout(c);
         copy.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams cl = lp(0, ViewGroup.LayoutParams.WRAP_CONTENT);
         cl.weight = 1;
-        cl.setMargins(dp(c, 14), 0, dp(c, 8), 0);
+        cl.setMargins(BaseScreen.dp(c, 14), 0, BaseScreen.dp(c, 8), 0);
         copy.setLayoutParams(cl);
         copy.addView(text(c, parts[0], 15.5f, R.color.gebeta_ink, R.font.space_grotesk_semibold));
         copy.addView(text(c, parts[1], 12.5f, R.color.gebeta_muted, R.font.space_grotesk_regular));

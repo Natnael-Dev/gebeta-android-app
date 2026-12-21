@@ -3,7 +3,6 @@
     <string name="app_name">ገበታ</string>
     <string name="app_tagline">ጥዑም መግቢ · ብቅልጡፍ ናብ ኣፍደገኹም</string>
     <string name="app_cityEst">ኣዲስ ኣበባ · ካብ 2024 ጀሚሩ</string>
-    <string name="app_versionWeb">ገበታ ንዌብ · 2.0</string>
     <string name="app_versionAndroid">ገበታ ንኣንድሮይድ · 2.0</string>
     <string name="nav_home">መበገሲ</string>
     <string name="nav_explore">ድለ</string>
@@ -28,7 +27,6 @@
     <string name="common_freeDelivery">ነጻ መብጽሒ</string>
     <string name="common_min">ደቂቅ</string>
     <string name="common_required">ግዴታ</string>
-    <string name="common_optional">ኣማራጺ</string>
     <string name="common_default">ዋና</string>
     <string name="welcome_kicker">መብጽሒ፣ ግና ብጥዑም መገዲ</string>
     <string name="welcome_titleLine1">ክትጽበዮ ዝግባእ</string>
@@ -61,7 +59,6 @@
     <string name="auth_newPassword">ሓድሽ መሕለፊ ቃል</string>
     <string name="auth_confirmPassword">መሕለፊ ቃል ኣረጋግጽ</string>
     <string name="auth_continueGoogle">ብGoogle ቀጽል</string>
-    <string name="auth_continueApple">ብApple ቀጽል</string>
     <string name="auth_alreadyMember">ኣቐዲምኩም ኣባል ዲኹም?</string>
     <string name="auth_newToGebeta">ንገበታ ሓድሽ ዲኹም?</string>
     <string name="auth_digitLabel">ኣሃዝ %1$s</string>
@@ -101,7 +98,6 @@
     <string name="explore_emptyTitle">ዝሰማማዕ የለን</string>
     <string name="explore_emptyText">ካልእ ዓይነት መግቢ ፈትኑ ወይ መጻረዪታት ኣፍኩሱ።</string>
     <string name="explore_resetFilters">መጻረዪታት ዳግም ጀምር</string>
-    <string name="explore_searchAction">መግብታትን ክሽነታትን ርአ</string>
     <string name="filters_title">ኣጻርን ሰርዕን</string>
     <string name="filters_sortBy">ሰርዕ ብ</string>
     <string name="filters_price">ዋጋ</string>
@@ -125,7 +121,6 @@
     <string name="restaurant_clubPerk">ጥቕሚ ክለብ · ልዕሊ %1$s ነጻ መብጽሒ</string>
     <string name="restaurant_menu">ዝርዝር መግቢ</string>
     <string name="restaurant_madeToOrder">%1$s መግብታት · ብትእዛዝ ዝስራሕ</string>
-    <string name="discovery_deliveryPerk">ጥቕሚ ኣባላት ኣብ ትእዛዝ ልዕሊ Br 1,000</string>
     <string name="dish_makeItYours">ከም ምርጫኹም ግበርዎ</string>
     <string name="dish_chooseAny">ኣማራጺ · ዝደለኹሞ ምረጹ</string>
     <string name="dish_kitchenNote">መዘኻኸሪ ንክሽነ</string>
@@ -251,8 +246,6 @@
     <string name="stage_deliveredTitle">በጺሑ</string>
     <string name="stage_deliveredDetail">ኣብ ኣፍደገኹም ተቐሚጡ</string>
     <string name="completed_title">ብነፍሲ ወከፍ ጉርሻ ተሓጎሱ።</string>
-    <string name="completed_subtitle">ውዑይ እንከሎ ኣብ ኣፍደገኹም በጺሑ። ከመይ ነይሩ?</string>
-    <string name="completed_continueReview">ገምጋም ቀጽል</string>
     <string name="completed_done">ተወዲኡ</string>
     <string name="review_title">ገምጋም</string>
     <string name="review_howWasIt">ከመይ ነይሩ?</string>
@@ -306,7 +299,6 @@
     <string name="addresses_useCurrent">ናይ ሕጂ ቦታ ተጠቐም</string>
     <string name="addresses_suggestions">ሓሳባት</string>
     <string name="addresses_results">ውጽኢታት</string>
-    <string name="addresses_dragMap">ንምስትኽኻል ካርታ ስሓቡ</string>
     <string name="addresses_deliveryPin">ቦታ መብጽሒ</string>
     <string name="addresses_confirmLocation">ቦታ ኣረጋግጽ</string>
     <string name="addresses_details">ዝርዝራት</string>
@@ -403,7 +395,6 @@
     <string name="toast_pressBackExit">ንምውጻእ ዳግም ተመለስ ንኽኡ</string>
     <string name="toast_testNoticeSent">ናይ ፈተነ መፍለጢ ተላኢኹ</string>
     <string name="toast_enableNotices">ኣብ ምቅናዕ መሳርሒ መፍለጢታት ወልዑ</string>
-    <string name="toast_noticesUnsupported">መፍለጢታት ኣብዚ ኣይድገፉን</string>
     <string name="toast_welcomeBack">እንቋዕ ብደሓን መጻእኩም፣ %1$s</string>
     <string name="toast_reordered">%1$s ኣቑሑ ናብ ቦርሳ ተወሲኾም</string>
     <string name="dialog_newBagTitle">ሓድሽ ቦርሳ ክትጅምሩ?</string>
@@ -438,7 +429,7 @@
     <string name="auth_pwPlaceholder">ብውሕዱ 8 ፊደላት</string>
     <string name="auth_confirmPlaceholder">መሕለፊ ቃል ዳግም የእትዉ</string>
     <string name="auth_emailPlaceholder">you@example.com</string>
-    <string name="auth_namePlaceholder">ናትናኤል ተዛዙ</string>
+    <string name="auth_namePlaceholder">Your name</string>
     <string name="auth_orDivider">ወይ</string>
     <string name="auth_otpHint">ቅልጡፍ መረጋገጺ — ዝኾኑ 4 ኣሃዛት የእትዉ።</string>
     <string name="auth_pwUpdated">መሕለፊ ቃል ተሐዲሱ — ዳግም እተዉ</string>
@@ -457,12 +448,9 @@
     <string name="tracking_protoHint">ቀጥታ መርኣዪ መብጽሒ — ደረጃታት ብባዕሎም ይቕጽሉ።</string>
     <string name="tracking_msgCourierLabel">ንመብጽሓይ መልእኽቲ ስደድ</string>
     <string name="tracking_callCourierLabel">መብጽሓይ ርኸብ</string>
-    <string name="tracking_expandDetails">ዝርዝር ኣርኢ</string>
-    <string name="tracking_collapseDetails">ዝርዝር ሕባእ</string>
     <string name="order_title">ትእዛዝ %1$s</string>
     <string name="order_item">%1$s ኣቕሓ</string>
     <string name="order_items">%1$s ኣቑሑ</string>
-    <string name="order_totalPaid">ጠቕላላ ዝተኸፈለ</string>
     <string name="review_word1">ጽቡቕ ኣይነበረን</string>
     <string name="review_word2">ክመሓየሽ ይኽእል</string>
     <string name="review_word3">ጽቡቕ እዩ</string>
@@ -496,7 +484,6 @@
     <string name="addresses_streetErr">ኣድራሻ መንገዲ የእትዉ።</string>
     <string name="addresses_aptPlaceholder">ኣፓርታማ 4B</string>
     <string name="addresses_notesPlaceholder">ኮድ ኣፍደገ፣ ምልክታት፣ ኣበይ ከም ዝቕመጥ…</string>
-    <string name="addresses_change">ቀይር</string>
     <string name="instructions_p1">ኣብ ኣፍደገ ግደፎ</string>
     <string name="instructions_p2">ኣብ ኢደይ ሃበኒ</string>
     <string name="instructions_p3">ደወል ጽቐጥ</string>
@@ -512,11 +499,9 @@
     <string name="chat_reply5">መብጽሓይኩም ቀሪቡ ኣሎ — ኣብ ትእዛዛት ዘሎ ካርታ ብቀጥታ ይሕደስ።</string>
     <string name="chat_reply6">ተረዲአ። ካልእ ክሕግዘኩም ዝኽእል ኣሎ?</string>
     <string name="chat_deliveredBody">ናይ %1$s ትእዛዝኩም በጺሑ ኣሎ።</string>
-    <string name="editProfile_title">መግለጺ ኣስተኻኽል</string>
     <string name="editProfile_changePhoto">ስእሊ ቀይር</string>
     <string name="editProfile_removePhoto">ስእሊ ኣልግስ</string>
     <string name="editProfile_phone">ተሌፎን</string>
-    <string name="editProfile_saveChanges">ለውጥታት ዓቅብ</string>
     <string name="help_resultsCount">%1$s ውጽኢታት</string>
     <string name="faq_q1">ትእዛዘይ ኣበይ ኣሎ?</string>
     <string name="faq_a1">ትእዛዛት ክፈቱ እሞ ንጡፍ ትእዛዝኩም ንኽኡ። ቀጥታ ኩነታት፣ መብጽሓይኩምን ግዜ መብጽሕን ክትርእዩ ኢኹም።</string>

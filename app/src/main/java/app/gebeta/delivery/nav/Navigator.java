@@ -19,6 +19,8 @@ import app.gebeta.delivery.R;
 public final class Navigator {
 
     public static final int HISTORY_LIMIT = 25; // React: history.slice(-24) plus the current item
+    private static final String KEY_IDS = "navigator.ids";
+    private static final String KEY_ARGS = "navigator.args";
 
     public static final class Entry {
         public final String id;
@@ -40,10 +42,6 @@ public final class Navigator {
 
     public String currentId() {
         return current == null ? null : current.id;
-    }
-
-    public Bundle currentArgs() {
-        return current == null ? null : current.args;
     }
 
     public boolean hasHistory() {
@@ -93,6 +91,42 @@ public final class Navigator {
         Entry previous = history.remove(history.size() - 1);
         show(previous);
         return true;
+    }
+
+    /**
+     * Writes the back stack and the current screen into the activity's saved state, so a
+     * configuration change (rotation) keeps the navigation. Fragments are restored by the
+     * FragmentManager itself; this only restores which screen is current and what is behind it.
+     */
+    public void saveState(Bundle out) {
+        ArrayList<String> ids = new ArrayList<>();
+        ArrayList<Bundle> args = new ArrayList<>();
+        for (Entry entry : history) {
+            ids.add(entry.id);
+            args.add(entry.args);
+        }
+        if (current != null) {
+            ids.add(current.id);
+            args.add(current.args);
+        }
+        out.putStringArrayList(KEY_IDS, ids);
+        out.putParcelableArrayList(KEY_ARGS, args);
+    }
+
+    /** Restores the stack written by saveState(). Does not recreate the fragment. */
+    public void restoreState(Bundle saved) {
+        ArrayList<String> ids = saved.getStringArrayList(KEY_IDS);
+        ArrayList<Bundle> args = saved.getParcelableArrayList(KEY_ARGS);
+        if (ids == null || args == null || ids.isEmpty() || args.size() != ids.size()) {
+            return;
+        }
+        history.clear();
+        int last = ids.size() - 1;
+        for (int i = 0; i < last; i++) {
+            history.add(new Entry(ids.get(i), args.get(i)));
+        }
+        current = new Entry(ids.get(last), args.get(last));
+        host.onScreenChanged(current.id);
     }
 
     private void show(Entry entry) {

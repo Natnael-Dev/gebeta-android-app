@@ -22,7 +22,6 @@ import app.gebeta.delivery.ui.BaseScreen;
 
 import static app.gebeta.delivery.screens.OrderingGroupSupport.addButton;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.addRow;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.addressLabel;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.back;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.bindSteps;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.bindTopbar;
@@ -93,7 +92,7 @@ public class AddressesScreen extends BaseScreen implements AppStore.Listener {
         for (Address x : addresses) {
             String detail = x.line1 + (x.apt != null && !x.apt.isEmpty() ? ", " + x.apt : "");
             boolean on = x.id.equals(selected);
-            addRow(c, list, selectRow(c, on, null, addressLabel(c, x.label), detail,
+            addRow(c, list, selectRow(c, on, null, BaseScreen.addressLabel(c, x.label), detail,
                     v -> s.setAddressId(x.id)));
         }
 

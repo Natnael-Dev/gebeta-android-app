@@ -3,7 +3,6 @@
     <string name="app_name">ገበታ</string>
     <string name="app_tagline">ጥሩ ምግብ · በፍጥነት ወደ በርዎ</string>
     <string name="app_cityEst">አዲስ አበባ · ከ2024 ጀምሮ</string>
-    <string name="app_versionWeb">ገበታ ለድር · 2.0</string>
     <string name="app_versionAndroid">ገበታ ለአንድሮይድ · 2.0</string>
     <string name="nav_home">መነሻ</string>
     <string name="nav_explore">ፈልግ</string>
@@ -28,7 +27,6 @@
     <string name="common_freeDelivery">ነጻ መላኪያ</string>
     <string name="common_min">ደቂቃ</string>
     <string name="common_required">የግድ</string>
-    <string name="common_optional">አማራጭ</string>
     <string name="common_default">ዋና</string>
     <string name="welcome_kicker">መላኪያ፣ ግን በሚጣፍጥ ሁኔታ</string>
     <string name="welcome_titleLine1">ሊጠበቅ የሚገባው</string>
@@ -61,7 +59,6 @@
     <string name="auth_newPassword">አዲስ የይለፍ ቃል</string>
     <string name="auth_confirmPassword">የይለፍ ቃል ያረጋግጡ</string>
     <string name="auth_continueGoogle">በGoogle ይቀጥሉ</string>
-    <string name="auth_continueApple">በApple ይቀጥሉ</string>
     <string name="auth_alreadyMember">አስቀድመው አባል ነዎት?</string>
     <string name="auth_newToGebeta">ለገበታ አዲስ ነዎት?</string>
     <string name="auth_digitLabel">አሃዝ %1$s</string>
@@ -101,7 +98,6 @@
     <string name="explore_emptyTitle">ምንም የሚዛመድ አልተገኘም</string>
     <string name="explore_emptyText">ሌላ ምግብ ይሞክሩ ወይም ማጣሪያዎቹን ይቀንሱ።</string>
     <string name="explore_resetFilters">ማጣሪያዎችን ዳግም አስጀምር</string>
-    <string name="explore_searchAction">ምግቦችን እና ወጥ ቤቶችን ያስሱ</string>
     <string name="filters_title">አጣራ እና ደርድር</string>
     <string name="filters_sortBy">ደርድር በ</string>
     <string name="filters_price">ዋጋ</string>
@@ -125,7 +121,6 @@
     <string name="restaurant_clubPerk">የክለብ ጥቅም · ከ%1$s በላይ በነጻ መላኪያ</string>
     <string name="restaurant_menu">ዝርዝር ምግብ</string>
     <string name="restaurant_madeToOrder">%1$s ምግቦች · ሲታዘዙ የሚዘጋጁ</string>
-    <string name="discovery_deliveryPerk">ከBr 1,000 በላይ የአባላት ጥቅም</string>
     <string name="dish_makeItYours">እንደ ምርጫዎ ያድርጉት</string>
     <string name="dish_chooseAny">አማራጭ · የፈለጉትን ይምረጡ</string>
     <string name="dish_kitchenNote">ለወጥ ቤቱ ማስታወሻ</string>
@@ -251,8 +246,6 @@
     <string name="stage_deliveredTitle">ደርሷል</string>
     <string name="stage_deliveredDetail">በርዎ ላይ ተቀምጧል</string>
     <string name="completed_title">በእያንዳንዱ ጉርሻ ይደሰቱ።</string>
-    <string name="completed_subtitle">በርዎ ላይ ትኩስ ደርሷል። እንዴት ነበር?</string>
-    <string name="completed_continueReview">ግምገማ ቀጥል</string>
     <string name="completed_done">ተጠናቀቀ</string>
     <string name="review_title">ግምገማ</string>
     <string name="review_howWasIt">እንዴት ነበር?</string>
@@ -306,7 +299,6 @@
     <string name="addresses_useCurrent">የአሁኑን ቦታ ይጠቀሙ</string>
     <string name="addresses_suggestions">ጥቆማዎች</string>
     <string name="addresses_results">ውጤቶች</string>
-    <string name="addresses_dragMap">ለማስተካከል ካርታውን ይጎትቱ</string>
     <string name="addresses_deliveryPin">የመላኪያ ቦታ</string>
     <string name="addresses_confirmLocation">ቦታውን አረጋግጥ</string>
     <string name="addresses_details">ዝርዝሮች</string>
@@ -403,7 +395,6 @@
     <string name="toast_pressBackExit">ለመውጣት እንደገና ይመለሱ</string>
     <string name="toast_testNoticeSent">የሙከራ ማሳወቂያ ተልኳል</string>
     <string name="toast_enableNotices">በመሳሪያ ቅንብሮች ውስጥ ማሳወቂያዎችን ያብሩ</string>
-    <string name="toast_noticesUnsupported">ማሳወቂያዎች እዚህ አይደገፉም</string>
     <string name="toast_welcomeBack">እንኳን ደህና መጡ፣ %1$s</string>
     <string name="toast_reordered">%1$s እቃዎች ወደ ቦርሳ ታክለዋል</string>
     <string name="dialog_newBagTitle">አዲስ ቦርሳ ይጀምሩ?</string>
@@ -438,7 +429,7 @@
     <string name="auth_pwPlaceholder">ቢያንስ 8 ቁምፊዎች</string>
     <string name="auth_confirmPlaceholder">የይለፍ ቃልን እንደገና ያስገቡ</string>
     <string name="auth_emailPlaceholder">you@example.com</string>
-    <string name="auth_namePlaceholder">ናትናኤል ተዛዙ</string>
+    <string name="auth_namePlaceholder">Your name</string>
     <string name="auth_orDivider">ወይም</string>
     <string name="auth_otpHint">ፈጣን ማረጋገጫ — ማንኛውንም 4 አሃዞች ያስገቡ።</string>
     <string name="auth_pwUpdated">የይለፍ ቃል ተዘምኗል — እንደገና ይግቡ</string>
@@ -457,12 +448,9 @@
     <string name="tracking_protoHint">የቀጥታ መላኪያ ማሳያ — ደረጃዎች በራስ-ሰር ይራመዳሉ።</string>
     <string name="tracking_msgCourierLabel">ለአድራሹ መልዕክት ላክ</string>
     <string name="tracking_callCourierLabel">አድራሹን አግኝ</string>
-    <string name="tracking_expandDetails">ዝርዝሮችን አሳይ</string>
-    <string name="tracking_collapseDetails">ዝርዝሮችን ደብቅ</string>
     <string name="order_title">ትዕዛዝ %1$s</string>
     <string name="order_item">%1$s እቃ</string>
     <string name="order_items">%1$s እቃዎች</string>
-    <string name="order_totalPaid">ጠቅላላ የተከፈለ</string>
     <string name="review_word1">ጥሩ አልነበረም</string>
     <string name="review_word2">ሊሻሻል ይችላል</string>
     <string name="review_word3">ቆንጆ ነው</string>
@@ -496,7 +484,6 @@
     <string name="addresses_streetErr">የመንገድ አድራሻ ያስገቡ።</string>
     <string name="addresses_aptPlaceholder">አፓርታማ 4B</string>
     <string name="addresses_notesPlaceholder">የበር ኮድ፣ ምልክቶች፣ የት እንደሚቀመጥ…</string>
-    <string name="addresses_change">ቀይር</string>
     <string name="instructions_p1">በሩ ላይ ተውት</string>
     <string name="instructions_p2">በእጄ ስጡኝ</string>
     <string name="instructions_p3">ደወሉን ይጫኑ</string>
@@ -512,11 +499,9 @@
     <string name="chat_reply5">አድራሹ ቅርብ ነው — በትዕዛዞች ውስጥ ያለው ካርታ በቀጥታ ይዘምናል።</string>
     <string name="chat_reply6">ተረድቻለሁ። ሌላ ልረዳዎ የምችለው ነገር አለ?</string>
     <string name="chat_deliveredBody">የ%1$s ትዕዛዝዎ ደርሷል።</string>
-    <string name="editProfile_title">መገለጫ አስተካክል</string>
     <string name="editProfile_changePhoto">ፎቶ ቀይር</string>
     <string name="editProfile_removePhoto">ፎቶ አስወግድ</string>
     <string name="editProfile_phone">ስልክ</string>
-    <string name="editProfile_saveChanges">ለውጦችን አስቀምጥ</string>
     <string name="help_resultsCount">%1$s ውጤቶች</string>
     <string name="faq_q1">ትዕዛዜ የት ነው ያለው?</string>
     <string name="faq_a1">ትዕዛዞችን ይክፈቱ እና ንቁ ትዕዛዝዎን ይንኩ። የቀጥታ ሁኔታን፣ አድራሹን እና የመድረሻ ሰዓቱን ያያሉ።</string>

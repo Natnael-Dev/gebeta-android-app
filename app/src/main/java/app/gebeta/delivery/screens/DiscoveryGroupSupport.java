@@ -38,6 +38,7 @@ import app.gebeta.delivery.nav.Navigator;
 import app.gebeta.delivery.state.AppStore;
 import app.gebeta.delivery.state.DialogSpec;
 import app.gebeta.delivery.state.Screen;
+import app.gebeta.delivery.ui.BaseScreen;
 
 /**
  * Helpers and shared widget builders for the DiscoveryGroup screens (Explore, Restaurant, Food,
@@ -56,17 +57,12 @@ public final class DiscoveryGroupSupport {
 
     // Glyphs stand in for the React icon registry. See the report for the substitution list.
     public static final String GLYPH_SEARCH = "⌕";
-    public static final String GLYPH_CLOSE = "✕";
-    public static final String GLYPH_BACK = "‹";
     public static final String GLYPH_STAR = "★";
     public static final String GLYPH_CLOCK = "◷";
-    public static final String GLYPH_GIFT = "✦";
     public static final String GLYPH_FILTER = "≡";
-    public static final String GLYPH_BAG = "◫";
     public static final String GLYPH_HEART_ON = "♥";
     public static final String GLYPH_HEART_OFF = "♡";
     public static final String GLYPH_PLUS = "+";
-    public static final String GLYPH_MINUS = "−";
 
     private static final DecimalFormat MONEY_FORMAT = new DecimalFormat("#,##0.##",
             DecimalFormatSymbols.getInstance(Locale.US));
@@ -187,14 +183,6 @@ public final class DiscoveryGroupSupport {
         return T.get(ctx, "filters_sortRecommended");
     }
 
-    /** Port of priceTierLabel. Empty for tiers other than 1..3. */
-    public static String priceTierLabel(Context ctx, int price) {
-        if (price == 1) return T.get(ctx, "price_budget");
-        if (price == 2) return T.get(ctx, "price_midrange");
-        if (price == 3) return T.get(ctx, "price_premium");
-        return "";
-    }
-
     /** Port of the fee chip text: "Br 30 delivery" or "Free delivery". */
     public static String feeText(Context ctx, double fee) {
         if (fee > 0) {
@@ -206,7 +194,7 @@ public final class DiscoveryGroupSupport {
     /** Port of the time line: "25–35 min  ·  Mid-range". */
     public static String timeText(Context ctx, Restaurant r) {
         return r.getMinuteMin() + "–" + r.getMinuteMax() + " " + T.get(ctx, "common_min")
-                + "  ·  " + priceTierLabel(ctx, r.getPrice());
+                + "  ·  " + BaseScreen.priceTierLabel(ctx, r.getPrice());
     }
 
     /** Port of the dish count detail: "1 match" / "3 matches". */

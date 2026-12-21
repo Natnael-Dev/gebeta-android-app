@@ -6,7 +6,7 @@ package app.gebeta.delivery.state;
  */
 public final class Toast {
 
-    public enum Tone { SUCCESS, ERROR, INFO }
+    public enum Tone { SUCCESS, INFO }
 
     public final String messageKey;
     public final Object[] args;

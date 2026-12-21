@@ -2,7 +2,6 @@
 <resources>
     <!-- Tracking group (owner: TrackingGroup). Phone values; React 18px base. -->
     <dimen name="tracking_pad">18dp</dimen>
-    <dimen name="tracking_radius">20dp</dimen>
     <dimen name="tracking_touch">44dp</dimen>
     <dimen name="tracking_map_height">340dp</dimen>
     <dimen name="tracking_panel_overlap">-36dp</dimen>

@@ -21,11 +21,11 @@ import app.gebeta.delivery.i18n.T;
 import app.gebeta.delivery.state.AppStore;
 
 import static app.gebeta.delivery.screens.OrderingGroupSupport.contentOf;
-import static app.gebeta.delivery.screens.OrderingGroupSupport.money;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.notice;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.onTextChanged;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.store;
 import static app.gebeta.delivery.screens.OrderingGroupSupport.translator;
+import app.gebeta.delivery.ui.BaseScreen;
 
 /** React SheetHost, promo sheet: code field (uppercase), BITE20 coupon, remove when applied. */
 public class PromoSheet extends BottomSheetDialogFragment {
@@ -67,7 +67,7 @@ public class PromoSheet extends BottomSheetDialogFragment {
         view.findViewById(R.id.promo_coupon).setOnClickListener(v -> applyPromo("BITE20", error));
         ((TextView) view.findViewById(R.id.promo_offer_title)).setText(T.get(c, "promo.offerTitle"));
         ((TextView) view.findViewById(R.id.promo_offer_upto))
-                .setText(T.get(c, "promo.upTo", money(Pricing.PROMO_CAP)));
+                .setText(T.get(c, "promo.upTo", BaseScreen.money(Pricing.PROMO_CAP)));
         ((TextView) view.findViewById(R.id.promo_coupon_apply)).setText(T.get(c, "common.apply"));
 
         TextView remove = view.findViewById(R.id.promo_remove);

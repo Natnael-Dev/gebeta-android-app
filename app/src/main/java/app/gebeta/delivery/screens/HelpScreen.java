@@ -15,7 +15,6 @@ import java.util.Locale;
 import app.gebeta.delivery.R;
 import app.gebeta.delivery.screens.AccountGroupSupport.Row;
 import app.gebeta.delivery.screens.AccountGroupSupport.Tile;
-import app.gebeta.delivery.state.AppStore;
 import app.gebeta.delivery.state.Screen;
 import app.gebeta.delivery.ui.BaseScreen;
 

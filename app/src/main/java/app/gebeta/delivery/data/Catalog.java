@@ -31,9 +31,10 @@ import app.gebeta.delivery.domain.Sanitize;
  */
 public final class Catalog {
 
-    // Brand logos (src/assets/brands/*.svg)
+    // Brand keys (were src/assets/brands/*.svg). No drawable exists for them, so the logo is always
+    // null in the resource sense and the screens draw a text badge. OrderingGroupSupport.badgeText
+    // and AccountGroupSupport.brandText map each key to its text ("CBE", "telebirr", "VISA", "MC").
     public static final String BRAND_CBE = "brand_cbe";
-    public static final String BRAND_GOOGLE = "brand_google";
     public static final String BRAND_MASTERCARD = "brand_mastercard";
     public static final String BRAND_TELEBIRR = "brand_telebirr";
     public static final String BRAND_VISA = "brand_visa";
@@ -43,14 +44,6 @@ public final class Catalog {
 
     public static final List<String> CUISINES = Collections.unmodifiableList(Arrays.asList(
             "All", "Ethiopian", "Japanese", "Italian", "Pizza", "Healthy", "Grill", "Bakery"));
-
-    /** Greeting seeded into a new chat, same as the general greeting in store.ts. */
-    public static final String CHAT_GREETING_GENERAL_EN =
-            "Selam! I\u2019m Liya from Gebeta. What can I help you with?";
-
-    /** Greeting seeded into a courier chat, same as the courier greeting in store.ts. */
-    public static final String CHAT_GREETING_COURIER_EN =
-            "Selam! Dawit here \u2014 I\u2019m on my way with your order.";
 
     private static final Pattern CBE_WORD = Pattern.compile("\\bcbe\\b", Pattern.CASE_INSENSITIVE);
     private static final Pattern TELEBIRR_WORD = Pattern.compile("\\btelebirr\\b", Pattern.CASE_INSENSITIVE);

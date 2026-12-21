@@ -7,16 +7,6 @@
         <item name="android:textColor">@color/gebeta_ink</item>
         <item name="android:lineSpacingMultiplier">0.95</item>
     </style>
-    <style name="GebetaTextTitle">
-        <item name="android:fontFamily">@font/syne_semibold</item>
-        <item name="android:textSize">24sp</item>
-        <item name="android:textColor">@color/gebeta_ink</item>
-    </style>
-    <style name="GebetaTextBody">
-        <item name="android:fontFamily">@font/space_grotesk_regular</item>
-        <item name="android:textSize">15sp</item>
-        <item name="android:textColor">@color/gebeta_ink</item>
-    </style>
     <style name="GebetaTextMuted">
         <item name="android:fontFamily">@font/space_grotesk_regular</item>
         <item name="android:textSize">13sp</item>

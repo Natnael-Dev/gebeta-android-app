@@ -5,9 +5,6 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -17,29 +14,8 @@ public final class Orders {
 
     public static final long STAGE_MS = 12000L;
 
-    public static final List<OrderStage> STAGES = Collections.unmodifiableList(Arrays.asList(
-            new OrderStage("Order confirmed", "The kitchen has accepted your order"),
-            new OrderStage("Preparing your food", "Chefs are cooking it right now"),
-            new OrderStage("On the way", "Dawit picked up your order"),
-            new OrderStage("Around the corner", "Less than three minutes away"),
-            new OrderStage("Delivered", "Left at your door")));
-
-    /** Fallback fee per restaurant id, used when no live fee map is supplied. */
-    private static final Map<String, Double> DEFAULT_RESTAURANT_FEES;
-
-    static {
-        Map<String, Double> m = new HashMap<>();
-        m.put("gursha", 0.0);
-        m.put("nami", 0.0);
-        m.put("luna", 45.0);
-        m.put("forno", 0.0);
-        m.put("field", 35.0);
-        m.put("smoke", 60.0);
-        m.put("petit", 0.0);
-        DEFAULT_RESTAURANT_FEES = Collections.unmodifiableMap(m);
-    }
-
     private static final double BASE_MEMBER_PERK_ETB = 50;
+    private static final double FALLBACK_DELIVERY_FEE = 45.0;
 
     private Orders() {
     }
@@ -94,7 +70,7 @@ public final class Orders {
 
     /**
      * Port of computeClubMetrics. restaurantFeeById may be null. A null or missing entry falls back
-     * to the built-in fee table, then to 45.
+     * to 45. The app always passes the catalog fee map, so the fallback only covers unknown ids.
      */
     public static ClubMetrics computeClubMetrics(List<Order> orders, Map<String, Double> restaurantFeeById) {
         int deliveredCount = 0;
@@ -107,8 +83,7 @@ public final class Orders {
                 subtotal += item.getUnit() * item.getQty();
             }
             Double fee = restaurantFeeById == null ? null : restaurantFeeById.get(order.restaurantId);
-            if (fee == null) fee = DEFAULT_RESTAURANT_FEES.get(order.restaurantId);
-            if (fee == null) fee = 45.0;
+            if (fee == null) fee = FALLBACK_DELIVERY_FEE;
             double freeDeliverySaving = subtotal >= Pricing.FREE_DELIVERY_OVER ? fee : 0;
             double promoSaving = Math.max(0, order.discount == null ? 0 : order.discount);
             savedTotal += freeDeliverySaving + promoSaving + BASE_MEMBER_PERK_ETB;
@@ -162,9 +137,5 @@ public final class Orders {
                 : Locale.forLanguageTag(localeTag.trim());
         ZonedDateTime zdt = Instant.ofEpochMilli(ts).atZone(ZoneId.systemDefault());
         return DateTimeFormatter.ofPattern("MMMM d", locale).format(zdt);
-    }
-
-    public static String formatOrderDate(long ts) {
-        return formatOrderDate(ts, "en-US");
     }
 }

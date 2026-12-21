@@ -21,7 +21,8 @@ public final class SharedPrefsKeyValueStore implements KeyValueStore {
 
     @Override
     public void putString(String key, String value) {
-        // commit() keeps the write synchronous, so the migrated state is visible at once.
+        // commit() reports whether the write reached disk. apply() cannot report failure, and
+        // AppStore marks a save as done, so a silently failed write would never be retried.
         prefs.edit().putString(key, value).commit();
     }
 }

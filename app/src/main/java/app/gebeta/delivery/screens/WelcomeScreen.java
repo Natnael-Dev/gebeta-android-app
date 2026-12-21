@@ -55,8 +55,8 @@ public class WelcomeScreen extends BaseScreen {
         buildLanguagePills(v.findViewById(R.id.welcome_lang));
 
         v.findViewById(R.id.welcome_card).setBackground(
-                AuthGroupSupport.shape(0xE615140F, AuthGroupSupport.dp(ctx, 34f), 0x1FFFFFFF,
-                        AuthGroupSupport.dpi(ctx, 1f)));
+                AuthGroupSupport.shape(0xE615140F, BaseScreen.dp(ctx, 34f), 0x1FFFFFFF,
+                        BaseScreen.dp(ctx, 1f)));
 
         ((TextView) v.findViewById(R.id.welcome_kicker)).setText(t("welcome.kicker"));
         ((TextView) v.findViewById(R.id.welcome_title1)).setText(t("welcome.titleLine1"));
@@ -75,10 +75,10 @@ public class WelcomeScreen extends BaseScreen {
     /** One pill per language, the active one in butter. Same labels as LANG_PILLS. */
     private void buildLanguagePills(LinearLayout box) {
         Context ctx = requireContext();
-        int pad = AuthGroupSupport.dpi(ctx, 4f);
+        int pad = BaseScreen.dp(ctx, 4f);
         box.setPadding(pad, pad, pad, pad);
-        box.setBackground(AuthGroupSupport.shape(0x66000000, AuthGroupSupport.dp(ctx, 999f),
-                0x26FFFFFF, AuthGroupSupport.dpi(ctx, 1f)));
+        box.setBackground(AuthGroupSupport.shape(0x66000000, BaseScreen.dp(ctx, 999f),
+                0x26FFFFFF, BaseScreen.dp(ctx, 1f)));
         box.setContentDescription(t("language.title"));
 
         String active = store().getLanguageCode();
@@ -88,15 +88,15 @@ public class WelcomeScreen extends BaseScreen {
             pill.setText(pillLabel(meta.code));
             pill.setContentDescription(meta.name);
             pill.setGravity(Gravity.CENTER);
-            pill.setMinWidth(AuthGroupSupport.dpi(ctx, 44f));
-            pill.setMinHeight(AuthGroupSupport.dpi(ctx, 44f));
-            pill.setPadding(AuthGroupSupport.dpi(ctx, 8f), 0, AuthGroupSupport.dpi(ctx, 8f), 0);
+            pill.setMinWidth(BaseScreen.dp(ctx, 44f));
+            pill.setMinHeight(BaseScreen.dp(ctx, 44f));
+            pill.setPadding(BaseScreen.dp(ctx, 8f), 0, BaseScreen.dp(ctx, 8f), 0);
             pill.setTextSize(11f);
             pill.setTypeface(Typeface.DEFAULT_BOLD);
             pill.setTextColor(on ? 0xFF15140F : 0xD9FFFFFF);
             pill.setBackground(on
-                    ? AuthGroupSupport.shape(0xFFF5D547, AuthGroupSupport.dp(ctx, 999f), 0, 0)
-                    : AuthGroupSupport.shape(0x00000000, AuthGroupSupport.dp(ctx, 999f), 0, 0));
+                    ? AuthGroupSupport.shape(0xFFF5D547, BaseScreen.dp(ctx, 999f), 0, 0)
+                    : AuthGroupSupport.shape(0x00000000, BaseScreen.dp(ctx, 999f), 0, 0));
             pill.setOnClickListener(x -> store().setLanguage(meta.code));
             box.addView(pill, new LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT));

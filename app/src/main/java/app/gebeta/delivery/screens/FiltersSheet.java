@@ -23,6 +23,7 @@ import app.gebeta.delivery.R;
 import app.gebeta.delivery.data.Catalog;
 import app.gebeta.delivery.domain.Filters;
 import app.gebeta.delivery.state.AppStore;
+import app.gebeta.delivery.ui.BaseScreen;
 
 /**
  * Filters bottom sheet. Port of SheetHost.tsx 'filters': sort options, price tier toggles (tap the
@@ -116,7 +117,7 @@ public class FiltersSheet extends BottomSheetDialogFragment {
         };
         for (int i = 0; i < priceButtons.length; i++) {
             final int tier = i + 1;
-            priceButtons[i].setText(DiscoveryGroupSupport.priceTierLabel(requireContext(), tier));
+            priceButtons[i].setText(BaseScreen.priceTierLabel(requireContext(), tier));
             priceButtons[i].setOnClickListener(x -> {
                 draftPrice = draftPrice == tier ? 0 : tier;
                 render();

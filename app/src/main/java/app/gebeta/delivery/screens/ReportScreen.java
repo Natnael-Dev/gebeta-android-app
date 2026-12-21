@@ -67,8 +67,8 @@ public final class ReportScreen extends BaseScreen {
             if (i > 0) {
                 // React .select-row::before starts at 62px.
                 LinearLayout.LayoutParams hp = TrackingGroupSupport.lp(
-                        LinearLayout.LayoutParams.MATCH_PARENT, TrackingGroupSupport.dp(c, 1));
-                hp.setMarginStart(TrackingGroupSupport.dp(c, 62));
+                        LinearLayout.LayoutParams.MATCH_PARENT, BaseScreen.dp(c, 1));
+                hp.setMarginStart(BaseScreen.dp(c, 62));
                 issues.addView(TrackingGroupSupport.hairline(c), hp);
             }
             issues.addView(buildIssueRow(c, i));
@@ -94,9 +94,9 @@ public final class ReportScreen extends BaseScreen {
         boolean on = selected == i;
         LinearLayout row = TrackingGroupSupport.box(c, LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(TrackingGroupSupport.dp(c, 44));
-        int pad = TrackingGroupSupport.dp(c, 16);
-        row.setPadding(pad, TrackingGroupSupport.dp(c, 13), pad, TrackingGroupSupport.dp(c, 13));
+        row.setMinimumHeight(BaseScreen.dp(c, 44));
+        int pad = BaseScreen.dp(c, 16);
+        row.setPadding(pad, BaseScreen.dp(c, 13), pad, BaseScreen.dp(c, 13));
         row.setClickable(true);
 
         TextView radio = TrackingGroupSupport.text(c, on ? "✓" : "", 12,
@@ -105,14 +105,14 @@ public final class ReportScreen extends BaseScreen {
         radio.setBackground(on
                 ? TrackingGroupSupport.oval(TrackingGroupSupport.INK, 0, 0)
                 : TrackingGroupSupport.oval(TrackingGroupSupport.PAPER, TrackingGroupSupport.HAIR_STRONG,
-                        TrackingGroupSupport.dp(c, 1)));
-        row.addView(radio, new LinearLayout.LayoutParams(TrackingGroupSupport.dp(c, 22),
-                TrackingGroupSupport.dp(c, 22)));
+                        BaseScreen.dp(c, 1)));
+        row.addView(radio, new LinearLayout.LayoutParams(BaseScreen.dp(c, 22),
+                BaseScreen.dp(c, 22)));
 
         LinearLayout texts = TrackingGroupSupport.box(c, LinearLayout.VERTICAL);
         LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0,
                 LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
-        tp.setMarginStart(TrackingGroupSupport.dp(c, 12));
+        tp.setMarginStart(BaseScreen.dp(c, 12));
         texts.setLayoutParams(tp);
         texts.addView(TrackingGroupSupport.text(c, t(ISSUE_KEYS[i]), 14.5f, TrackingGroupSupport.INK,
                 R.font.space_grotesk_semibold));

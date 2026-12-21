@@ -40,10 +40,10 @@ public class SplashScreen extends BaseScreen {
                 AuthGroupSupport.glow(requireContext(), 0x47F5D547, 110f));
 
         FrameLayout mark = v.findViewById(R.id.splash_mark);
-        mark.setBackground(AuthGroupSupport.shape(0xFFF5D547, AuthGroupSupport.dp(requireContext(), 32f), 0, 0));
+        mark.setBackground(AuthGroupSupport.shape(0xFFF5D547, BaseScreen.dp(requireContext(), 32f), 0, 0));
         AuthGroupSupport.BrandMarkView brand = new AuthGroupSupport.BrandMarkView(requireContext());
         brand.setInk(0xFF15140F);
-        int size = AuthGroupSupport.dpi(requireContext(), 48f);
+        int size = BaseScreen.dp(requireContext(), 48f);
         mark.addView(brand, new FrameLayout.LayoutParams(size, size,
                 android.view.Gravity.CENTER));
 
